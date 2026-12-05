@@ -20,7 +20,7 @@
 #include <QLocale>
 class Catalogue: public QObject {
     Q_OBJECT
-    Q_PROPERTY(QVariantList languages READ languages NOTIFY changed)
+    Q_PROPERTY(QVariantList languages READ languages NOTIFY catalogueChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     Q_PROPERTY(QString status READ status NOTIFY changed)
     Q_PROPERTY(double progress READ progress NOTIFY changed)
@@ -141,6 +141,16 @@ public:
             if(best.isEmpty()||(!bestTiny&&tiny))best=o;
         }
         return best.toVariantMap();
+    }
+    Q_INVOKABLE QVariantList partners(const QString &first) const {
+        QVariantList result;
+        if(!validCode(first))return result;
+        for(const auto &item:langs){
+            const QString code=item.toMap().value("code").toString();
+            if(code!=first&&(!find(first,code).isEmpty()||!find(code,first).isEmpty()))
+                result.append(item);
+        }
+        return result;
     }
     Q_INVOKABLE bool installed(QString from,QString to) const {
         if(!validCode(from)||!validCode(to))return false;

@@ -4,10 +4,11 @@ Page {
     id: page
     property string selected
     property var callback
+    property var choices: catalogue.installedLanguages
     SilicaListView {
         anchors.fill: parent
         header: PageHeader { title: qsTr("Choose language") }
-        model: catalogue.installedLanguages
+        model: page.choices
         delegate: BackgroundItem {
             width: ListView.view.width
             Label {
@@ -21,7 +22,7 @@ Page {
                 pageStack.pop()
             }
         }
-        ViewPlaceholder { enabled: catalogue.installedLanguages.length===0; text: qsTr("No offline languages installed") }
+        ViewPlaceholder { enabled: page.choices.length===0; text: qsTr("No languages available") }
         VerticalScrollDecorator {}
     }
 }

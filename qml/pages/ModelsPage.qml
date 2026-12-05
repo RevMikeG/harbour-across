@@ -6,7 +6,18 @@ Page {
     property string second: ""
     property var forward: ({})
     property var reverse: ({})
-    Connections { target: catalogue; onCatalogueChanged: page.lookup() }
+    property var secondChoices: []
+    Connections { target: catalogue; onCatalogueChanged: page.updateChoices() }
+    Component.onCompleted: updateChoices()
+    function updateChoices() {
+        secondChoices=catalogue.partners(first)
+        var keep=false
+        for(var i=0;i<secondChoices.length;i++) {
+            if(secondChoices[i].code===second) { keep=true; break }
+        }
+        if(!keep) second=""
+        lookup()
+    }
     function lookup() {
         forward=catalogue.find(first,second)
         reverse=catalogue.find(second,first)
@@ -23,28 +34,41 @@ Page {
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Refresh catalogue"); enabled: !catalogue.busy; onClicked: catalogue.refresh() }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: catalogue.busy; visible: running; size: BusyIndicatorSize.Medium }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; text: catalogue.status }
-            ComboBox {
-                enabled: !catalogue.busy
-                id: a
+            ValueButton {
                 width: parent.width
                 label: qsTr("First language")
-                menu: ContextMenu {
-                    Repeater { model: catalogue.languages; MenuItem { text: modelData.name; onClicked: {page.first=modelData.code;page.lookup()} } }
-                }
+                value: page.first ? catalogue.languageName(page.first) : qsTr("Choose language")
+                enabled: !catalogue.busy && catalogue.languages.length>0
+                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"), {
+                    selected: page.first, choices: catalogue.languages,
+                    callback: function(code) { page.first=code; page.updateChoices() }
+                })
             }
-            ComboBox {
-                id: b
+            ValueButton {
                 width: parent.width
                 label: qsTr("Second language")
-                menu: ContextMenu {
-                    Repeater { model: catalogue.languages; MenuItem { text: modelData.name; onClicked: {page.second=modelData.code;page.lookup()} } }
-                }
+                value: page.second ? catalogue.languageName(page.second) : qsTr("Choose language")
+                enabled: !catalogue.busy && page.first!=="" && page.secondChoices.length>0
+                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"), {
+                    selected: page.second, choices: page.secondChoices,
+                    callback: function(code) { page.second=code; page.lookup() }
+                })
+            }
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width-2*x
+                wrapMode: Text.Wrap
+                color: Theme.secondaryColor
+                visible: page.first!==""
+                text: page.secondChoices.length>0
+                    ? qsTr("%1 compatible languages").arg(page.secondChoices.length)
+                    : qsTr("No direct models available for this language")
             }
             SectionHeader { text: qsTr("Direct models") }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Download both directions")
-                enabled: !catalogue.busy && !translator.busy && page.first!==page.second && (!!page.forward.url || !!page.reverse.url)
+                enabled: !catalogue.busy && !translator.busy && page.first!=="" && page.second!=="" && page.first!==page.second && ((!!page.forward.url && !catalogue.installed(page.first,page.second)) || (!!page.reverse.url && !catalogue.installed(page.second,page.first))) && catalogue.revision>=0
                 onClicked: catalogue.downloadPair(page.first,page.second)
             }
             ProgressBar { width: parent.width; minimumValue: 0; maximumValue: 1; value: catalogue.progress; visible: catalogue.busy }

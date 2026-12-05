@@ -1,28 +1,47 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 Page {
+    id: page
+    property string first: ""
+    property string second: ""
+    property var forward: ({})
+    property var reverse: ({})
+    function lookup() {
+        forward=catalogue.find(first,second)
+        reverse=catalogue.find(second,first)
+    }
     SilicaFlickable {
         anchors.fill: parent
-        contentHeight: column.height
+        contentHeight: column.height+Theme.paddingLarge
+        PullDownMenu { MenuItem { text: qsTr("Refresh catalogue"); onClicked: catalogue.refresh() } }
         Column {
             id: column
             width: parent.width
+            spacing: Theme.paddingMedium
             PageHeader { title: qsTr("Offline languages") }
-            Repeater {
-                model: [{a:"en",b:"de",label:"English → German"},{a:"de",b:"en",label:"German → English"},{a:"en",b:"fr",label:"English → French"},{a:"fr",b:"en",label:"French → English"}]
-                delegate: Column {
-                    width: column.width
-                    SectionHeader { text: modelData.label }
-                    Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; text: translator.available(modelData.a,modelData.b) ? qsTr("Installed") : qsTr("Not installed"); color: Theme.secondaryColor }
+            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Refresh catalogue"); enabled: !catalogue.busy; onClicked: catalogue.refresh() }
+            BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: catalogue.busy; visible: running; size: BusyIndicatorSize.Medium }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; text: catalogue.status }
+            ComboBox {
+                id: a
+                width: parent.width
+                label: qsTr("First language")
+                menu: ContextMenu {
+                    Repeater { model: catalogue.languages; MenuItem { text: modelData.name; onClicked: {page.first=modelData.code;page.lookup()} } }
                 }
             }
-            Label {
-                x: Theme.horizontalPageMargin
-                width: parent.width-2*x
-                wrapMode: Text.Wrap
-                text: qsTr("This development preview uses locally installed language packs. Automatic downloads will follow.")
-                color: Theme.secondaryColor
+            ComboBox {
+                id: b
+                width: parent.width
+                label: qsTr("Second language")
+                menu: ContextMenu {
+                    Repeater { model: catalogue.languages; MenuItem { text: modelData.name; onClicked: {page.second=modelData.code;page.lookup()} } }
+                }
             }
+            SectionHeader { text: qsTr("Direct models") }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: !page.first||!page.second ? qsTr("Choose two languages") : page.first===page.second ? qsTr("Choose different languages") : page.first+" → "+page.second+": "+(page.forward.url ? qsTr("Available in catalogue") : qsTr("Not available")) }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; visible: page.first!==page.second && page.first!=="" && page.second!==""; text: page.second+" → "+page.first+": "+(page.reverse.url ? qsTr("Available in catalogue") : qsTr("Not available")) }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; text: qsTr("Catalogue preview. Installation is not enabled until model compatibility and checksums are verified. No intermediate languages are used.") }
         }
         VerticalScrollDecorator {}
     }

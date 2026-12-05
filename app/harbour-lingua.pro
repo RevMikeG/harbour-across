@@ -16,3 +16,5 @@ HEADERS += universal.h
 HEADERS += history.h
 
 HEADERS += ocr.h
+
+PRE_TARGETDEPS += $$PRIVATE_DEPS/lib/libarchive.a $$PRIVATE_DEPS/lib/libzstd.a $$PRIVATE_DEPS/lib/libz.a

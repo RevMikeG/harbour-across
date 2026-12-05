@@ -17,6 +17,11 @@ test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prep
 mkdir -p .build/ui
 cd .build/ui
 qmake "$root/app/harbour-lingua.pro"
+# qmake does not always relink an existing executable when LIBS changes.
+if [[ -s harbour-lingua ]] && readelf -d harbour-lingua | grep -F "libarchive.so" >/dev/null; then
+  echo "Relinking UI against private static libarchive"
+  rm -f harbour-lingua
+fi
 make -j2
 cd "$root"
 name=harbour-lingua-0.2.0

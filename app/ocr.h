@@ -5,6 +5,11 @@
 #include <QNetworkRequest>
 #include <QImageReader>
 #include <QImage>
+#include <QTransform>
+#include <QCryptographicHash>
+#include <QFile>
+#include <QHash>
+#include <memory>
 #include <QLibrary>
 #include <QSaveFile>
 #include <QStandardPaths>
@@ -27,15 +32,17 @@ class Ocr : public QObject {
     Q_PROPERTY(int revision READ revision NOTIFY changed)
 public:
     explicit Ocr(QObject *parent=nullptr):QObject(parent){
+        discardCapture();
         connect(&worker,&QFutureWatcher<QVariantMap>::finished,this,[this]{
             auto value=worker.result();active=false;fraction=0;
+            if(cleanupPending){cleanupPending=false;discardCapture();}
             result=value.value("text").toString();
             message=value.value("error").toString();
             if(message.isEmpty())message=result.isEmpty()?tr("No text recognised"):tr("Review recognised text before translating");
             emit changed();
         });
     }
-    ~Ocr(){worker.waitForFinished();}
+    ~Ocr(){worker.waitForFinished();active=false;discardCapture();}
     bool busy()const{return active;}
     QString status()const{return message;}
     QString text()const{return result;}
@@ -74,7 +81,7 @@ public:
         if(!QDir().mkpath(dir))return {};
         return dir+"/capture.jpg";
     }
-    Q_INVOKABLE void discardCapture(){QFile::remove(capturePath());}
+    Q_INVOKABLE void discardCapture(){if(worker.isRunning()){cleanupPending=true;return;}QFile::remove(capturePath());}
     Q_INVOKABLE QVariantList imageFiles(QString path)const{
         QVariantList out;
         QString rootPath=QFileInfo(picturesDirectory()).canonicalFilePath();
@@ -96,6 +103,8 @@ public:
     }
     Q_INVOKABLE void download(QString code){
         if(active||!valid(code)||installed(code))return;
+        const QByteArray expected=expectedHash(code);
+        if(expected.size()!=64){message=tr("Recognition model checksum unavailable");emit changed();return;}
         if(!QDir().mkpath(root())){message=tr("Cannot create recognition storage");emit changed();return;}
         active=true;fraction=0;message=tr("Downloading recognition language");emit changed();
         // Official tagged upstream model, no user text or images sent.
@@ -106,40 +115,59 @@ public:
         if(!file->open(QIODevice::WriteOnly)){reply->abort();reply->deleteLater();file->deleteLater();active=false;message=tr("Cannot save recognition language");emit changed();return;}
         auto count=new qint64(0);
         auto failed=new bool(false);
-        connect(reply,&QNetworkReply::readyRead,this,[reply,file,count,failed]{
-            auto data=reply->readAll();*count+=data.size();
+        auto hash=std::make_shared<QCryptographicHash>(QCryptographicHash::Sha256);
+        connect(reply,&QNetworkReply::readyRead,this,[reply,file,count,failed,hash]{
+            auto data=reply->readAll();*count+=data.size();hash->addData(data);
             if(*count>32*1024*1024||file->write(data)!=data.size()){*failed=true;reply->abort();}
         });
         connect(reply,&QNetworkReply::downloadProgress,this,[this](qint64 n,qint64 total){fraction=total>0?qBound(0.0,double(n)/total,1.0):0;emit changed();});
         QTimer::singleShot(300000,reply,[reply]{if(reply->isRunning())reply->abort();});
-        connect(reply,&QNetworkReply::finished,this,[this,reply,file,count,failed]{
-            auto tail=reply->readAll();*count+=tail.size();
-            bool ok=!*failed&&*count>1024&&*count<=32*1024*1024&&reply->error()==QNetworkReply::NoError&&reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()==200&&file->write(tail)==tail.size();
+        connect(reply,&QNetworkReply::finished,this,[this,reply,file,count,failed,hash,expected]{
+            auto tail=reply->readAll();*count+=tail.size();hash->addData(tail);
+            const bool verified=hash->result().toHex()==expected;
+            bool ok=verified&&!*failed&&*count>1024&&*count<=32*1024*1024&&reply->error()==QNetworkReply::NoError&&reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()==200&&file->write(tail)==tail.size();
             if(ok)ok=file->commit();else file->cancelWriting();
             delete count;delete failed;file->deleteLater();reply->deleteLater();
             active=false;fraction=0;
-            if(ok){++generation;message=tr("Recognition language installed");}else message=tr("Recognition language download failed");
+            if(ok){++generation;message=tr("Recognition language installed");}else message=replyErrorMessage(verified);
             emit changed();
         });
     }
-    Q_INVOKABLE void recognise(QString path,QString code){
+    Q_INVOKABLE void recognise(QString path,QString code,int rotation,double left,double top,double right,double bottom,bool enhance){
         if(active||!installed(code))return;
         if(path.startsWith("file:"))path=QUrl(path).toLocalFile();
         active=true;fraction=0;result.clear();message=tr("Recognising text on device");emit changed();
         const QString directory=root();
-        worker.setFuture(QtConcurrent::run([path,code,directory]()->QVariantMap{
+        worker.setFuture(QtConcurrent::run([path,code,directory,rotation,left,top,right,bottom,enhance]()->QVariantMap{
             QImageReader reader(path);reader.setAutoTransform(true);
             QSize size=reader.size();
             if(!size.isValid()||size.width()>20000||size.height()>20000||qint64(size.width())*size.height()>80000000)return {{"error",QString("Unsupported image dimensions")}};
             if(size.width()>3000||size.height()>3000){size.scale(3000,3000,Qt::KeepAspectRatio);reader.setScaledSize(size);}
             QImage image=reader.read();
             if(image.isNull())return {{"error",reader.errorString()}};
+            if(rotation%90!=0)return {{"error",QString("Invalid image rotation")}};
+            if(rotation)image=image.transformed(QTransform().rotate(rotation));
+            int x=qBound(0,int(left*image.width()),image.width()-1);
+            int y=qBound(0,int(top*image.height()),image.height()-1);
+            int x2=qBound(x+1,int(right*image.width()),image.width());
+            int y2=qBound(y+1,int(bottom*image.height()),image.height());
+            if(x2-x<20||y2-y<20)return {{"error",QString("Select a larger text region")}};
+            image=image.copy(x,y,x2-x,y2-y);
             // Indexed grayscale with one byte per pixel, independent of Qt Grayscale8 support.
             QImage gray(image.size(),QImage::Format_Indexed8);
             if(gray.isNull())return {{"error",QString("Cannot allocate grayscale image")}};
             image=image.convertToFormat(QImage::Format_RGB32);
             if(image.isNull())return {{"error",QString("Cannot convert image")}};
             for(int y=0;y<image.height();++y){const QRgb *src=reinterpret_cast<const QRgb*>(image.constScanLine(y));uchar *dst=gray.scanLine(y);for(int x=0;x<image.width();++x)dst[x]=qGray(src[x]);}
+            if(enhance){
+                int histogram[256]={};
+                for(int y=0;y<gray.height();++y){const uchar *p=gray.constScanLine(y);for(int x=0;x<gray.width();++x)++histogram[p[x]];}
+                const int trim=gray.width()*gray.height()/100;
+                int lo=0,hi=255,n=0;
+                while(lo<255&&n+histogram[lo]<=trim)n+=histogram[lo++];
+                n=0;while(hi>0&&n+histogram[hi]<=trim)n+=histogram[hi--];
+                if(hi-lo>10)for(int y=0;y<gray.height();++y){uchar *p=gray.scanLine(y);for(int x=0;x<gray.width();++x)p[x]=qBound(0,(int(p[x])-lo)*255/(hi-lo),255);}
+            }
             QLibrary lib("/usr/share/harbour-lingua/lib/liblingua-ocr.so");lib.setLoadHints(QLibrary::PreventUnloadHint);
             typedef int (*Fn)(const char*,const char*,const unsigned char*,int,int,int,const char**,const char**);
             auto run=reinterpret_cast<Fn>(lib.resolve("lingua_ocr_recognise"));
@@ -153,6 +181,17 @@ public:
 signals:
     void changed();
 private:
+    bool cleanupPending=false;
+    QString replyErrorMessage(bool verified)const{return verified?tr("Recognition language download failed"):tr("Download failed or model checksum did not match");}
+    QByteArray expectedHash(const QString &code)const{
+        QFile file("/usr/share/harbour-lingua/ocr-sha256.txt");
+        if(!file.open(QIODevice::ReadOnly))return {};
+        while(!file.atEnd()){
+            const auto fields=file.readLine().simplified().split(' ');
+            if(fields.size()==2&&fields[1]==code.toLatin1()+".traineddata")return fields[0];
+        }
+        return {};
+    }
     bool valid(const QString &code)const{for(const auto &v:languages())if(v.toMap().value("code").toString()==code)return true;return false;}
     QNetworkAccessManager network;
     QFutureWatcher<QVariantMap> worker;

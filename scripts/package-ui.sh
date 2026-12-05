@@ -12,6 +12,7 @@ fi
 test -s "$enginebuild/app/liblingua-engine.so"
 bash scripts/build-ct2-probe.sh
 test -s "$root/.build/ocr-aarch64/liblingua-ocr.so" || bash scripts/build-ocr-probe.sh
+test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prepare-ocr-checksums.sh on the host first"; exit 1; }
 mkdir -p .build/ui
 cd .build/ui
 qmake "$root/app/harbour-lingua.pro"
@@ -32,6 +33,7 @@ for dep in ctranslate2 ct2-sentencepiece ocr-leptonica ocr-tesseract; do
   done < <(find "$root/.build/$dep" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' \) -not -path '*/.git/*' -print0)
 done
 cp -a qml icons harbour-lingua.desktop "$stage/$name/"
+install -m644 "$root/.build/ocr-checksums/sha256.txt" "$stage/$name/ocr-sha256.txt"
 # Raster launcher assets are generated from the checked-in design before packaging.
 for size in 86 108 128 172; do
   test -s "$stage/$name/icons/$size.png"

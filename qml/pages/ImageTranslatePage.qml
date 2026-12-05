@@ -7,6 +7,15 @@ Page {
     property string imagePath: ""
     property string language: ""
     property bool recognising: false
+    property int angle: 0
+    property real cropLeft: 0
+    property real cropTop: 0
+    property real cropRight: 1
+    property real cropBottom: 1
+    property bool enhance: false
+    function resetCrop(){cropLeft=0;cropTop=0;cropRight=1;cropBottom=1}
+    function invalidate(){recognised.text="";ocr.clear()}
+    function rotateBy(delta){angle=(angle+delta+360)%360;resetCrop();invalidate()}
     Component.onCompleted: {ocr.clear();language=ocr.preferred(originalLanguage)}
     Connections {
         target: ocr
@@ -16,6 +25,9 @@ Page {
         }
     }
     function acceptImage(path) {
+        if(page.imagePath!==path && path!==ocr.capturePath())ocr.discardCapture()
+        page.imagePath=""
+        page.angle=0;page.resetCrop()
         page.imagePath=path
         recognised.text=""
         ocr.clear()
@@ -26,7 +38,7 @@ Page {
         else page.loadError=component.errorString()
     }
     property string loadError: ""
-    Component.onDestruction: if(!ocr.busy)ocr.discardCapture()
+    Component.onDestruction: ocr.discardCapture()
     function chooseImage() {
         page.loadError=""
         pageStack.push(Qt.resolvedUrl("LocalImagePickerPage.qml"),{choose:function(path){page.acceptImage(path)}})
@@ -42,7 +54,66 @@ Page {
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Choose photograph or screenshot"); enabled: !ocr.busy; onClicked: page.chooseImage() }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Take photograph"); enabled: !ocr.busy; onClicked: {page.loadError="";page.openOptional("OcrCameraPage.qml",{captured:function(path){page.acceptImage(path)}})} }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; visible: page.loadError.length>0; text: page.loadError }
-            Image { width: parent.width; height: Theme.itemSizeHuge*3; visible: page.imagePath.length>0; source: page.imagePath?ocr.localUrl(page.imagePath):""; cache: false; fillMode: Image.PreserveAspectFit; sourceSize.width: 1000; sourceSize.height: 1000; asynchronous: true }
+            Item {
+                id: preview
+                width: parent.width
+                height: visible?Theme.itemSizeHuge*3:0
+                visible: page.imagePath.length>0
+                property bool sideways: page.angle%180!==0
+                property real displayedWidth: sideways?photo.paintedHeight:photo.paintedWidth
+                property real displayedHeight: sideways?photo.paintedWidth:photo.paintedHeight
+                Image {
+                    id: photo
+                    anchors.centerIn: parent
+                    width: preview.sideways?preview.height:preview.width
+                    height: preview.sideways?preview.width:preview.height
+                    rotation: page.angle
+                    source: page.imagePath?ocr.localUrl(page.imagePath):""
+                    cache: false; fillMode: Image.PreserveAspectFit
+                    sourceSize.width: 1200; sourceSize.height: 1200
+                    asynchronous: true
+                }
+                Item {
+                    id: cropArea
+                    anchors.centerIn: parent
+                    width: preview.displayedWidth; height: preview.displayedHeight
+                    visible: photo.status===Image.Ready
+                    Rectangle { color: "#88000000"; x: 0; y: 0; width: parent.width; height: page.cropTop*parent.height }
+                    Rectangle { color: "#88000000"; x: 0; y: page.cropBottom*parent.height; width: parent.width; height: parent.height-y }
+                    Rectangle { color: "#88000000"; x: 0; y: page.cropTop*parent.height; width: page.cropLeft*parent.width; height: (page.cropBottom-page.cropTop)*parent.height }
+                    Rectangle { color: "#88000000"; x: page.cropRight*parent.width; y: page.cropTop*parent.height; width: parent.width-x; height: (page.cropBottom-page.cropTop)*parent.height }
+                    Rectangle {
+                        x: page.cropLeft*parent.width; y: page.cropTop*parent.height
+                        width: (page.cropRight-page.cropLeft)*parent.width
+                        height: (page.cropBottom-page.cropTop)*parent.height
+                        color: "transparent"; border.color: Theme.highlightColor; border.width: 2
+                    }
+                    MouseArea {
+                        anchors.fill: parent; enabled: !ocr.busy
+                        property real startX: 0
+                        property real startY: 0
+                        onPressed: {startX=Math.max(0,Math.min(1,mouse.x/width));startY=Math.max(0,Math.min(1,mouse.y/height))}
+                        onPositionChanged: if(pressed){
+                            var x=Math.max(0,Math.min(1,mouse.x/width))
+                            var y=Math.max(0,Math.min(1,mouse.y/height))
+                            page.cropLeft=Math.min(startX,x);page.cropRight=Math.max(startX,x)
+                            page.cropTop=Math.min(startY,y);page.cropBottom=Math.max(startY,y)
+                        }
+                        onReleased: {
+                            if(page.cropRight-page.cropLeft<0.02||page.cropBottom-page.cropTop<0.02)page.resetCrop()
+                            page.invalidate()
+                        }
+                    }
+                }
+            }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; visible: preview.visible; text: qsTr("Drag over the image to select text, or recognise the whole image.") }
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter; spacing: Theme.paddingSmall; visible: preview.visible
+                Button { text: "↶"; enabled: !ocr.busy; onClicked: page.rotateBy(-90) }
+                Button { text: qsTr("Reset crop"); enabled: !ocr.busy; onClicked: {page.resetCrop();page.invalidate()} }
+                Button { text: "↷"; enabled: !ocr.busy; onClicked: page.rotateBy(90) }
+            }
+            TextSwitch { text: qsTr("Enhance contrast"); description: qsTr("Try this for faded text or low contrast."); checked: page.enhance; visible: preview.visible; enabled: !ocr.busy; onCheckedChanged: {page.enhance=checked;page.invalidate()} }
             ValueButton {
                 width: parent.width
                 label: qsTr("Recognition language")
@@ -52,7 +123,7 @@ Page {
             }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; visible: !page.language; text: qsTr("Recognition uses separate language packs. Choose a language above to download it once for offline use.") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Manage recognition languages"); enabled: !ocr.busy; onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml")) }
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Recognise text"); enabled: !ocr.busy&&page.imagePath.length>0&&page.language.length>0&&ocr.installed(page.language); onClicked: {page.recognising=true;recognised.text="";ocr.recognise(page.imagePath,page.language)} }
+            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Recognise text"); enabled: !ocr.busy&&page.imagePath.length>0&&page.language.length>0&&ocr.installed(page.language); onClicked: {page.recognising=true;recognised.text="";ocr.recognise(page.imagePath,page.language,page.angle,page.cropLeft,page.cropTop,page.cropRight,page.cropBottom,page.enhance)} }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: ocr.busy; visible: running; size: BusyIndicatorSize.Medium }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; text: ocr.status }
             SectionHeader { text: qsTr("Recognised text") }

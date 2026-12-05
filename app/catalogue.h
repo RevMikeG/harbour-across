@@ -33,7 +33,16 @@ public:
         QFile cache(modelRoot()+"/catalogue.json");
         if(cache.open(QIODevice::ReadOnly)&&cache.size()<8388608) {
             auto array=QJsonDocument::fromJson(cache.readAll()).object().value("models").toArray();
-            if(!array.isEmpty()){loadCatalogue(array);message=tr("Saved catalogue — refresh for updates");}
+            if(!array.isEmpty()){
+                for(auto v:array){
+                    auto o=v.toObject();
+                    QString repo=o.value("linguaRepository").toString("TranslateLocally");
+                    if(repo!="TranslateLocally"&&repo!="OPUS-MT")continue;
+                    o["linguaRepository"]=repo;
+                    repositories[repo].append(o);
+                }
+                mergeRepositories();message=tr("Saved catalogue — refresh for updates");
+            }
         }
     }
     QString transfer()const {
@@ -113,23 +122,11 @@ public:
     ~Catalogue(){if(watcher.isRunning())watcher.waitForFinished();}
     Q_INVOKABLE void refresh(){
         if(loading)return;
-        loading=true;message=tr("Fetching direct language models…");emit changed();
-        auto reply=net.get(QNetworkRequest(QUrl("https://translatelocally.com/models.json")));
-        connect(reply,&QNetworkReply::finished,this,[this,reply]{
-            loading=false;
-            if(reply->error()!=QNetworkReply::NoError){message=reply->errorString();reply->deleteLater();emit changed();return;}
-            auto doc=QJsonDocument::fromJson(reply->readAll());reply->deleteLater();
-            auto array=doc.object().value("models").toArray();
-            if(array.isEmpty()){message=tr("No models in catalogue");emit changed();return;}
-            loadCatalogue(array);
-            if(QDir().mkpath(modelRoot())){
-                QSaveFile cache(modelRoot()+"/catalogue.json");
-                QByteArray data=doc.toJson(QJsonDocument::Compact);
-                if(cache.open(QIODevice::WriteOnly)&&cache.write(data)==data.size())cache.commit();
-            }
-            emit inventoryChanged();
-            message=tr("Select two languages to check direct model availability");emit catalogueChanged();emit changed();
-        });
+        loading=true;fraction=0;received=expected=0;refreshErrors.clear();
+        pendingRepos=2;
+        message=tr("Fetching TranslateLocally and OPUS-MT catalogues…");emit changed();
+        fetchRepository("TranslateLocally","https://translatelocally.com/models.json");
+        fetchRepository("OPUS-MT","https://object.pouta.csc.fi/OPUS-MT-models/app/models.json");
     }
     Q_INVOKABLE QVariantMap find(QString from,QString to)const{
         if(from==to)return {};
@@ -138,7 +135,9 @@ public:
             auto o=v.toObject();
             if(!o.value("srcTags").toObject().contains(from)||o.value("trgTag").toString()!=to)continue;
             if(QUrl(o.value("url").toString()).scheme()!="https" || !QRegularExpression("^[a-fA-F0-9]{64}$").match(o.value("checksum").toString()).hasMatch())continue;
-            if(best.isEmpty()||(best.value("type").toString()!="tiny"&&o.value("type").toString()=="tiny"))best=o;
+            const bool tiny=o.value("type").toString().contains("tiny",Qt::CaseInsensitive);
+            const bool bestTiny=best.value("type").toString().contains("tiny",Qt::CaseInsensitive);
+            if(best.isEmpty()||(!bestTiny&&tiny))best=o;
         }
         return best.toVariantMap();
     }
@@ -165,6 +164,92 @@ signals:void changed();
     void catalogueChanged();
     void inventoryChanged();
 private:
+    QMap<QString,QJsonArray> repositories;
+    QStringList refreshErrors;
+    int pendingRepos=0;
+    static QString normalizeCode(QString code){
+        code=code.toLower();
+        static const QMap<QString,QString> aliases={
+            {"eng","en"},{"deu","de"},{"ger","de"},{"fra","fr"},{"fre","fr"},
+            {"fin","fi"},{"swe","sv"},{"ukr","uk"},{"dan","da"},{"nob","nb"},
+            {"tur","tr"},{"bul","bg"},{"hun","hu"},{"ron","ro"},{"rum","ro"},
+            {"lit","lt"},{"pol","pl"},{"rus","ru"},{"ces","cs"},{"cze","cs"},
+            {"slk","sk"},{"slo","sk"},{"est","et"},{"lav","lv"},{"spa","es"},
+            {"ita","it"},{"por","pt"},{"nld","nl"},{"dut","nl"},{"ell","el"},
+            {"gre","el"},{"hrv","hr"},{"srp","sr"},{"slv","sl"},{"ara","ar"},
+            {"heb","he"},{"jpn","ja"},{"kor","ko"},{"zho","zh"},{"chi","zh"},
+            {"hin","hi"},{"ind","id"},{"cat","ca"},{"eus","eu"},{"glg","gl"},
+            {"isl","is"},{"gle","ga"},{"cym","cy"},{"bel","be"},{"mkd","mk"}
+        };
+        return aliases.value(code,code);
+    }
+    static QJsonObject normalizeEntry(QJsonObject o,const QString &repo){
+        QJsonObject tags=o.value("srcTags").toObject();
+        QString target=o.value("trgTag").toString();
+        // Older OPUS entries encode ISO 639-3 source and target in shortName.
+        if(repo=="OPUS-MT"){
+            auto m=QRegularExpression("^([a-z]{3})-([a-z]{3})-").match(o.value("shortName").toString());
+            if(m.hasMatch()){
+                if(tags.isEmpty())tags.insert(m.captured(1),o.value("src"));
+                if(target.isEmpty())target=m.captured(2);
+            }
+        }
+        QJsonObject normalized;
+        for(auto i=tags.begin();i!=tags.end();++i){
+            const QString key=normalizeCode(i.key());
+            if(validCode(key))normalized.insert(key,i.value());
+        }
+        target=normalizeCode(target);
+        if(normalized.isEmpty()||!validCode(target))return {};
+        if(QUrl(o.value("url").toString()).scheme()!="https"||
+            !QRegularExpression("^[a-fA-F0-9]{64}$").match(o.value("checksum").toString()).hasMatch())return {};
+        o["srcTags"]=normalized;o["trgTag"]=target;o["linguaRepository"]=repo;
+        return o;
+    }
+    void mergeRepositories(){
+        QJsonArray merged;
+        // Keep TranslateLocally first to preserve the previously working choices.
+        const QStringList order={"TranslateLocally","OPUS-MT"};
+        for(const QString &repo:order){
+            for(auto v:repositories.value(repo)){
+                auto o=normalizeEntry(v.toObject(),repo);
+                if(!o.isEmpty())merged.append(o);
+            }
+        }
+        loadCatalogue(merged);
+    }
+    void fetchRepository(const QString &repo,const QString &url){
+        QNetworkRequest req{QUrl(url)};
+        req.setAttribute(QNetworkRequest::FollowRedirectsAttribute,true);
+        auto reply=net.get(req);
+        connect(reply,&QNetworkReply::finished,this,[this,reply,repo]{
+            QJsonArray array;
+            if(reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https"){
+                QByteArray data=reply->readAll();
+                if(data.size()<8388608)array=QJsonDocument::fromJson(data).object().value("models").toArray();
+            }
+            reply->deleteLater();
+            QJsonArray accepted;
+            for(auto v:array){
+                auto o=normalizeEntry(v.toObject(),repo);
+                if(!o.isEmpty())accepted.append(o);
+            }
+            if(accepted.isEmpty())refreshErrors.append(repo);
+            else repositories[repo]=accepted;
+            if(--pendingRepos>0)return;
+            mergeRepositories();
+            if(!entries.isEmpty()&&QDir().mkpath(modelRoot())){
+                QSaveFile cache(modelRoot()+"/catalogue.json");
+                QJsonObject obj;obj["models"]=entries;
+                QByteArray data=QJsonDocument(obj).toJson(QJsonDocument::Compact);
+                if(cache.open(QIODevice::WriteOnly)&&cache.write(data)==data.size())cache.commit();
+            }
+            loading=false;
+            message=tr("%1 model entries across %2 repositories").arg(entries.size()).arg(repositories.size());
+            if(!refreshErrors.isEmpty())message+=tr(" · Refresh failed: %1 (saved entries retained)").arg(refreshErrors.join(", "));
+            emit inventoryChanged();emit catalogueChanged();emit changed();
+        });
+    }
     void loadCatalogue(const QJsonArray &array){
         entries=array;QMap<QString,QString> names;
         for(auto v:entries){
@@ -186,7 +271,7 @@ private:
         if(queue.isEmpty()){loading=false;fraction=1;message=tr("Available direct models installed");emit changed();return;}
         auto item=queue.dequeue();
         QString from=item.value("from").toString(),to=item.value("to").toString();
-        received=0;expected=0;fraction=0;message=tr("Downloading %1 → %2").arg(from,to);emit changed();
+        received=0;expected=0;fraction=0;message=tr("Downloading %1 → %2 · %3").arg(from,to,item.value("linguaRepository").toString());emit changed();
         auto file=new QTemporaryFile(this);
         if(!file->open()){file->deleteLater();fail(tr("Cannot create download file"));return;}
         auto hash=std::make_shared<QCryptographicHash>(QCryptographicHash::Sha256);

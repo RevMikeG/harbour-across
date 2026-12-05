@@ -1,88 +1,150 @@
-# Lingua
+<p align="center">
+  <img src="icons/harbour-lingua.svg" width="112" alt="Lingua application icon">
+</p>
 
-<img src="icons/harbour-lingua.svg" width="96" alt="Lingua launcher icon">
+<h1 align="center">Lingua</h1>
 
-**Native, private, offline translation for Sailfish OS.**
+<p align="center"><strong>Native, private, offline translation for Sailfish OS.</strong></p>
 
-Lingua brings downloadable neural translation models to Sailfish OS through a native Qt Quick / Silica interface. Choose the languages you need, download their models once and translate directly on your phone, even without an internet connection.
+<p align="center">
+  <a href="https://github.com/RevMikeG/harbour-lingua/releases">Releases</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="https://github.com/RevMikeG/harbour-lingua/issues">Feedback</a>
+</p>
 
-No translation account, API key, subscription or cloud inference is required. Lingua does not route translations through English or another intermediate language.
+Lingua is a native Sailfish OS translation app that runs neural translation and image text recognition directly on your phone. Download the languages you need, then translate without an internet connection — at home, while travelling, or wherever connectivity is limited.
 
-## Development status
+No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
 
-**Current tested application: 0.1.0 Alpha11d1 (AArch64).**  
-**Development: Alpha11e — OCR rotation, cropping, contrast and checksum verification.**
-
-Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha8, Alpha9 and Alpha10 have been reported working on a Jolla device; not every model or hardware configuration has been tested.
+> **Early access:** Lingua is currently in alpha development for AArch64 Sailfish OS devices. Alpha11d1 has been tested on a Jolla; Alpha11e is the current development build and awaits device testing. Lingua is not yet Harbour-approved. Please report bugs and compatibility issues.
 
 ## Features
 
-- Native Sailfish Silica interface, launcher icon and application cover.
-- On-device neural translation using Bergamot/Marian and CTranslate2/M2M-100.
-- Asynchronous translation with a responsive interface and cancellation of displayed results.
-- Source and target language selection, sorted alphabetically by language name.
-- Automatic discovery of direct language pairs from multiple model repositories.
-- Filtered second-language selector showing only partners with an available direct model in at least one direction.
-- Download both available directions in one action, skipping existing models.
-- SHA-256 verification, download progress, safe model extraction and local catalogue caching.
-- Downloaded languages page with individual model sizes, total storage use and removal of one or both directions.
-- Sailfish remorse timer for model deletion.
-- Remembered language selections, clipboard paste/copy, and language swapping that reuses the translated text.
-- No external translation service or personal server dependency during normal use.
+### Translate text offline
 
-- Optional universal pack supporting 100 languages and up to 9,900 direct directions.
-- GitHub Releases distribution with automatic SHA-256 verification and installation progress (Alpha8b).
-- Dedicated-model preference, optional universal preference, and longer segmented translations (Alpha9, tested).
+- Native Sailfish interface with familiar gestures, clipboard integration and language swapping.
+- Download individual language packs for the languages you actually use.
+- Optional universal model supporting 100 languages and up to 9,900 direct translation directions.
+- Direct neural translation without deliberately routing through an intermediate language.
+- Responsive background processing, with support for longer passages and cancellation of displayed results.
+- Searchable local translation history and favourites.
 
-- Optional local translation history (off by default), up to 200 ordinary entries, searchable favourites and individual or bulk deletion (Alpha10a, tested).
+### Translate text from photographs and screenshots
+
+- Take a photograph using the phone's camera or choose an existing image from Pictures.
+- Download individual offline text recognition (OCR) language packs.
+- Review and edit recognised text before passing it to the translation screen.
+- Rotate images, select a region of text by dragging over the preview, and optionally enhance contrast (new in Alpha11e).
+- Image recognition takes place locally; your photographs are not uploaded.
+
+### Manage your own language packs
+
+- Choose compact dedicated translation models or the broader universal model.
+- Download both available translation directions together, skipping models already installed.
+- Review installed translation packs and their storage usage, and remove ones you no longer need.
+- Manage recognition languages independently of translation models.
+
+## Installation
+
+Lingua currently targets 64-bit ARM (AArch64) Sailfish OS devices. Development uses the SailfishOS-5.1.0.11-aarch64 SDK target.
+
+Check [GitHub Releases](https://github.com/RevMikeG/harbour-lingua/releases) for available application RPMs. If a suitable RPM has not yet been published, see [Building from source](#building-from-source).
+
+Transfer the RPM to your phone and install it using Sailfish OS's local package installation facilities, or use `pkcon install-local` from the terminal with appropriate privileges. Launch Lingua normally from the application grid.
+
+Allow the relevant Sailjail permissions when requested. Models are downloaded separately, so you do not need to install every supported language.
 
 ## Getting started
 
-Install the AArch64 RPM built for your compatible Sailfish OS device. Open Lingua and use the main pull-down menu:
+### Text translation
 
-1. Select **Manage languages**, then **Download language packs**.
-2. Tap **Refresh catalogue** to retrieve available models.
-3. Choose the first language, then a compatible second language.
-4. Download the available direct translation models. If only one direction is published, only that direction is installed.
-5. Return to the translation page, select the installed source and target languages and enter or paste your text.
-6. Tap **Translate**. Once the models are installed, translation works offline.
+1. Open the pull-down menu and choose **Manage languages → Download language packs**.
+2. Refresh the catalogue if necessary.
+3. Choose two languages and download the available translation directions.
+4. Return to the main screen and select your source and target languages.
+5. Type or paste text, then tap **Translate**.
 
-Use **Manage languages → Installed language packs** to review storage usage or remove model files. Deleting a direction removes its local model, not the upstream download.
+You can copy the result, swap languages or save it as a favourite.
 
 ### Universal language pack
 
-Open **Manage languages → Universal language pack** from the pull-down menu and choose **Download universal pack**. The approximately 440 MiB download requires around 1.2 GiB of free storage for installation. Models are distributed through [Lingua Models releases](https://github.com/RevMikeG/lingua-models/releases/tag/m2m100-418m-int8-v1), not a personal server. The release includes conversion provenance and upstream licence notices.
+If you regularly use several languages, open **Manage languages → Universal language pack** and download the optional M2M-100 model.
 
-Alpha8 has been reported working on the device. The previously tested local import remains available, subject to Sailjail file access.
+The quantised model supports 100 languages in up to 9,900 direct directions. The download is approximately 440 MiB; allow around 1.2 GiB of free space during installation. The pack is distributed through the [Lingua Models repository](https://github.com/RevMikeG/lingua-models/releases/tag/m2m100-418m-int8-v1).
 
-By default dedicated models take priority; the universal model is used when no dedicated model is installed. The **Prefer universal model** switch is now in Settings. Model quality varies across languages. Only one engine's model is kept loaded at a time.
+Lingua prefers dedicated translation models by default where available. Enable **Prefer universal model** in Settings to change that behaviour. Quality and performance vary by language and device.
+
+### Image translation
+
+1. Choose **Translate from image** from the pull-down menu.
+2. Take a photograph or select an existing image.
+3. Select a recognition language. If it is not installed, Lingua offers to download it.
+4. In Alpha11e, rotate the image or drag across the preview to select a smaller text region. Contrast enhancement is optional.
+5. Tap **Recognise text**.
+6. Correct the recognised text if needed, then tap **Use text for translation**.
+7. Select your target language and translate.
+
+Recognition packs are separate from translation packs. Downloading one does not automatically install the other. Recognition works offline once the relevant pack is installed.
+
+For best results, use sharp images with clearly printed text and good lighting. Recognition accuracy varies with the image and language.
 
 ### History and favourites
 
-Open **History and favourites** from the translation page's pull-down menu. Automatic history is off by default and can be enabled there. Successful translations are stored on the device, with duplicate entries refreshed and the most recent 200 ordinary entries retained. Favourites are protected from automatic pruning. Use **Add to favourites** on a result to save it explicitly even with history disabled.
+Automatic translation history is **off by default**. Enable it in Settings or History and favourites if desired. Lingua retains the latest 200 ordinary history entries and protects favourites from automatic pruning.
 
-Search either original or translated text, filter favourites, tap to restore a saved translation without inference, or use the context menu to copy, favourite or delete. Clear ordinary history without deleting favourites, or delete everything. Turning history off stops future automatic recording; it does not erase existing entries. The history file is local, owner-readable/writable, and not separately encrypted. A 32 MiB storage limit applies to the complete history file.
+You can save a favourite even with history disabled, search saved text, restore earlier translations and clear ordinary history without losing favourites. Turning history off does not delete existing records; deletion controls are available separately.
 
-## Language models
+## Privacy
 
-Lingua combines the following public model catalogues:
+Lingua is designed around local processing.
 
-| Source | Status | Model format |
-| --- | --- | --- |
-| [TranslateLocally](https://translatelocally.com/) | Enabled | Bergamot-compatible archives |
-| [OPUS-MT](https://github.com/Helsinki-NLP/OPUS-MT-app) | Enabled | Bergamot-compatible archives |
-| [HPLT](https://github.com/hplt-project/bitextor-mt-models) | Enabled | Bergamot-compatible archives |
-| [Mozilla Firefox Translations](https://github.com/mozilla/firefox-translations-models) | Enabled for version 3.0 tiny models | Individually verified compressed model components |
-| [Tatoeba Translation Challenge](https://github.com/Helsinki-NLP/Tatoeba-Challenge) | Experimental preparation tools | Marian models requiring review/conversion |
-| [Meta M2M-100](https://huggingface.co/facebook/m2m100_418M) | Optional universal pack | CTranslate2 INT8 |
+- Translation and text recognition run on your device.
+- Your text and photographs are not sent to a translation or recognition service.
+- Internet access is needed for downloading catalogues and language models, not for inference after installation.
+- No Lingua account or personal server is required.
+- Saved translations and favourites are stored locally in application storage, not separately encrypted.
+- Camera captures use temporary application cache storage. Alpha11e adds improved cleanup of these temporary images.
 
-Language availability depends on the upstream catalogues and model compatibility. Some pairs are available in only one direction. A language appearing in the catalogue does not imply that it can translate directly to every other language.
+Sailjail permissions are used for Internet access, Pictures access and Camera capture. Internet access lets Lingua contact model repositories; those services may receive ordinary download request metadata. Camera and Pictures permissions enable the corresponding image features.
 
-Lingua prefers compact models and retains cached catalogue entries when a repository refresh fails. Mozilla attachments are verified before and after decompression. Model-specific licence and attribution obligations apply independently of the application.
+## Languages and technology
 
-### Privacy
+Lingua brings together established neural translation and OCR projects rather than relying on a proprietary online translation API.
 
-Translation text is processed locally on the phone. Internet access is used to retrieve catalogues and model files; translation text is not submitted to those repositories. Lingua requires the Sailjail Internet permission for these downloads. Once suitable models are installed, no network connection is required for translation.
+| Engine or model | Purpose |
+| --- | --- |
+| Bergamot / Marian | Compact dedicated neural translation models |
+| CTranslate2 / M2M-100 | Optional multilingual offline translation |
+| Tesseract / Leptonica | Offline image text recognition |
+
+Dedicated translation packs are discovered from [TranslateLocally](https://translatelocally.com/), [OPUS-MT](https://github.com/Helsinki-NLP/OPUS-MT-app), [HPLT](https://github.com/hplt-project/bitextor-mt-models) and [Mozilla Firefox Translations](https://github.com/mozilla/firefox-translations-models). The universal pack uses [Meta M2M-100](https://huggingface.co/facebook/m2m100_418M). Recognition packs use [tessdata_fast 4.1.0](https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0).
+
+Not every dedicated language pair is available in both directions. Model availability depends on the upstream catalogues. The universal pack provides wider coverage, but translation quality varies and important translations should be checked by a fluent speaker.
+
+Translation model downloads use integrity checks appropriate to their source. Alpha11e adds SHA-256 checks for newly downloaded OCR models against a manifest bundled into the RPM. Previously installed OCR models remain usable without retrospective verification.
+
+## Roadmap
+
+| Feature | Status |
+| --- | --- |
+| Native offline text translation and language management | Tested |
+| Universal 100-language translation pack | Tested |
+| Local history and favourites | Tested |
+| Camera, image import and offline OCR | Tested in Alpha11d1 |
+| Rotation, cropping, contrast enhancement and OCR checksum verification | Alpha11e — awaiting testing |
+| Native offline text-to-speech (PicoTTS) | Alpha12 — planned |
+| Native offline speech recognition | Alpha13 — planned |
+| Wider device testing and Harbour compliance review | 0.2.0 public beta — planned |
+
+The roadmap describes planned development, not guaranteed release dates.
+
+## Feedback and contributions
+
+Lingua is developed by Mike Green. Feedback from the Sailfish community is especially welcome, including language model availability, translation quality, OCR accuracy, device compatibility and usability.
+
+Please use [GitHub Issues](https://github.com/RevMikeG/harbour-lingua/issues) to report problems or suggest improvements. Include your Lingua version, Sailfish OS version, device model and steps to reproduce the problem. Avoid sharing private translation text or photographs in public reports.
 
 ## Building from source
 
@@ -151,63 +213,25 @@ Transfer the RPM to your device and install it locally (developer mode/root acce
 devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11e.aarch64.rpm
 ```
 
-## CTranslate2 engine and model development
-
-CTranslate2 is integrated as a private native library alongside Bergamot. The optional quantised M2M-100 pack provides direct multilingual translation.
-
-The initial ARM64 probe uses CTranslate2 v4.6.0, SentencePiece v0.2.0 and a CPU-only Ruy backend. The initial probe and Alpha8a app integration have been tested on a Jolla. Initial short-sentence cold-load tests took approximately 1.4–1.9 seconds with around 650 MiB peak RSS; these are device-specific observations, not guaranteed performance.
-
-```sh
-bash scripts/fetch-ct2.sh
-sfdk build-shell bash scripts/build-ct2-probe.sh
-```
-
-See [Alpha7 native engine experiment](docs/alpha7-ct2.md) for the standalone probe, model preparation and device benchmarking procedure.
-
-## Alpha11 OCR development
-
-The SDK does not offer Tesseract or Leptonica packages. The experimental build uses Tesseract 5.5.0 and Leptonica 1.85.0, static PIC libraries linked into a private C ABI shared library. Qt will decode images into grayscale buffers; no external image codecs are needed by OCR. The native library has successfully cross-compiled and linked for AArch64. The engine is included in the Alpha11c RPM. The standalone OCR probe and English test fixture are available for device testing.
-
-```sh
-bash scripts/fetch-ocr.sh
-sfdk build-shell bash scripts/build-ocr-probe.sh
-```
-
-Native OCR was tested on a Jolla using the standalone probe. Alpha11c integrates image import, preview, recognition data downloads for 49 languages, editable text and transfer to the translation page. Open Translate from image in the pull-down menu. Models are downloaded over HTTPS from the official tessdata_fast 4.1.0 tag; Alpha11e verifies new downloads against a SHA-256 manifest generated from a local checkout of the upstream tag and bundled into the RPM; existing models remain usable without re-verification. Pictures permission is required for gallery import. Alpha11d adds native QtMultimedia camera capture and an image browser restricted to Pictures, replacing the problematic native picker import. Camera permission is required. Captures use a temporary application cache file. Camera and image import have been reported working. Alpha11d1 makes the recognition selector list both installed and downloadable OCR languages; selecting a missing language explicitly downloads it. The selector fix was confirmed working. Alpha11e adds rotation, drag-to-crop, optional contrast stretching and temporary capture cleanup; these changes await device testing.
-
-## Roadmap
-
-| Milestone | Scope | Status |
-| --- | --- | --- |
-| Alpha1–3 | Native UI and isolated Bergamot engine | Implemented |
-| Alpha4–5 | Model downloads, language management and local caching | Implemented |
-| Alpha6 | Multiple model sources, filtered and alphabetical selectors, storage management | Implemented |
-| Alpha7 | Native CTranslate2 ARM64 engine | Tested |
-| Alpha8 | Optional M2M-100 universal offline pack | Tested |
-| Alpha9 | Dual-engine selection and optimisation | Tested |
-| Alpha10 | Translation history and favourites | Tested |
-| Alpha11 | Camera and image translation | Alpha11d1 tested; Alpha11e refinements pending testing |
-| Alpha12 | Offline text-to-speech | Planned |
-| Alpha13 | Offline speech recognition | Planned |
-| 0.2.0 beta | Broader testing and Harbour compliance | Planned |
-
-The planned implementation order after Alpha9 is Alpha10 (history and favourites), Alpha11 (camera and image translation), Alpha12 (offline text-to-speech), Alpha13 (offline speech recognition), then 0.2.0 beta.
-
 ## Developer documentation
+
+Lingua uses a native Qt Quick / Silica interface and background processing. The translation and recognition engines are isolated in private shared libraries with narrow C interfaces. Model files are installed separately from the application.
+
+The native builds use Bergamot/Marian, CTranslate2 4.6.0 with SentencePiece 0.2.0, Tesseract 5.5.0 and Leptonica 1.85.0. The OCR checksum preparation script generates a manifest from the upstream recognition model tag on the build host.
 
 - [Model repository audit](docs/model-sources.md)
 - [Tatoeba / Marian and M2M-100 preparation](docs/alpha6d-experiments.md)
 - [Mozilla model preparation](docs/alpha6e-mozilla.md)
-- [CTranslate2 ARM64 experiment](docs/alpha7-ct2.md)
+- [CTranslate2 ARM64 experiment and benchmarking](docs/alpha7-ct2.md)
 
-## Architecture
-
-The native Qt/Silica interface uses a dedicated translation worker. Bergamot is loaded lazily through a private shared library with a narrow C ABI, keeping its implementation symbols separate from the graphical application. Models are downloaded and stored locally, separately from the RPM. CTranslate2 follows the same isolation approach and is included in the RPM.
+The standalone OCR probe can be built with `sfdk build-shell bash scripts/build-ocr-probe.sh`; use `bash scripts/prepare-ocr-test.sh` to prepare a sample recognition fixture on the host.
 
 ## Licence and acknowledgements
 
-The current RPM declares MPL-2.0 and MIT licensing. Upstream libraries and model files carry their own licences; consult their respective notices and model cards. A dedicated repository-level licence file and full redistribution review remain outstanding.
+Lingua builds upon the work of the Sailfish OS community and the developers and contributors behind Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract, Leptonica, TranslateLocally, OPUS-MT, HPLT and Mozilla Firefox Translations.
 
-Lingua builds upon the work of the Sailfish OS community, Bergamot, Marian NMT, TranslateLocally, the OPUS-MT team, HPLT, Mozilla and SentencePiece. The optional universal pack also uses CTranslate2 and Meta's M2M-100 model.
+The current RPM declares MPL-2.0, MIT, Apache-2.0 and BSD-2-Clause licensing and includes upstream library notices. Individual models have their own licensing and attribution requirements. Consult the respective upstream licences and model cards. A repository-level licence and full redistribution review remain outstanding; public source availability alone does not establish a licence for redistribution of the whole application.
 
-Contributions, model compatibility reports and device test results are welcome through [GitHub Issues](https://github.com/RevMikeG/harbour-lingua/issues).
+---
+
+<p align="center"><strong>Lingua — your words, your device.</strong></p>

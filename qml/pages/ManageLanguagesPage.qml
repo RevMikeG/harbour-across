@@ -34,6 +34,8 @@ Page {
                 }
                 onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml"))
             }
+            SectionHeader { text: qsTr("Image translation") }
+            BackgroundItem { width: parent.width; height: Theme.itemSizeLarge; Label { x: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Recognition languages") } onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml")) }
         }
         VerticalScrollDecorator {}
     }

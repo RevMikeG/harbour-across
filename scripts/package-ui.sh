@@ -11,6 +11,7 @@ else
 fi
 test -s "$enginebuild/app/liblingua-engine.so"
 bash scripts/build-ct2-probe.sh
+test -s "$root/.build/ocr-aarch64/liblingua-ocr.so" || bash scripts/build-ocr-probe.sh
 mkdir -p .build/ui
 cd .build/ui
 qmake "$root/app/harbour-lingua.pro"
@@ -23,7 +24,8 @@ mkdir -p "$stage/$name/licenses" "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPM
 install -m755 .build/ui/harbour-lingua "$stage/$name/harbour-lingua"
 install -m755 "$enginebuild/app/liblingua-engine.so" "$stage/$name/liblingua-engine.so"
 install -m755 "$root/.build/ct2-aarch64/liblingua-ct2.so" "$stage/$name/liblingua-ct2.so"
-for dep in ctranslate2 ct2-sentencepiece; do
+install -m755 "$root/.build/ocr-aarch64/liblingua-ocr.so" "$stage/$name/liblingua-ocr.so"
+for dep in ctranslate2 ct2-sentencepiece ocr-leptonica ocr-tesseract; do
   while IFS= read -r -d '' f; do
     rel="$(realpath --relative-to="$root/.build/$dep" "$f")"
     install -Dm644 "$f" "$stage/$name/licenses/$dep/$rel"

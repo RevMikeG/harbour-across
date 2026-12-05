@@ -11,3 +11,5 @@ LIBS += -larchive
 HEADERS += universal.h
 
 HEADERS += history.h
+
+HEADERS += ocr.h

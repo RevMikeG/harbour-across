@@ -28,6 +28,7 @@ Page {
             MenuItem { text: qsTr("About Lingua"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
             MenuItem { text: qsTr("Settings"); enabled: !translator.busy; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml")) }
             MenuItem { text: qsTr("Manage languages"); onClicked: pageStack.push(Qt.resolvedUrl("ManageLanguagesPage.qml")) }
+            MenuItem { text: qsTr("Translate from image"); enabled: !translator.busy&&!ocr.busy; onClicked: {translator.unload();pageStack.push(Qt.resolvedUrl("ImageTranslatePage.qml"),{originalLanguage:page.fromCode,useText:function(text,code){page.choose(code,page.toCode);source.text=text}})} }
             MenuItem { text: qsTr("Clear translation"); enabled: !translator.busy; onClicked: { source.text=""; translator.clear() } }
         }
         Column {

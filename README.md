@@ -11,7 +11,7 @@ No translation account, API key, subscription or cloud inference is required. Li
 ## Development status
 
 **Current tested application: 0.1.0 Alpha8a (AArch64).**  
-**Development: Alpha9a1 — dual-engine preferences and segmented translation.**
+**Development: Alpha10a — local translation history and favourites.**
 
 Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha8a has been reported working on a Jolla device; not every model or hardware configuration has been tested.
 
@@ -34,6 +34,8 @@ Lingua is an early development project, not yet a production release or a Harbou
 - GitHub Releases distribution with automatic SHA-256 verification and installation progress (Alpha8b).
 - Dedicated-model preference, optional universal preference, and longer segmented translations (Alpha9a, pending device testing).
 
+- Optional local translation history (off by default), up to 200 ordinary entries, searchable favourites and individual or bulk deletion (Alpha10a).
+
 ## Getting started
 
 Install the AArch64 RPM built for your compatible Sailfish OS device. Open Lingua and use the main pull-down menu:
@@ -54,6 +56,12 @@ Open **Universal language pack** from the pull-down menu and choose **Download u
 GitHub download integration requires end-to-end device testing. The previously tested local import remains available, subject to Sailjail file access.
 
 By default dedicated models take priority; the universal model is used when no dedicated model is installed. Alpha9a adds a **Prefer universal model** switch. Model quality varies across languages. Only one engine's model is kept loaded at a time.
+
+### History and favourites
+
+Open **History and favourites** from the translation page's pull-down menu. Automatic history is off by default and can be enabled there. Successful translations are stored on the device, with duplicate entries refreshed and the most recent 200 ordinary entries retained. Favourites are protected from automatic pruning. Use **Add to favourites** on a result to save it explicitly even with history disabled.
+
+Search either original or translated text, filter favourites, tap to restore a saved translation without inference, or use the context menu to copy, favourite or delete. Clear ordinary history without deleting favourites, or delete everything. Turning history off stops future automatic recording; it does not erase existing entries. The history file is local, owner-readable/writable, and not separately encrypted. A 32 MiB storage limit applies to the complete history file.
 
 ## Language models
 
@@ -131,13 +139,13 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.9.alpha9a1.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.10.alpha10a.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.1.0-0.9.alpha9a1.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.1.0-0.10.alpha10a.aarch64.rpm
 ```
 
 ## CTranslate2 engine and model development
@@ -163,7 +171,7 @@ See [Alpha7 native engine experiment](docs/alpha7-ct2.md) for the standalone pro
 | Alpha7 | Native CTranslate2 ARM64 engine | Tested |
 | Alpha8 | Optional M2M-100 universal offline pack | Local installation tested; GitHub download pending device test |
 | Alpha9 | Dual-engine selection and optimisation | Alpha9a in development |
-| Alpha10 | Translation history and favourites | Planned |
+| Alpha10 | Translation history and favourites | Alpha10a in development |
 | Alpha11 | Camera and image translation | Planned |
 | Alpha12 | Offline text-to-speech | Planned |
 | Alpha13 | Offline speech recognition | Planned |

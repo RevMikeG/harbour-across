@@ -24,6 +24,7 @@ Page {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
+            MenuItem { text: qsTr("History and favourites"); enabled: !translator.busy; onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"),{restoreEntry:function(entry){page.choose(entry.from,entry.to);source.text=entry.source;translator.restore(entry.target,entry.engine)}}) }
             MenuItem { text: qsTr("About Lingua"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
             MenuItem { text: qsTr("Universal language pack"); onClicked: pageStack.push(Qt.resolvedUrl("UniversalPage.qml")) }
             MenuItem { text: qsTr("Downloaded languages"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) }
@@ -113,6 +114,14 @@ Page {
                 enabled: translator.result.length>0 && !translator.busy
                 onClicked: Clipboard.text=translator.result
             }
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: translator.result.length>0
+                enabled: !translator.busy
+                text: {var revision=historyStore.revision;return historyStore.isFavourite(source.text,translator.result,page.fromCode,page.toCode)?qsTr("Remove from favourites"):qsTr("Add to favourites")}
+                onClicked: historyStore.toggleCurrent(source.text,translator.result,page.fromCode,page.toCode,translator.resultEngine)
+            }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; visible: historyStore.error.length>0; text: historyStore.error }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2*x

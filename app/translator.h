@@ -63,6 +63,7 @@ class Translator : public QObject {
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     Q_PROPERTY(QString result READ result NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
+    Q_PROPERTY(QString resultEngine READ resultEngine NOTIFY changed)
     Q_PROPERTY(double progress READ progress NOTIFY changed)
     Q_PROPERTY(bool preferUniversal READ preferUniversal WRITE setPreferUniversal NOTIFY changed)
 public:
@@ -72,7 +73,7 @@ public:
         connect(this,&Translator::requested,worker,&TranslationWorker::run,Qt::QueuedConnection);
         connect(worker,&TranslationWorker::completed,this,[this](QString text,QString error){
             active=false;fraction=0;
-            if(!cancelled){output=text; failure=error;}else failure.clear();
+            if(!cancelled){output=text; failure=error;if(error.isEmpty()&&!text.isEmpty()){lastEngine=pendingEngine;emit translated(pendingText,text,pendingFrom,pendingTo,pendingEngine);}}else failure.clear();
             emit changed();
         });
         connect(worker,&TranslationWorker::advanced,this,[this](double value){if(active&&!cancelled){fraction=value;emit changed();}});
@@ -87,6 +88,8 @@ public:
     bool preferUniversal()const{return QSettings("uk.thegreens","Lingua").value("engine/preferUniversal",false).toBool();}
     void setPreferUniversal(bool value){if(active||preferUniversal()==value)return;QSettings("uk.thegreens","Lingua").setValue("engine/preferUniversal",value);clear();emit changed();}
     QString result() const{return output;}
+    QString resultEngine()const{return lastEngine;}
+    Q_INVOKABLE void restore(QString text,QString engine){if(!active){output=text;lastEngine=engine;failure.clear();emit changed();}}
     QString error() const{return failure;}
     QString config(const QString &from,const QString &to) const {
         const QString base=QDir::homePath()+"/.local/share/harbour-lingua/models/";
@@ -114,26 +117,28 @@ public:
     Q_INVOKABLE bool available(const QString &from,const QString &to) const {return !engineFor(from,to).isEmpty();}
     Q_INVOKABLE void translate(const QString &text,const QString &from,const QString &to){
         if(active)return;
-        output.clear();failure.clear();
+        output.clear();failure.clear();lastEngine.clear();
         const QString engine=engineFor(from,to);
         const bool universal=engine=="M2M-100";
         const QString cfg=universal?universalRoot():config(from,to);
         if(engine.isEmpty()){failure="Offline model not installed for this direction";emit changed();return;}
         if(text.trimmed().isEmpty()){emit changed();return;}
         if(text.size()>10000){failure="Please use fewer than 10,000 characters";emit changed();return;}
+        pendingText=text;pendingFrom=from;pendingTo=to;pendingEngine=engine;
         cancelled=false;worker->stop.store(false);fraction=0;active=true;emit changed();
         emit requested(cfg,text,from,to,universal);
     }
     Q_INVOKABLE void unload(){if(!active)QMetaObject::invokeMethod(worker,"reset",Qt::BlockingQueuedConnection);}
-    Q_INVOKABLE void clear(){if(!active){output.clear();failure.clear();emit changed();}}
+    Q_INVOKABLE void clear(){if(!active){output.clear();failure.clear();lastEngine.clear();emit changed();}}
     Q_INVOKABLE void cancel(){if(active){cancelled=true;worker->stop.store(true);failure="Cancelling: waiting for the current translation to finish";emit changed();}}
 signals:
     void changed();
     void requested(QString config,QString input,QString from,QString to,bool universal);
+    void translated(QString source,QString target,QString from,QString to,QString engine);
 private:
     QThread thread;
     TranslationWorker *worker;
     bool active=false,cancelled=false;
     double fraction=0;
-    QString output,failure;
+    QString output,failure,lastEngine,pendingText,pendingFrom,pendingTo,pendingEngine;
 };

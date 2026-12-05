@@ -9,3 +9,5 @@ HEADERS += modelinstall.h
 LIBS += -larchive
 
 HEADERS += universal.h
+
+HEADERS += history.h

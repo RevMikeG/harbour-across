@@ -17,7 +17,7 @@ Page {
                 fillMode: Image.PreserveAspectFit
             }
             Label { anchors.horizontalCenter: parent.horizontalCenter; text: "Lingua"; font.pixelSize: Theme.fontSizeExtraLarge }
-            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.1.0 · Alpha11e"; color: Theme.secondaryColor }
+            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.1.0 · Alpha11e1"; color: Theme.secondaryColor }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; text: qsTr("Native, private, offline translation for Sailfish OS.") }
             SectionHeader { text: qsTr("Translation") }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Download dedicated language packs or the optional universal pack supporting 100 languages. Translate directly between supported languages using Bergamot / Marian and CTranslate2 / M2M-100.") }

@@ -18,7 +18,7 @@ Lingua is a native Sailfish OS translation app that runs neural translation and 
 
 No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
 
-> **Early access:** Lingua is currently in alpha development for AArch64 Sailfish OS devices. Alpha11d1 has been tested on a Jolla; Alpha11e is the current development build and awaits device testing. Lingua is not yet Harbour-approved. Please report bugs and compatibility issues.
+> **Early access:** Lingua is currently in alpha development for AArch64 Sailfish OS devices. Alpha11d1 has been tested on a Jolla; Alpha11e1 (including the expanded About page) is the current development build and awaits device testing. Lingua is not yet Harbour-approved. Please report bugs and compatibility issues.
 
 ## Features
 
@@ -204,13 +204,13 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.11.alpha11e.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.11.alpha11e1.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11e.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11e1.aarch64.rpm
 ```
 
 ## Developer documentation

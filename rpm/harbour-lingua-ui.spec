@@ -1,6 +1,6 @@
 Name: harbour-lingua
 Version: 0.1.0
-Release: 0.9.alpha9a
+Release: 0.9.alpha9a1
 Summary: Native offline translator for Sailfish OS
 License: MPL-2.0 AND MIT
 URL: https://github.com/RevMikeG/harbour-lingua

@@ -39,7 +39,7 @@ public slots:
                         if(segment.trimmed().isEmpty()){output+=segment;continue;}
                         if(stop.load()){emit completed(QString(),QString());return;}
                         auto text=linguaCt2Translate(config.toStdString(),from.toStdString(),to.toStdString(),segment.toUtf8().toStdString());
-                        if(!output.isEmpty()&&!output.back().isSpace())output+=' ';
+                        if(!output.isEmpty()&&!output.at(output.size()-1).isSpace())output+=' ';
                         output+=QString::fromUtf8(text.data(),int(text.size())).trimmed();
                         emit advanced(qMin(0.99,double(consumed+end)/input.size()));
                     }

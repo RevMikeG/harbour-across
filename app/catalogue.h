@@ -69,7 +69,9 @@ public:
     }
     Q_INVOKABLE QString languageName(QString code)const {
         for(const auto &item:langs){auto m=item.toMap();if(m.value("code").toString()==code)return m.value("name").toString();}
-        if(code=="en")return tr("English");if(code=="de")return tr("German");if(code=="fr")return tr("French");
+        if(code=="en")return tr("English");
+        if(code=="de")return tr("German");
+        if(code=="fr")return tr("French");
         QLocale locale(code);QString name=QLocale::languageToString(locale.language());
         return locale.language()==QLocale::C?code:name;
     }

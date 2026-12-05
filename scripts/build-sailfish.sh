@@ -18,6 +18,7 @@ if grep -Fq 'execute_process(COMMAND git submodule update --init --recursive --n
 fi
 cmake -S "$src" -B "$build" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_ARCH=armv8-a -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
   -DCOMPILE_CPU=ON -DCOMPILE_CUDA=OFF -DCOMPILE_WASM=OFF \
   -DCOMPILE_TESTS=OFF -DCOMPILE_LIBRARY_ONLY=ON \
   -DUSE_RUY=ON -DUSE_RUY_SGEMM=ON -DUSE_ONNX_SGEMM=OFF \

@@ -18,7 +18,7 @@ public:
         connect(&process,&QProcess::errorOccurred,this,[this](QProcess::ProcessError e){
             if(e==QProcess::FailedToStart) { timer.stop(); failure="Could not start offline engine"; emit changed(); }
         });
-        connect(&process,QOverload<int,QProcess::ExitStatus>::of(&QProcess::finished),this,[this](int code,QProcess::ExitStatus status){
+        connect(&process,static_cast<void (QProcess::*)(int, QProcess::ExitStatus)>(&QProcess::finished),this,[this](int code,QProcess::ExitStatus status){
             timer.stop();
             if(code==0 && status==QProcess::NormalExit && failure.isEmpty()) output=QString::fromUtf8(process.readAllStandardOutput()).trimmed();
             else if(failure.isEmpty()) failure="Translation failed. Check the installed model.";

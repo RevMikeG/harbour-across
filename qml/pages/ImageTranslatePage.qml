@@ -46,10 +46,11 @@ Page {
             ValueButton {
                 width: parent.width
                 label: qsTr("Recognition language")
-                value: {var revision=ocr.revision;var all=ocr.installedLanguages();for(var i=0;i<all.length;i++)if(all[i].code===page.language)return all[i].name;return qsTr("Choose language")}
+                value: {var revision=ocr.revision;var all=ocr.languages();for(var i=0;i<all.length;i++)if(all[i].code===page.language)return all[i].name+(ocr.installed(page.language)?"":" · "+qsTr("Not installed"));return qsTr("Choose or download language")}
                 enabled: !ocr.busy
-                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{choices:ocr.installedLanguages(),selected:page.language,callback:function(code){page.language=code}})
+                onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml"),{selectMode:true,choose:function(code){page.language=code;recognised.text="";ocr.clear()}})
             }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; visible: !page.language; text: qsTr("Recognition uses separate language packs. Choose a language above to download it once for offline use.") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Manage recognition languages"); enabled: !ocr.busy; onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml")) }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Recognise text"); enabled: !ocr.busy&&page.imagePath.length>0&&page.language.length>0&&ocr.installed(page.language); onClicked: {page.recognising=true;recognised.text="";ocr.recognise(page.imagePath,page.language)} }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: ocr.busy; visible: running; size: BusyIndicatorSize.Medium }

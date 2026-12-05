@@ -10,8 +10,8 @@ No translation account, API key, subscription or cloud inference is required. Li
 
 ## Development status
 
-**Current tested application: 0.1.0 Alpha10a (AArch64).**  
-**Development: Alpha11d — offline OCR, local image browser and native camera capture.**
+**Current tested application: 0.1.0 Alpha11d (AArch64; recognition-language selector issue reported).**  
+**Development: Alpha11d1 — recognition-language selection and download usability fix.**
 
 Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha8, Alpha9 and Alpha10 have been reported working on a Jolla device; not every model or hardware configuration has been tested.
 
@@ -140,13 +140,13 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.11.alpha11d.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.11.alpha11d1.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11d.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11d1.aarch64.rpm
 ```
 
 ## CTranslate2 engine and model development
@@ -171,7 +171,7 @@ bash scripts/fetch-ocr.sh
 sfdk build-shell bash scripts/build-ocr-probe.sh
 ```
 
-Native OCR was tested on a Jolla using the standalone probe. Alpha11c integrates image import, preview, recognition data downloads for 49 languages, editable text and transfer to the translation page. Open Translate from image in the pull-down menu. Models are downloaded over HTTPS from the official tessdata_fast 4.1.0 tag; independent model checksums are not yet implemented. Pictures permission is required for gallery import. Alpha11d adds native QtMultimedia camera capture and an image browser restricted to Pictures, replacing the problematic native picker import. Camera permission is required. Captures use a temporary application cache file. Device testing is pending. Settings and Manage languages are already implemented in Alpha11a, pending device testing.
+Native OCR was tested on a Jolla using the standalone probe. Alpha11c integrates image import, preview, recognition data downloads for 49 languages, editable text and transfer to the translation page. Open Translate from image in the pull-down menu. Models are downloaded over HTTPS from the official tessdata_fast 4.1.0 tag; independent model checksums are not yet implemented. Pictures permission is required for gallery import. Alpha11d adds native QtMultimedia camera capture and an image browser restricted to Pictures, replacing the problematic native picker import. Camera permission is required. Captures use a temporary application cache file. Camera and image import have been reported working. Alpha11d1 makes the recognition selector list both installed and downloadable OCR languages; selecting a missing language explicitly downloads it. This selector fix awaits device testing.
 
 ## Roadmap
 
@@ -184,7 +184,7 @@ Native OCR was tested on a Jolla using the standalone probe. Alpha11c integrates
 | Alpha8 | Optional M2M-100 universal offline pack | Tested |
 | Alpha9 | Dual-engine selection and optimisation | Tested |
 | Alpha10 | Translation history and favourites | Tested |
-| Alpha11 | Camera and image translation | Alpha11d: local image browser and camera, pending device testing |
+| Alpha11 | Camera and image translation | Alpha11d1: recognition language selector fix, pending testing |
 | Alpha12 | Offline text-to-speech | Planned |
 | Alpha13 | Offline speech recognition | Planned |
 | 0.2.0 beta | Broader testing and Harbour compliance | Planned |

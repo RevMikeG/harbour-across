@@ -50,11 +50,22 @@ public:
         std::sort(out.begin(),out.end(),[](const QVariant &a,const QVariant &b){return QString::localeAwareCompare(a.toMap().value("name").toString(),b.toMap().value("name").toString())<0;});
         return out;
     }
+    Q_INVOKABLE QVariantList filteredLanguages(QString query)const{
+        QVariantList out;
+        query=query.trimmed();
+        for(const auto &v:languages()){
+            auto m=v.toMap();
+            if(query.isEmpty()||m.value("name").toString().contains(query,Qt::CaseInsensitive)||m.value("code").toString().contains(query,Qt::CaseInsensitive))out.append(v);
+        }
+        return out;
+    }
     Q_INVOKABLE QVariantList installedLanguages()const{QVariantList out;for(const auto &v:languages())if(installed(v.toMap().value("code").toString()))out.append(v);return out;}
     Q_INVOKABLE bool installed(QString code)const{return valid(code)&&QFileInfo(root()+"/"+code+".traineddata").size()>0;}
     Q_INVOKABLE QString preferred(QString translationCode)const{
         for(const auto &v:installedLanguages()){auto m=v.toMap();if(m.value("translationCode").toString()==translationCode)return m.value("code").toString();}
-        return installed("eng")?QString("eng"):QString();
+        if(installed("eng"))return QString("eng");
+        const auto available=installedLanguages();
+        return available.isEmpty()?QString():available.first().toMap().value("code").toString();
     }
     Q_INVOKABLE QString localUrl(QString path)const{return path.startsWith("file:")?path:QUrl::fromLocalFile(path).toString();}
     Q_INVOKABLE QString picturesDirectory()const{return QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);}

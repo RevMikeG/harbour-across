@@ -17,6 +17,8 @@ test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prep
 mkdir -p .build/ui
 cd .build/ui
 qmake "$root/app/harbour-lingua.pro"
+# Check the generated link dependencies before invoking make.
+grep -F "$root/.build/harbour-prefix/lib/libarchive.a" Makefile >/dev/null || { echo "Private archive path missing from generated Makefile" >&2; exit 1; }
 # qmake does not always relink an existing executable when LIBS changes.
 if [[ -s harbour-lingua ]] && readelf -d harbour-lingua | grep -F "libarchive.so" >/dev/null; then
   echo "Relinking UI against private static libarchive"

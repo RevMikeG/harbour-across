@@ -6,7 +6,7 @@ SOURCES += main.cpp engine-loader.cpp
 HEADERS += translator.h engine.h catalogue.h
 
 HEADERS += modelinstall.h
-PRIVATE_DEPS = $PWD/../.build/harbour-prefix
+PRIVATE_DEPS = $$clean_path($$PWD/../.build/harbour-prefix)
 INCLUDEPATH += $PRIVATE_DEPS/include
 LIBS += $PRIVATE_DEPS/lib/libarchive.a $PRIVATE_DEPS/lib/libzstd.a $PRIVATE_DEPS/lib/libz.a -pthread
 QMAKE_LFLAGS += -Wl,--exclude-libs,ALL

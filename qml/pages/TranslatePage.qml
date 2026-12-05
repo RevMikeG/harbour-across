@@ -14,7 +14,7 @@ Page {
         }
         return result
     }
-    function resetResult() { if(speech.busy)speech.stop();translator.clear() }
+    function resetResult() { translator.clear() }
     function choose(from,to) {
         fromCode=from;toCode=to
         catalogue.saveLanguages(from,to)
@@ -83,12 +83,11 @@ Page {
                 Button { text: qsTr("Paste"); enabled: !translator.busy; onClicked: source.text=Clipboard.text }
                 Button { text: qsTr("Clear"); enabled: !translator.busy; onClicked: source.text="" }
             }
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: speech.busy&&speech.section==="source"?qsTr("Stop speech"):qsTr("Listen to original"); visible: speech.supported(page.fromCode); enabled: !translator.busy&&source.text.trim().length>0&&(!speech.busy||speech.section==="source"); onClicked: {if(speech.busy)speech.stop();else speech.say(source.text,page.fromCode,"source")} }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: translator.busy ? qsTr("Cancel") : qsTr("Translate")
                 enabled: translator.busy || (page.modelReady && source.text.trim().length>0)
-                onClicked: { if(translator.busy) translator.cancel(); else { speech.stop(); source.focus=false; translator.translate(source.text,page.fromCode,page.toCode) } }
+                onClicked: { if(translator.busy) translator.cancel(); else { source.focus=false; translator.translate(source.text,page.fromCode,page.toCode) } }
             }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: translator.busy; visible: running; size: BusyIndicatorSize.Medium }
             ProgressBar { width: parent.width; minimumValue: 0; maximumValue: 1; value: translator.progress; visible: translator.busy && translator.progress>0 }
@@ -101,8 +100,6 @@ Page {
                 color: Theme.highlightColor
                 text: translator.result || qsTr("Your translation will appear here")
             }
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: speech.busy&&speech.section==="target"?qsTr("Stop speech"):qsTr("Listen to translation"); visible: speech.supported(page.toCode)&&translator.result.length>0; enabled: !translator.busy&&(!speech.busy||speech.section==="target"); onClicked: {if(speech.busy)speech.stop();else speech.say(translator.result,page.toCode,"target")} }
-            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; visible: speech.status.length>0; text: speech.status }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Copy translation")

@@ -13,15 +13,15 @@ test -s "$enginebuild/app/liblingua-engine.so"
 bash scripts/build-ct2-probe.sh
 test -s "$root/.build/ocr-aarch64/liblingua-ocr.so" || bash scripts/build-ocr-probe.sh
 test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prepare-ocr-checksums.sh on the host first"; exit 1; }
-test -s "$root/.build/picotts-import/third_party/picotts/lib/picoapi.c" || { echo "Run bash scripts/fetch-picotts.sh on the host first"; exit 1; }
 mkdir -p .build/ui
 cd .build/ui
 qmake "$root/app/harbour-lingua.pro"
 make -j2
 cd "$root"
-name=harbour-lingua-0.1.0
+name=harbour-lingua-0.2.0
 stage="$root/.build/package-ui"
 top="$root/.build/rpmbuild-ui"
+rm -rf "$stage/$name"
 mkdir -p "$stage/$name/licenses" "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 install -m755 .build/ui/harbour-lingua "$stage/$name/harbour-lingua"
 install -m755 "$enginebuild/app/liblingua-engine.so" "$stage/$name/liblingua-engine.so"
@@ -34,11 +34,6 @@ for dep in ctranslate2 ct2-sentencepiece ocr-leptonica ocr-tesseract; do
   done < <(find "$root/.build/$dep" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' \) -not -path '*/.git/*' -print0)
 done
 cp -a qml icons harbour-lingua.desktop "$stage/$name/"
-mkdir -p "$stage/$name/assets/picotts" "$stage/$name/licenses/picotts"
-cp -a "$root/.build/picotts-import/assets/picotts/voices" "$stage/$name/assets/picotts/"
-for notice in COPYING NOTICE UPSTREAM-README.md UPSTREAM-REVISION; do
-  install -m644 "$root/.build/picotts-import/third_party/picotts/$notice" "$stage/$name/licenses/picotts/$notice"
-done
 install -m644 "$root/.build/ocr-checksums/sha256.txt" "$stage/$name/ocr-sha256.txt"
 # Raster launcher assets are generated from the checked-in design before packaging.
 for size in 86 108 128 172; do

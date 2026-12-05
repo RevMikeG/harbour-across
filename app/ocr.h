@@ -56,7 +56,26 @@ public:
         for(const auto &v:installedLanguages()){auto m=v.toMap();if(m.value("translationCode").toString()==translationCode)return m.value("code").toString();}
         return installed("eng")?QString("eng"):QString();
     }
-    Q_INVOKABLE QString localUrl(QString path)const{return QUrl::fromLocalFile(path).toString();}
+    Q_INVOKABLE QString localUrl(QString path)const{return path.startsWith("file:")?path:QUrl::fromLocalFile(path).toString();}
+    Q_INVOKABLE QString picturesDirectory()const{return QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);}
+    Q_INVOKABLE QString capturePath()const{
+        QString dir=QStandardPaths::writableLocation(QStandardPaths::CacheLocation)+"/ocr";
+        if(!QDir().mkpath(dir))return {};
+        return dir+"/capture.jpg";
+    }
+    Q_INVOKABLE void discardCapture(){QFile::remove(capturePath());}
+    Q_INVOKABLE QVariantList imageFiles(QString path)const{
+        QVariantList out;
+        QString rootPath=QFileInfo(picturesDirectory()).canonicalFilePath();
+        QString actual=QFileInfo(path).canonicalFilePath();
+        if(rootPath.isEmpty()||actual.isEmpty()||(actual!=rootPath&&!actual.startsWith(rootPath+"/")))return out;
+        QDir d(actual);
+        for(const auto &info:d.entryInfoList(QDir::Dirs|QDir::NoDotAndDotDot|QDir::NoSymLinks,QDir::Name|QDir::IgnoreCase))
+            out.append(QVariantMap{{"name",info.fileName()},{"path",info.absoluteFilePath()},{"folder",true}});
+        for(const auto &info:d.entryInfoList(QStringList{"*.jpg","*.jpeg","*.png","*.bmp","*.webp"},QDir::Files|QDir::NoSymLinks,QDir::Time))
+            out.append(QVariantMap{{"name",info.fileName()},{"path",info.absoluteFilePath()},{"folder",false}});
+        return out;
+    }
     Q_INVOKABLE void clear(){if(!active){result.clear();message.clear();emit changed();}}
     Q_INVOKABLE void remove(QString code){
         if(active||!valid(code))return;

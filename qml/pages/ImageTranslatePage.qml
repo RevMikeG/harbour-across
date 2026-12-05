@@ -1,6 +1,5 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import Sailfish.Pickers 1.0
 Page {
     id: page
     property string originalLanguage: "en"
@@ -16,13 +15,22 @@ Page {
             if(!page.language||!ocr.installed(page.language))page.language=ocr.preferred(page.originalLanguage)
         }
     }
-    function chooseImage() {
-        var picker=pageStack.push(pickerComponent)
-        picker.selectedContentPropertiesChanged.connect(function(){
-            if(picker.selectedContentProperties.filePath){page.imagePath=picker.selectedContentProperties.filePath;recognised.text="";ocr.clear()}
-        })
+    function acceptImage(path) {
+        page.imagePath=path
+        recognised.text=""
+        ocr.clear()
     }
-    Component { id: pickerComponent; ImagePickerPage {} }
+    function openOptional(file,properties) {
+        var component=Qt.createComponent(Qt.resolvedUrl(file))
+        if(component.status===Component.Ready)pageStack.push(component,properties)
+        else page.loadError=component.errorString()
+    }
+    property string loadError: ""
+    Component.onDestruction: if(!ocr.busy)ocr.discardCapture()
+    function chooseImage() {
+        page.loadError=""
+        pageStack.push(Qt.resolvedUrl("LocalImagePickerPage.qml"),{choose:function(path){page.acceptImage(path)}})
+    }
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: content.height+Theme.paddingLarge
@@ -32,7 +40,9 @@ Page {
             spacing: Theme.paddingMedium
             PageHeader { title: qsTr("Translate from image") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Choose photograph or screenshot"); enabled: !ocr.busy; onClicked: page.chooseImage() }
-            Image { width: parent.width; height: Theme.itemSizeHuge*3; visible: page.imagePath.length>0; source: page.imagePath?ocr.localUrl(page.imagePath):""; fillMode: Image.PreserveAspectFit; sourceSize.width: 1000; sourceSize.height: 1000; asynchronous: true }
+            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Take photograph"); enabled: !ocr.busy; onClicked: {page.loadError="";page.openOptional("OcrCameraPage.qml",{captured:function(path){page.acceptImage(path)}})} }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; visible: page.loadError.length>0; text: page.loadError }
+            Image { width: parent.width; height: Theme.itemSizeHuge*3; visible: page.imagePath.length>0; source: page.imagePath?ocr.localUrl(page.imagePath):""; cache: false; fillMode: Image.PreserveAspectFit; sourceSize.width: 1000; sourceSize.height: 1000; asynchronous: true }
             ValueButton {
                 width: parent.width
                 label: qsTr("Recognition language")

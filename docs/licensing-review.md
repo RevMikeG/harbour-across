@@ -2,7 +2,7 @@
 
 Status: preliminary component-level review; not a completed redistribution clearance.
 
-The repository currently has no application-level LICENSE. MPL-2.0 is proposed for the original Lingua code, subject to the copyright holder's approval. Existing third-party licences and notices must remain intact.
+The maintainer approved MPL-2.0 for original Lingua code. LICENSE and COPYRIGHT are now included. Existing third-party licences and notices must remain intact.
 
 | Component | Upstream licence (primary) | Source |
 | --- | --- | --- |
@@ -21,9 +21,9 @@ This table does not exhaust transitive dependencies (including Marian and CTrans
 
 ## Release gates
 
-- Obtain the copyright holder's approval for the application licence and review any incorporated application code or assets for provenance.
-- Inspect all linked dependency licences, including nested submodules, and update the RPM License field accordingly.
-- Ensure required notices are shipped. The current notice collector does not match British-spelled LICENCE files or names such as COPYRIGHT; zlib also carries licensing in its source headers. Explicitly inspect these.
+- Application licence approved; review incorporated application code and assets for provenance.
+- Inspect all linked dependency licences, including nested submodules, and verify the RPM License field, which now includes BSD-3-Clause and Zlib, against the actual linked components.
+- Ensure required notices are shipped. The notice collector now includes LICENCE, COPYRIGHT, AUTHORS, PATENTS and LEGAL filenames, and the zlib public header. Inspect the actual packaged notices for completeness.
 - Provide corresponding source for MPL-covered files including build-time modifications, and retain applicable source notices. Record the exact revisions and build patches for reproducibility. A public upstream link alone does not cover locally modified files.
 - Review the separate model repository and model-specific terms. The application RPM does not bundle translation or OCR weights.
 - Rebuild after metadata or notice changes, rerun Harbour validation and verify installation before publishing.

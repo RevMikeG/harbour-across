@@ -27,3 +27,5 @@ The beta is not a stable release. Translation and recognition accuracy vary by l
 ## Validation status
 
 The maintainer reports successful Harbour validation of the 0.2.0-1 AArch64 RPM and successful device testing. The final qmake dependency correction is committed as f18d0cbc810434a8f51e91a4cf3861b14b6a3156. Store approval is not implied. Licence review and public distribution remain pending.
+
+Release 2 includes the approved MPL-2.0 application licence and expanded notices. Revalidation and inspection of the actual binary/source distribution are required before publication.

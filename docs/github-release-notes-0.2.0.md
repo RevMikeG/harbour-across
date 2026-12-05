@@ -18,6 +18,10 @@ Install the AArch64 RPM on a compatible Sailfish OS device. Download the require
 
 The 0.2.0-1 package passed Sailfish SDK Harbour validation and testing on a Jolla. This is a beta, not a Jolla Store-approved release. Other devices and language combinations may need further testing.
 
+## Licence
+
+Original Lingua code is licensed under MPL-2.0. Third-party components and language models retain their own licences.
+
 ## Feedback
 
 Please report reproducible issues at https://github.com/RevMikeG/harbour-lingua/issues, including device model, Sailfish OS version and language pair. Do not include private text or images.

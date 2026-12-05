@@ -18,7 +18,7 @@ Lingua is a native Sailfish OS translation app that runs neural translation and 
 
 No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
 
-> **0.2.0 Beta:** Lingua is entering public beta for AArch64 Sailfish OS devices. The 0.2.0-1 package has passed the Sailfish SDK Harbour validator and device testing on a Jolla. This is not Jolla Store approval. Feedback and compatibility reports are welcome.
+> **0.2.0 Beta:** Lingua is entering public beta for AArch64 Sailfish OS devices. The 0.2.0-1 package passed the Sailfish SDK Harbour validator and device testing on a Jolla. Release 2 adds licence notices and requires packaging verification. This is not Jolla Store approval. Feedback and compatibility reports are welcome.
 
 ## Features
 
@@ -207,13 +207,13 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.2.0-1.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.2.0-2.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.2.0-1.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.2.0-2.aarch64.rpm
 ```
 
 ## Developer documentation
@@ -233,7 +233,7 @@ The standalone OCR probe can be built with `sfdk build-shell bash scripts/build-
 
 Lingua builds upon the work of the Sailfish OS community and the developers and contributors behind Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract, Leptonica, TranslateLocally, OPUS-MT, HPLT and Mozilla Firefox Translations.
 
-The current RPM declares MPL-2.0, MIT, Apache-2.0 and BSD-2-Clause licensing (additional bundled dependency licences are included for review) and includes upstream library notices. Individual models have their own licensing and attribution requirements. Consult the respective upstream licences and model cards. A repository-level licence and full redistribution review remain outstanding; public source availability alone does not establish a licence for redistribution of the whole application.
+Lingua's original source code is licensed under the [Mozilla Public License 2.0](LICENSE). See [COPYRIGHT](COPYRIGHT) for attribution. Bundled third-party components and separately downloaded models retain their own licences. The RPM includes upstream notices; corresponding source for the release is to accompany the binary on GitHub Releases. See the [licensing review](docs/licensing-review.md) for remaining distribution checks.
 
 ---
 

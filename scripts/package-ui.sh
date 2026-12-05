@@ -31,6 +31,8 @@ stage="$root/.build/package-ui"
 top="$root/.build/rpmbuild-ui"
 rm -rf "$stage/$name"
 mkdir -p "$stage/$name/licenses" "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
+install -Dm644 LICENSE "$stage/$name/licenses/Lingua/LICENSE"
+install -Dm644 COPYRIGHT "$stage/$name/licenses/Lingua/COPYRIGHT"
 install -m755 .build/ui/harbour-lingua "$stage/$name/harbour-lingua"
 install -m755 "$enginebuild/app/liblingua-engine.so" "$stage/$name/liblingua-engine.so"
 install -m755 "$root/.build/ct2-aarch64/liblingua-ct2.so" "$stage/$name/liblingua-ct2.so"
@@ -39,8 +41,10 @@ for dep in ctranslate2 ct2-sentencepiece ocr-leptonica ocr-tesseract harbour-src
   while IFS= read -r -d '' f; do
     rel="$(realpath --relative-to="$root/.build/$dep" "$f")"
     install -Dm644 "$f" "$stage/$name/licenses/$dep/$rel"
-  done < <(find "$root/.build/$dep" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' \) -not -path '*/.git/*' -print0)
+  done < <(find "$root/.build/$dep" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' -o -iname 'licence*' -o -iname 'copyright*' -o -iname 'authors*' -o -iname 'patents*' -o -iname 'legal*' \) -not -path '*/.git/*' -print0)
 done
+# zlib's licence is also embedded in the public header.
+install -Dm644 "$root/.build/harbour-src/zlib/zlib.h" "$stage/$name/licenses/harbour-src/zlib/zlib.h"
 cp -a qml icons harbour-lingua.desktop "$stage/$name/"
 install -m644 "$root/.build/ocr-checksums/sha256.txt" "$stage/$name/ocr-sha256.txt"
 # Raster launcher assets are generated from the checked-in design before packaging.
@@ -51,7 +55,7 @@ src="$root/.build/bergamot"
 while IFS= read -r -d '' f; do
   rel="${f#"$src"/}"
   install -Dm644 "$f" "$stage/$name/licenses/$rel"
-done < <(find "$src" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' \) -not -path '*/.git/*' -print0)
+done < <(find "$src" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' -o -iname 'licence*' -o -iname 'copyright*' -o -iname 'authors*' -o -iname 'patents*' -o -iname 'legal*' \) -not -path '*/.git/*' -print0)
 # Strip staged copies only and fail if any forbidden system dependency remains.
 for binary in "$stage/$name/harbour-lingua" "$stage/$name/"*.so; do
   strip --strip-unneeded "$binary"

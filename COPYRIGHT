@@ -1,0 +1,7 @@
+Lingua — copyright 2026 Mike Green and contributors.
+
+Original Lingua source code and original application assets are licensed under the Mozilla Public License, version 2.0 (see LICENSE). Third-party code, assets and model weights remain under their respective upstream terms; this declaration does not relicense them.
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+Third-party notices accompany the binary under /usr/share/harbour-lingua/licenses/. Corresponding source and build scripts for the release are available from https://github.com/RevMikeG/harbour-lingua/releases and the tagged repository source.

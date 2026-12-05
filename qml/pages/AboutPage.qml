@@ -17,7 +17,7 @@ Page {
                 fillMode: Image.PreserveAspectFit
             }
             Label { anchors.horizontalCenter: parent.horizontalCenter; text: "Lingua"; font.pixelSize: Theme.fontSizeExtraLarge }
-            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.2.0 · Beta (1)"; color: Theme.secondaryColor }
+            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.2.0 · Beta (2)"; color: Theme.secondaryColor }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; text: qsTr("Native, private, offline translation for Sailfish OS.") }
             SectionHeader { text: qsTr("Translation") }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Download dedicated language packs or the optional universal pack supporting 100 languages. Translate directly between supported languages using Bergamot / Marian and CTranslate2 / M2M-100.") }
@@ -30,7 +30,7 @@ Page {
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Project on GitHub"); onClicked: Qt.openUrlExternally("https://github.com/RevMikeG/harbour-lingua") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Report an issue"); onClicked: Qt.openUrlExternally("https://github.com/RevMikeG/harbour-lingua/issues") }
             SectionHeader { text: qsTr("Open source acknowledgements") }
-            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Thanks to the Sailfish OS community and the developers of Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract and Leptonica, and the TranslateLocally, OPUS-MT, HPLT and Mozilla model projects. Upstream libraries and models have their own licences.") }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Thanks to the Sailfish OS community and the developers of Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract and Leptonica, and the TranslateLocally, OPUS-MT, HPLT and Mozilla model projects. Lingua’s original code is licensed under MPL-2.0. Upstream libraries and models have their own licences.") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Source and licence information"); onClicked: Qt.openUrlExternally("https://github.com/RevMikeG/harbour-lingua#licence-and-acknowledgements") }
         }
         VerticalScrollDecorator {}

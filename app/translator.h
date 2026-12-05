@@ -53,6 +53,8 @@ public:
         const QString file="config.intgemm8bitalpha.yml.bergamot.yml";
         for(const QString &dir : {base,alternate}) {
             for(const QString &suffix : {QString(),QStringLiteral(".student.tiny11")}) {
+                const QString modern=dir+from+"_"+to+"/"+file;
+                if(QFileInfo(modern).isReadable())return modern;
                 const QString path=dir+from+to+suffix+"/"+file;
                 if(QFileInfo(path).isReadable())return path;
             }

@@ -5,7 +5,7 @@ Page {
     property var codes: ["en","de","fr"]
     property int sourceIndex: 0
     property int targetIndex: 1
-    property bool modelReady: translator.available(codes[sourceIndex],codes[targetIndex])
+    property bool modelReady: { var revision=catalogue.revision; return translator.available(codes[sourceIndex],codes[targetIndex]) }
     function resetResult() { translator.clear() }
     SilicaFlickable {
         anchors.fill: parent

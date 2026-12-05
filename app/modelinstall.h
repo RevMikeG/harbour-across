@@ -1,0 +1,70 @@
+#pragma once
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QTemporaryDir>
+#include <QStandardPaths>
+#include <QRegularExpression>
+#include <QSaveFile>
+#include <archive.h>
+#include <archive_entry.h>
+#include <memory>
+inline QString modelRoot() { return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)+"/models"; }
+inline bool validCode(const QString &s) { return QRegularExpression("^[a-zA-Z0-9-]{2,16}$").match(s).hasMatch(); }
+inline QString installArchive(const QString &archivePath,const QString &from,const QString &to) {
+    if(!validCode(from)||!validCode(to)||from==to)return "Invalid language pair";
+    if(!QDir().mkpath(modelRoot()))return "Cannot create model directory";
+    QTemporaryDir temp(modelRoot()+"/extract-XXXXXX");
+    if(!temp.isValid())return "Cannot create temporary directory";
+    std::unique_ptr<archive,decltype(&archive_read_free)> a(archive_read_new(),archive_read_free);
+    archive_read_support_filter_gzip(a.get());
+    archive_read_support_format_tar(a.get());
+    if(archive_read_open_filename(a.get(),archivePath.toUtf8().constData(),65536)!=ARCHIVE_OK)return "Cannot open model archive";
+    archive_entry *entry=nullptr;
+    qint64 total=0;
+    int count=0, rc=0;
+    QString configDir;
+    while((rc=archive_read_next_header(a.get(),&entry))==ARCHIVE_OK) {
+        QString name=QString::fromUtf8(archive_entry_pathname(entry));
+        if(name.startsWith("/")||name.contains('\\')||name.split('/').contains("..")||++count>1000)return "Unsafe archive path";
+        if(archive_entry_symlink(entry)||archive_entry_hardlink(entry))return "Archive links are not allowed";
+        QString dest=temp.path()+"/"+QDir::cleanPath(name);
+        if(archive_entry_filetype(entry)==AE_IFDIR){if(!QDir().mkpath(dest))return "Cannot create directory";continue;}
+        if(archive_entry_filetype(entry)!=AE_IFREG)return "Unsupported archive entry";
+        qint64 size=archive_entry_size(entry);
+        if(size<0||size>536870912||total+size>1073741824)return "Model archive exceeds size limit";
+        total+=size;
+        if(!QDir().mkpath(QFileInfo(dest).absolutePath()))return "Cannot create directory";
+        if(QFileInfo::exists(dest))return "Duplicate archive entry";
+        QFile out(dest);
+        if(!out.open(QIODevice::WriteOnly))return "Cannot write model file";
+        char buf[65536]; la_ssize_t n; qint64 written=0;
+        while((n=archive_read_data(a.get(),buf,sizeof(buf)))>0){
+            written+=n;if(written>size||out.write(buf,n)!=n)return "Model extraction failed";
+        }
+        if(n<0||written!=size)return "Truncated model file";
+        out.close();
+        if(QFileInfo(dest).fileName()=="config.intgemm8bitalpha.yml"){
+            if(!configDir.isEmpty())return "Multiple model configurations";
+            configDir=QFileInfo(dest).absolutePath();
+        }
+    }
+    if(rc!=ARCHIVE_EOF||configDir.isEmpty())return "Compatible model configuration missing";
+    // Restrict this preview to the simple quantized model layout. Generate our
+    // own config, never execute or trust paths/options supplied by the archive.
+    QDir dir(configDir);
+    auto models=dir.entryList(QStringList()<<"model*.intgemm*.bin"<<"model.intgemm.alphas.bin",QDir::Files);
+    auto vocabs=dir.entryList(QStringList()<<"vocab*.spm",QDir::Files);
+    auto lex=dir.entryList(QStringList()<<"lex*.bin",QDir::Files);
+    if(models.size()!=1||vocabs.size()!=1||lex.size()!=1)return "Unsupported model layout";
+    QRegularExpression safe("^[A-Za-z0-9._-]+$");
+    for(const QString &f:QStringList()<<models[0]<<vocabs[0]<<lex[0])if(!safe.match(f).hasMatch())return "Unsupported filename";
+    QString config="relative-paths: true\nmodels: ["+models[0]+"]\nvocabs: ["+vocabs[0]+", "+vocabs[0]+"]\nshortlist: ["+lex[0]+", false]\nbeam-size: 1\nnormalize: 1.0\nword-penalty: 0\nmini-batch: 64\nmaxi-batch: 1000\nworkspace: 128\nmax-length-factor: 2.0\ngemm-precision: int8shiftAlphaAll\nssplit-mode: paragraph\nmax-length-break: 128\nmini-batch-words: 1024\nalignment: soft\n";
+    QSaveFile cfg(dir.filePath("config.intgemm8bitalpha.yml.bergamot.yml"));
+    if(!cfg.open(QIODevice::WriteOnly)||cfg.write(config.toUtf8())!=config.toUtf8().size()||!cfg.commit())return "Cannot write model configuration";
+    QString target=modelRoot()+"/"+from+"_"+to;
+    if(QFileInfo::exists(target))return "Model directory already exists";
+    if(!QDir().rename(configDir,target))return "Cannot publish model directory";
+    if(configDir==temp.path())temp.setAutoRemove(false);
+    return QString();
+}

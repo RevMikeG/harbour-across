@@ -5,6 +5,15 @@ Page {
     property string fromCode: catalogue.savedLanguage("from","en")
     property string toCode: catalogue.savedLanguage("to","de")
     property bool modelReady: { var revision=catalogue.revision; return translator.available(fromCode,toCode) }
+    function usablePartners(code, reverse) {
+        var revision=catalogue.revision
+        var choices=catalogue.installedLanguages
+        var result=[]
+        for(var i=0;i<choices.length;i++) {
+            if(reverse ? translator.available(choices[i].code,code) : translator.available(code,choices[i].code)) result.push(choices[i])
+        }
+        return result
+    }
     function resetResult() { translator.clear() }
     function choose(from,to) {
         fromCode=from;toCode=to
@@ -49,7 +58,7 @@ Page {
                 label: qsTr("To")
                 value: catalogue.languageName(page.toCode)
                 enabled: !translator.busy
-                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.toCode, callback: function(code){page.choose(page.fromCode,code)}})
+                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.toCode, choices: page.usablePartners(page.fromCode,false), callback: function(code){page.choose(page.fromCode,code)}})
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -57,6 +66,14 @@ Page {
                 visible: !page.modelReady
                 enabled: !translator.busy
                 onClicked: pageStack.push(Qt.resolvedUrl("ModelsPage.qml"))
+            }
+            TextSwitch {
+                text: qsTr("Prefer universal model")
+                description: qsTr("Use M2M-100 when both languages are supported, otherwise use a dedicated model.")
+                checked: translator.preferUniversal
+                visible: catalogue.universalInstalled
+                enabled: !translator.busy
+                onCheckedChanged: if(checked!==translator.preferUniversal)translator.preferUniversal=checked
             }
             SectionHeader { text: qsTr("Original text") }
             TextArea {
@@ -80,6 +97,7 @@ Page {
                 onClicked: { if(translator.busy) translator.cancel(); else { source.focus=false; translator.translate(source.text,page.fromCode,page.toCode) } }
             }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: translator.busy; visible: running; size: BusyIndicatorSize.Medium }
+            ProgressBar { width: parent.width; minimumValue: 0; maximumValue: 1; value: translator.progress; visible: translator.busy && translator.progress>0 }
             SectionHeader { text: qsTr("Translation") }
             Label {
                 x: Theme.horizontalPageMargin
@@ -101,7 +119,7 @@ Page {
                 wrapMode: Text.Wrap
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeSmall
-                text: translator.error || (page.modelReady ? qsTr("On-device translation · %1").arg((catalogue.revision>=0)?translator.engineFor(page.fromCode,page.toCode):"") : qsTr("Offline model not installed for this direction."))
+                text: translator.error || (page.modelReady ? qsTr("On-device translation · %1").arg((catalogue.revision>=0 && (translator.preferUniversal || !translator.preferUniversal))?translator.engineFor(page.fromCode,page.toCode):"") : qsTr("Offline model not installed for this direction."))
             }
         }
         VerticalScrollDecorator {}

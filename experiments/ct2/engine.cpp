@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <stdexcept>
+#include <algorithm>
 namespace {
 std::unique_ptr<ctranslate2::Translator> translator;
 std::unique_ptr<sentencepiece::SentencePieceProcessor> tokenizer;
@@ -18,7 +19,7 @@ extern "C" __attribute__((visibility("default"))) int lingua_ct2_translate(
     try {
         if(!model||!from||!to||!text)throw std::runtime_error("Missing argument");
         const std::string path(model),src(from),trg(to),input(text);
-        if(src==trg||src.empty()||trg.empty()||input.empty()||input.size()>4096)
+        if(src==trg||src.empty()||trg.empty()||input.empty()||input.size()>40000)
             throw std::runtime_error("Invalid direct translation request");
         if(!translator||loaded!=path){
             reset();
@@ -31,18 +32,33 @@ extern "C" __attribute__((visibility("default"))) int lingua_ct2_translate(
         std::vector<std::string> tokens;
         auto status=tokenizer->Encode(input,&tokens);
         if(!status.ok())throw std::runtime_error(status.ToString());
-        if(tokens.size()>256)throw std::runtime_error("Experimental input exceeds 256 tokens");
         const std::string sourceTag="__"+src+"__",targetTag="__"+trg+"__";
-        tokens.insert(tokens.begin(),sourceTag);tokens.push_back("</s>");
         ctranslate2::TranslationOptions opts;
-        opts.beam_size=1;opts.max_decoding_length=256;
-        auto translations=translator->translate_batch({tokens},{{targetTag}},opts);
-        if(translations.empty()||translations.front().hypotheses.empty())throw std::runtime_error("No result");
-        auto pieces=translations.front().hypotheses.front();
-        if(!pieces.empty()&&pieces.front()==targetTag)pieces.erase(pieces.begin());
-        if(!pieces.empty()&&pieces.back()=="</s>")pieces.pop_back();
-        status=tokenizer->Decode(pieces,&result);
-        if(!status.ok()||result.empty())throw std::runtime_error("Decoding failed");
+        opts.beam_size=1;opts.max_decoding_length=384;
+        result.clear();
+        for(size_t offset=0;offset<tokens.size();){
+            size_t end=std::min(offset+192,tokens.size());
+            if(end<tokens.size()){
+                // Prefer a SentencePiece word boundary; never drop a token.
+                size_t candidate=end;
+                while(candidate>offset+128&&tokens[candidate].compare(0,3,"▁")!=0)--candidate;
+                if(candidate>offset+128)end=candidate;
+            }
+            std::vector<std::string> chunk(tokens.begin()+offset,tokens.begin()+end);
+            chunk.insert(chunk.begin(),sourceTag);chunk.push_back("</s>");
+            auto translations=translator->translate_batch({chunk},{{targetTag}},opts);
+            if(translations.empty()||translations.front().hypotheses.empty())throw std::runtime_error("No result");
+            auto pieces=translations.front().hypotheses.front();
+            if(!pieces.empty()&&pieces.front()==targetTag)pieces.erase(pieces.begin());
+            if(!pieces.empty()&&pieces.back()=="</s>")pieces.pop_back();
+            if(pieces.size()>=383)throw std::runtime_error("Output reached decoding limit; please shorten the sentence");
+            std::string decoded;
+            status=tokenizer->Decode(pieces,&decoded);
+            if(!status.ok()||decoded.empty())throw std::runtime_error("Decoding failed");
+            if(!result.empty())result+=" ";
+            result+=decoded;offset=end;
+        }
+        if(result.empty())throw std::runtime_error("Empty translation");
         *out=result.c_str();return 0;
     }catch(const std::exception &e){error=e.what();}catch(...){error="Unknown CT2 failure";}
     reset();*err=error.c_str();return 1;

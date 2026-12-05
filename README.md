@@ -11,14 +11,14 @@ No translation account, API key, subscription or cloud inference is required. Li
 ## Development status
 
 **Current tested application: 0.1.0 Alpha8a (AArch64).**  
-**Development: Alpha8b — GitHub-hosted optional universal language pack.**
+**Development: Alpha9a — dual-engine preferences and segmented translation.**
 
-Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha6e has been reported working on a Jolla device; not every model or hardware configuration has been tested.
+Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha8a has been reported working on a Jolla device; not every model or hardware configuration has been tested.
 
 ## Features
 
 - Native Sailfish Silica interface, launcher icon and application cover.
-- On-device neural translation using Bergamot and Marian.
+- On-device neural translation using Bergamot/Marian and CTranslate2/M2M-100.
 - Asynchronous translation with a responsive interface and cancellation of displayed results.
 - Source and target language selection, sorted alphabetically by language name.
 - Automatic discovery of direct language pairs from multiple model repositories.
@@ -29,6 +29,10 @@ Lingua is an early development project, not yet a production release or a Harbou
 - Sailfish remorse timer for model deletion.
 - Remembered language selections, clipboard paste/copy, and language swapping that reuses the translated text.
 - No external translation service or personal server dependency during normal use.
+
+- Optional universal pack supporting 100 languages and up to 9,900 direct directions.
+- GitHub Releases distribution with automatic SHA-256 verification and installation progress (Alpha8b).
+- Dedicated-model preference, optional universal preference, and longer segmented translations (Alpha9a, pending device testing).
 
 ## Getting started
 
@@ -43,6 +47,14 @@ Install the AArch64 RPM built for your compatible Sailfish OS device. Open Lingu
 
 Use **Downloaded languages** from the main menu to review storage usage or remove model files. Deleting a direction removes its local model, not the upstream download.
 
+### Universal language pack
+
+Open **Universal language pack** from the pull-down menu and choose **Download universal pack**. The approximately 440 MiB download requires around 1.2 GiB of free storage for installation. Models are distributed through [Lingua Models releases](https://github.com/RevMikeG/lingua-models/releases/tag/m2m100-418m-int8-v1), not a personal server. The release includes conversion provenance and upstream licence notices.
+
+GitHub download integration requires end-to-end device testing. The previously tested local import remains available, subject to Sailjail file access.
+
+By default dedicated models take priority; the universal model is used when no dedicated model is installed. Alpha9a adds a **Prefer universal model** switch. Model quality varies across languages. Only one engine's model is kept loaded at a time.
+
 ## Language models
 
 Lingua combines the following public model catalogues:
@@ -54,7 +66,7 @@ Lingua combines the following public model catalogues:
 | [HPLT](https://github.com/hplt-project/bitextor-mt-models) | Enabled | Bergamot-compatible archives |
 | [Mozilla Firefox Translations](https://github.com/mozilla/firefox-translations-models) | Enabled for version 3.0 tiny models | Individually verified compressed model components |
 | [Tatoeba Translation Challenge](https://github.com/Helsinki-NLP/Tatoeba-Challenge) | Experimental preparation tools | Marian models requiring review/conversion |
-| [Meta M2M-100](https://huggingface.co/facebook/m2m100_418M) | Experimental, not in the app | CTranslate2 INT8 conversion planned |
+| [Meta M2M-100](https://huggingface.co/facebook/m2m100_418M) | Optional universal pack | CTranslate2 INT8 |
 
 Language availability depends on the upstream catalogues and model compatibility. Some pairs are available in only one direction. A language appearing in the catalogue does not imply that it can translate directly to every other language.
 
@@ -85,6 +97,8 @@ mkdir -p .build
 git clone https://github.com/browsermt/bergamot-translator.git .build/bergamot
 git -C .build/bergamot checkout --detach 9271618
 git -C .build/bergamot submodule update --init --recursive
+
+bash scripts/fetch-ct2.sh
 
 sfdk config target=SailfishOS-5.1.0.11-aarch64
 sfdk build-init
@@ -117,20 +131,20 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.6.alpha6e.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.9.alpha9a.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.1.0-0.6.alpha6e.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.1.0-0.9.alpha9a.aarch64.rpm
 ```
 
-## Experimental CTranslate2 engine (Alpha7)
+## CTranslate2 engine and model development
 
-The next engine is being developed separately from the working Bergamot application. The goal is to support an optional quantised M2M-100 universal language pack with 100 supported languages and direct multilingual translation.
+CTranslate2 is integrated as a private native library alongside Bergamot. The optional quantised M2M-100 pack provides direct multilingual translation.
 
-The initial ARM64 probe uses CTranslate2 v4.6.0, SentencePiece v0.2.0 and a CPU-only Ruy backend. It is not packaged in the Alpha6e RPM and has not yet been validated on the device.
+The initial ARM64 probe uses CTranslate2 v4.6.0, SentencePiece v0.2.0 and a CPU-only Ruy backend. The initial probe and Alpha8a app integration have been tested on a Jolla. Initial short-sentence cold-load tests took approximately 1.4–1.9 seconds with around 650 MiB peak RSS; these are device-specific observations, not guaranteed performance.
 
 ```sh
 bash scripts/fetch-ct2.sh
@@ -146,9 +160,9 @@ See [Alpha7 native engine experiment](docs/alpha7-ct2.md) for the standalone pro
 | Alpha1–3 | Native UI and isolated Bergamot engine | Implemented |
 | Alpha4–5 | Model downloads, language management and local caching | Implemented |
 | Alpha6 | Multiple model sources, filtered and alphabetical selectors, storage management | Implemented |
-| Alpha7 | Native CTranslate2 ARM64 engine | In development |
-| Alpha8 | Optional M2M-100 universal offline pack | Planned |
-| Alpha9 | Dual-engine selection and optimisation | Planned |
+| Alpha7 | Native CTranslate2 ARM64 engine | Tested |
+| Alpha8 | Optional M2M-100 universal offline pack | Local installation tested; GitHub download pending device test |
+| Alpha9 | Dual-engine selection and optimisation | Alpha9a in development |
 | Alpha10 | Offline text-to-speech | Planned |
 | Alpha11 | Translation history and favourites | Planned |
 | Alpha12 | Offline speech recognition | Planned |
@@ -166,12 +180,12 @@ The roadmap may change as device performance, model compatibility and packaging 
 
 ## Architecture
 
-The native Qt/Silica interface uses a dedicated translation worker. Bergamot is loaded lazily through a private shared library with a narrow C ABI, keeping its implementation symbols separate from the graphical application. Models are downloaded and stored locally, separately from the RPM. The experimental CTranslate2 library follows the same isolation approach.
+The native Qt/Silica interface uses a dedicated translation worker. Bergamot is loaded lazily through a private shared library with a narrow C ABI, keeping its implementation symbols separate from the graphical application. Models are downloaded and stored locally, separately from the RPM. CTranslate2 follows the same isolation approach and is included in the RPM.
 
 ## Licence and acknowledgements
 
 The current RPM declares MPL-2.0 and MIT licensing. Upstream libraries and model files carry their own licences; consult their respective notices and model cards. A dedicated repository-level licence file and full redistribution review remain outstanding.
 
-Lingua builds upon the work of the Sailfish OS community, Bergamot, Marian NMT, TranslateLocally, the OPUS-MT team, HPLT, Mozilla and SentencePiece. The experimental universal pack also uses CTranslate2 and Meta's M2M-100 model.
+Lingua builds upon the work of the Sailfish OS community, Bergamot, Marian NMT, TranslateLocally, the OPUS-MT team, HPLT, Mozilla and SentencePiece. The optional universal pack also uses CTranslate2 and Meta's M2M-100 model.
 
 Contributions, model compatibility reports and device test results are welcome through [GitHub Issues](https://github.com/RevMikeG/harbour-lingua/issues).

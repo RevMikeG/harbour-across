@@ -5,17 +5,49 @@
 #include <QDir>
 #include <QThread>
 #include <QString>
+#include <QSettings>
+#include <QTextBoundaryFinder>
+#include <atomic>
 #include "engine.h"
 #include "universal.h"
 
 class TranslationWorker : public QObject {
     Q_OBJECT
+public:
+    std::atomic<bool> stop{false};
 public slots:
     void run(QString config, QString input, QString from, QString to, bool universal) {
         try {
             if(universal)linguaResetEngine();else linguaCt2Reset();
-            auto text=universal?linguaCt2Translate(config.toStdString(),from.toStdString(),to.toStdString(),input.toUtf8().toStdString()):linguaTranslate(config.toStdString(), input.toUtf8().toStdString());
-            emit completed(QString::fromUtf8(text.data(),int(text.size())).trimmed(),QString());
+            if(!universal){
+                auto text=linguaTranslate(config.toStdString(),input.toUtf8().toStdString());
+                emit completed(QString::fromUtf8(text.data(),int(text.size())).trimmed(),QString());return;
+            }
+            QString output;
+            const QStringList lines=input.split('\n');
+            int consumed=0;
+            for(int line=0;line<lines.size();++line){
+                if(stop.load()){emit completed(QString(),QString());return;}
+                if(line>0)output+='\n';
+                QString part=lines.at(line);
+                if(!part.trimmed().isEmpty()){
+                    QTextBoundaryFinder finder(QTextBoundaryFinder::Sentence,part);
+                    finder.toStart();int start=0,end;
+                    while((end=finder.toNextBoundary())>=0){
+                        if(end<=start)continue;
+                        QString segment=part.mid(start,end-start);start=end;
+                        if(segment.trimmed().isEmpty()){output+=segment;continue;}
+                        if(stop.load()){emit completed(QString(),QString());return;}
+                        auto text=linguaCt2Translate(config.toStdString(),from.toStdString(),to.toStdString(),segment.toUtf8().toStdString());
+                        if(!output.isEmpty()&&!output.back().isSpace())output+=' ';
+                        output+=QString::fromUtf8(text.data(),int(text.size())).trimmed();
+                        emit advanced(qMin(0.99,double(consumed+end)/input.size()));
+                    }
+                }
+                consumed+=part.size()+1;
+                emit advanced(qMin(0.99,double(consumed)/input.size()));
+            }
+            emit completed(output.trimmed(),QString());
         } catch(const std::exception &e) {
             emit completed(QString(),QString::fromUtf8(e.what()));
         } catch(...) { emit completed(QString(),QStringLiteral("Offline translation failed")); }
@@ -23,6 +55,7 @@ public slots:
     void reset(){ linguaResetEngine(); linguaCt2Reset(); }
 signals:
     void completed(QString result, QString error);
+    void advanced(double progress);
 };
 
 class Translator : public QObject {
@@ -30,16 +63,19 @@ class Translator : public QObject {
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     Q_PROPERTY(QString result READ result NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
+    Q_PROPERTY(double progress READ progress NOTIFY changed)
+    Q_PROPERTY(bool preferUniversal READ preferUniversal WRITE setPreferUniversal NOTIFY changed)
 public:
     explicit Translator(QObject *parent=nullptr): QObject(parent), worker(new TranslationWorker) {
         worker->moveToThread(&thread);
         connect(&thread,&QThread::finished,worker,&QObject::deleteLater);
         connect(this,&Translator::requested,worker,&TranslationWorker::run,Qt::QueuedConnection);
         connect(worker,&TranslationWorker::completed,this,[this](QString text,QString error){
-            active=false;
-            if(!cancelled){output=text; failure=error;}
+            active=false;fraction=0;
+            if(!cancelled){output=text; failure=error;}else failure.clear();
             emit changed();
         });
+        connect(worker,&TranslationWorker::advanced,this,[this](double value){if(active&&!cancelled){fraction=value;emit changed();}});
         thread.start();
     }
     ~Translator(){
@@ -47,6 +83,9 @@ public:
         thread.quit(); thread.wait();
     }
     bool busy() const{return active;}
+    double progress()const{return fraction;}
+    bool preferUniversal()const{return QSettings("uk.thegreens","Lingua").value("engine/preferUniversal",false).toBool();}
+    void setPreferUniversal(bool value){if(active||preferUniversal()==value)return;QSettings("uk.thegreens","Lingua").setValue("engine/preferUniversal",value);clear();emit changed();}
     QString result() const{return output;}
     QString error() const{return failure;}
     QString config(const QString &from,const QString &to) const {
@@ -65,9 +104,11 @@ public:
     }
     Q_INVOKABLE QString engineFor(const QString &from,const QString &to) const {
         if(!validCode(from)||!validCode(to)||from==to)return {};
-        if(!config(from,to).isEmpty())return "Bergamot";
         const auto codes=universalCodes();
-        if(codes.contains(from)&&codes.contains(to))return "M2M-100";
+        const bool universal=codes.contains(from)&&codes.contains(to);
+        if(preferUniversal()&&universal)return "M2M-100";
+        if(!config(from,to).isEmpty())return "Bergamot";
+        if(universal)return "M2M-100";
         return {};
     }
     Q_INVOKABLE bool available(const QString &from,const QString &to) const {return !engineFor(from,to).isEmpty();}
@@ -80,12 +121,12 @@ public:
         if(engine.isEmpty()){failure="Offline model not installed for this direction";emit changed();return;}
         if(text.trimmed().isEmpty()){emit changed();return;}
         if(text.size()>10000){failure="Please use fewer than 10,000 characters";emit changed();return;}
-        cancelled=false;active=true;emit changed();
+        cancelled=false;worker->stop.store(false);fraction=0;active=true;emit changed();
         emit requested(cfg,text,from,to,universal);
     }
     Q_INVOKABLE void unload(){if(!active)QMetaObject::invokeMethod(worker,"reset",Qt::BlockingQueuedConnection);}
     Q_INVOKABLE void clear(){if(!active){output.clear();failure.clear();emit changed();}}
-    Q_INVOKABLE void cancel(){if(active){cancelled=true;failure="Cancelling: waiting for the current translation to finish";emit changed();}}
+    Q_INVOKABLE void cancel(){if(active){cancelled=true;worker->stop.store(true);failure="Cancelling: waiting for the current translation to finish";emit changed();}}
 signals:
     void changed();
     void requested(QString config,QString input,QString from,QString to,bool universal);
@@ -93,5 +134,6 @@ private:
     QThread thread;
     TranslationWorker *worker;
     bool active=false,cancelled=false;
+    double fraction=0;
     QString output,failure;
 };

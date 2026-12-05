@@ -18,7 +18,7 @@ Lingua is a native Sailfish OS translation app that runs neural translation and 
 
 No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
 
-> **0.2.0 Beta:** Lingua is entering public beta for AArch64 Sailfish OS devices. Its core features were tested on a Jolla in Alpha11e1. The beta package requires final build and installation verification. Lingua is not yet Harbour-approved; feedback and compatibility reports are welcome.
+> **0.2.0 Beta:** Lingua is entering public beta for AArch64 Sailfish OS devices. The 0.2.0-1 package has passed the Sailfish SDK Harbour validator and device testing on a Jolla. This is not Jolla Store approval. Feedback and compatibility reports are welcome.
 
 ## Features
 
@@ -135,7 +135,8 @@ Translation model downloads use integrity checks appropriate to their source. Li
 | Camera, image import and offline OCR | Tested in Alpha11e1 |
 | Rotation, cropping, contrast enhancement and OCR checksum verification | Tested in Alpha11e1 |
 | Wider device testing and bug fixes | 0.2.0 public beta |
-| Harbour compliance review | Planned |
+| Sailfish SDK Harbour validation | Passed for 0.2.0-1 |
+| Jolla Store submission | Pending |
 | Stable release | Following beta feedback and testing |
 
 The roadmap describes planned development, not guaranteed release dates.

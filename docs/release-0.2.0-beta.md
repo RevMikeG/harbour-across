@@ -23,3 +23,7 @@ Lingua's first public beta is based on the tested Alpha11e1 feature set. The exp
 8. Publish a GitHub prerelease with the tested RPM and its SHA-256 checksum, after resolving distribution prerequisites.
 
 The beta is not a stable release. Translation and recognition accuracy vary by language, text and image quality.
+
+## Validation status
+
+The maintainer reports successful Harbour validation of the 0.2.0-1 AArch64 RPM and successful device testing. The final qmake dependency correction is committed as f18d0cbc810434a8f51e91a4cf3861b14b6a3156. Store approval is not implied. Licence review and public distribution remain pending.

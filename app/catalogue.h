@@ -21,6 +21,8 @@
 #include <QLocale>
 #include <algorithm>
 #include <QTimer>
+#include <QStorageInfo>
+#include <QElapsedTimer>
 class Catalogue: public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantList languages READ languages NOTIFY catalogueChanged)
@@ -103,11 +105,40 @@ public:
     bool universalInstalled()const{return !universalCodes().isEmpty();}
     QString universalStorage()const{qint64 bytes=0;QDirIterator i(universalRoot(),QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);while(i.hasNext()){i.next();bytes+=i.fileInfo().size();}return QString::number(bytes/1048576.0,'f',1)+" MiB";}
     Q_INVOKABLE void importUniversal(QString path,QString hash){
-        if(loading)return;
+        if(loading||universalPresent())return;
         if(path.startsWith("file:"))path=QUrl(path).toLocalFile();
-        loading=true;fraction=0;received=expected=0;message=tr("Verifying and installing universal pack…");emit changed();
-        connect(&watcher,&QFutureWatcher<QString>::finished,this,[this]{QString error=watcher.result();watcher.disconnect(this);loading=false;message=error.isEmpty()?tr("Universal pack installed"):error;++generation;emit inventoryChanged();emit changed();});
-        watcher.setFuture(QtConcurrent::run([path,hash]{return installUniversal(path,hash.trimmed());}));
+        loading=true;fraction=0;received=expected=0;message=tr("Verifying archive");emit changed();
+        runUniversalInstall(path,hash.trimmed(),nullptr);
+    }
+    Q_INVOKABLE void downloadUniversal(){
+        if(loading||universalPresent())return;
+        if(!QDir().mkpath(modelRoot())){message=tr("Cannot create model storage");emit changed();return;}
+        QStorageInfo storage(modelRoot());
+        if(storage.isValid()&&storage.bytesAvailable()<qint64(1200)*1048576){message=tr("At least 1.2 GiB free storage is required");emit changed();return;}
+        loading=true;fraction=0;received=expected=0;message=tr("Checking GitHub model release…");emit changed();
+        QNetworkRequest req(QUrl("https://api.github.com/repos/RevMikeG/lingua-models/releases/tags/m2m100-418m-int8-v1"));
+        req.setRawHeader("Accept","application/vnd.github+json");
+        req.setRawHeader("User-Agent","Lingua-Sailfish");
+        auto reply=net.get(req);
+        QTimer::singleShot(45000,reply,[reply]{if(reply->isRunning())reply->abort();});
+        connect(reply,&QNetworkReply::finished,this,[this,reply]{
+            QByteArray data=reply->readAll();
+            bool ok=reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https"&&data.size()<1048576;
+            reply->deleteLater();
+            if(!ok){fail(tr("GitHub model release not available"));return;}
+            auto release=QJsonDocument::fromJson(data).object();
+            if(release.value("draft").toBool()||release.value("tag_name").toString()!="m2m100-418m-int8-v1"){fail(tr("Unexpected model release"));return;}
+            for(auto v:release.value("assets").toArray()){
+                auto asset=v.toObject();
+                if(asset.value("name").toString()!="m2m100-418m-int8.tar.gz")continue;
+                const QString hash=asset.value("digest").toString();
+                const qint64 size=qint64(asset.value("size").toDouble());
+                const QString url="https://github.com/RevMikeG/lingua-models/releases/download/m2m100-418m-int8-v1/m2m100-418m-int8.tar.gz";
+                if(!hash.startsWith("sha256:")||!validHash(hash.mid(7))||size<=0||size>1073741824||asset.value("browser_download_url").toString()!=url){fail(tr("Missing or invalid GitHub asset verification metadata"));return;}
+                fetchUniversalAsset(url,hash.mid(7),size);return;
+            }
+            fail(tr("Universal model archive not published yet"));
+        });
     }
     Q_INVOKABLE void removeUniversal(){if(loading)return;QFileInfo info(universalRoot());if(info.isSymLink())return;bool ok=!info.exists()||QDir(universalRoot()).removeRecursively();message=ok?tr("Universal pack removed"):tr("Could not remove universal pack");++generation;emit inventoryChanged();emit changed();}
     QVariantList installedLanguages()const{
@@ -247,6 +278,51 @@ private:
     QVariantList mozillaFiles;
     int mozillaIndex=0;
     qint64 mozillaDone=0,mozillaTotal=0;
+    void runUniversalInstall(QString path,QString hash,QTemporaryFile *file){
+        message=tr("Verifying archive");fraction=0;received=expected=0;emit changed();
+        connect(&watcher,&QFutureWatcher<QString>::finished,this,[this,file]{
+            QString error=watcher.result();watcher.disconnect(this);if(file)file->deleteLater();
+            loading=false;fraction=error.isEmpty()?1:0;message=error.isEmpty()?tr("Universal pack installed"):error;
+            ++generation;emit inventoryChanged();emit changed();
+        });
+        watcher.setFuture(QtConcurrent::run([this,path,hash]{
+            QElapsedTimer timer;timer.start();QString previous;
+            return installUniversal(path,hash,[this,&timer,&previous](QString stage,double progress){
+                if(stage==previous&&timer.elapsed()<200&&progress<1)return;
+                previous=stage;timer.restart();
+                QMetaObject::invokeMethod(this,"universalProgress",Qt::QueuedConnection,Q_ARG(QString,stage),Q_ARG(double,progress));
+            });
+        }));
+    }
+    Q_SLOT void universalProgress(QString stage,double value){
+        if(!loading)return;
+        message=stage;fraction=qBound(0.0,value,1.0);emit changed();
+    }
+    void fetchUniversalAsset(QString url,QString hash,qint64 size){
+        auto file=new QTemporaryFile(modelRoot()+"/universal-download-XXXXXX",this);
+        if(!file->open()){file->deleteLater();fail(tr("Cannot create model download file"));return;}
+        auto bad=std::make_shared<bool>(false);
+        QNetworkRequest req{QUrl(url)};
+        req.setAttribute(QNetworkRequest::FollowRedirectsAttribute,true);
+        req.setRawHeader("User-Agent","Lingua-Sailfish");
+        auto reply=net.get(req);
+        message=tr("Downloading universal pack from GitHub");received=0;expected=size;fraction=0;emit changed();
+        connect(reply,&QNetworkReply::readyRead,this,[reply,file,bad,size]{
+            QByteArray bytes=reply->readAll();
+            if(file->size()+bytes.size()>size||file->write(bytes)!=bytes.size()){*bad=true;reply->abort();}
+        });
+        connect(reply,&QNetworkReply::downloadProgress,this,[this,size](qint64 done,qint64){
+            received=qMax(qint64(0),done);expected=size;fraction=qBound(0.0,double(received)/size,1.0);emit changed();
+        });
+        connect(reply,&QNetworkReply::finished,this,[this,reply,file,bad,size,hash]{
+            QByteArray tail=reply->readAll();
+            if(file->size()+tail.size()>size||file->write(tail)!=tail.size())*bad=true;
+            bool ok=!*bad&&reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https"&&file->size()==size;
+            reply->deleteLater();file->close();
+            if(!ok){file->deleteLater();fail(tr("Universal download failed or size mismatch"));return;}
+            runUniversalInstall(file->fileName(),hash,file);
+        });
+    }
     QString removalMessage;
     QMap<QString,QJsonArray> repositories;
     QStringList refreshErrors;

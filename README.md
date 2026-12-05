@@ -10,8 +10,8 @@ No translation account, API key, subscription or cloud inference is required. Li
 
 ## Development status
 
-**Current application: 0.1.0 Alpha6e (AArch64).**  
-**Next development milestone: Alpha7 — experimental native CTranslate2 support.**
+**Current tested application: 0.1.0 Alpha8a (AArch64).**  
+**Development: Alpha8b — GitHub-hosted optional universal language pack.**
 
 Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha6e has been reported working on a Jolla device; not every model or hardware configuration has been tested.
 

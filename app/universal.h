@@ -6,6 +6,7 @@
 #include <QCryptographicHash>
 #include <QTemporaryDir>
 #include <QDirIterator>
+#include <functional>
 inline QString universalRoot(){return modelRoot()+"/universal-m2m100";}
 inline QStringList universalCodes(){
     QFile manifest(universalRoot()+"/lingua-experimental.json");
@@ -18,14 +19,20 @@ inline QStringList universalCodes(){
     for(auto v:obj.value("languages").toArray()){QString s=v.toString();if(validCode(s)&&!codes.contains(s))codes.append(s);}
     return codes.size()==100?codes:QStringList();
 }
-inline QString installUniversal(QString path,QString expected){
+inline QString installUniversal(QString path,QString expected,std::function<void(QString,double)> progress={}){
     if(!QRegularExpression("^[a-fA-F0-9]{64}$").match(expected).hasMatch())return "Enter the archive SHA-256 from a trusted source";
     if(QFileInfo::exists(universalRoot()))return "Remove the existing universal pack first";
     if(!QDir().mkpath(modelRoot()))return "Cannot create model storage";
     QFile input(path);
     if(!input.open(QIODevice::ReadOnly)||input.size()<=0||input.size()>1073741824)return "Cannot open universal archive or size exceeds limit";
     QCryptographicHash hash(QCryptographicHash::Sha256);
-    if(!hash.addData(&input)||hash.result().toHex()!=expected.toLatin1().toLower())return "Universal archive SHA-256 mismatch";
+    while(!input.atEnd()){
+        QByteArray chunk=input.read(1048576);
+        if(chunk.isEmpty())return "Cannot read universal archive";
+        hash.addData(chunk);
+        if(progress)progress("Verifying archive",double(input.pos())/input.size());
+    }
+    if(hash.result().toHex()!=expected.toLatin1().toLower())return "Universal archive SHA-256 mismatch";
     if(!input.seek(0))return "Cannot rewind archive";
     QTemporaryDir temp(modelRoot()+"/universal-stage-XXXXXX");
     if(!temp.isValid())return "Cannot create staging directory";
@@ -49,7 +56,7 @@ inline QString installUniversal(QString path,QString expected){
         if(!QDir().mkpath(QFileInfo(dest).absolutePath()))return "Cannot create folder";
         QFile out(dest);if(!out.open(QIODevice::WriteOnly))return "Cannot write model";
         char buf[65536];la_ssize_t n;qint64 written=0;
-        while((n=archive_read_data(a.get(),buf,sizeof(buf)))>0){written+=n;if(written>size||out.write(buf,n)!=n)return "Universal extraction failed";}
+        while((n=archive_read_data(a.get(),buf,sizeof(buf)))>0){written+=n;if(written>size||out.write(buf,n)!=n)return "Universal extraction failed";if(progress)progress("Extracting model",qMin(0.99,double(archive_filter_bytes(a.get(),-1))/input.size()));}
         if(n<0||written!=size)return "Truncated universal archive";
     }
     if(rc!=ARCHIVE_EOF)return "Invalid universal archive";
@@ -63,13 +70,21 @@ inline QString installUniversal(QString path,QString expected){
     auto files=obj.value("files").toObject();
     const QStringList required={"model.bin","config.json","tokenizer/sentencepiece.bpe.model"};
     for(const QString &p:required)if(!files.contains(p))return "Missing required model file";
+    qint64 verified=0,verifyTotal=0;
+    for(auto v:files)verifyTotal+=qint64(v.toObject().value("bytes").toDouble());
     for(auto it=files.begin();it!=files.end();++it){
         QString rel=it.key();
         if(rel.isEmpty()||rel.startsWith("/")||rel.contains('\\')||rel.split('/').contains("..")||rel.split('/').contains("."))return "Unsafe manifest path";
         QFile file(temp.path()+"/"+rel);auto info=it.value().toObject();
         if(!file.open(QIODevice::ReadOnly)||file.size()!=qint64(info.value("bytes").toDouble()))return "Model file size mismatch";
         QCryptographicHash h(QCryptographicHash::Sha256);
-        if(!h.addData(&file)||h.result().toHex()!=info.value("sha256").toString().toLatin1().toLower())return "Model file checksum mismatch";
+        while(!file.atEnd()){
+            QByteArray chunk=file.read(1048576);
+            if(chunk.isEmpty())return "Cannot read model file";
+            h.addData(chunk);verified+=chunk.size();
+            if(progress)progress("Verifying model files",verifyTotal>0?double(verified)/verifyTotal:0);
+        }
+        if(h.result().toHex()!=info.value("sha256").toString().toLatin1().toLower())return "Model file checksum mismatch";
     }
     QDirIterator iter(temp.path(),QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);
     while(iter.hasNext()){QString rel=QDir(temp.path()).relativeFilePath(iter.next());if(rel!="lingua-experimental.json"&&!files.contains(rel))return "Unlisted model file";}

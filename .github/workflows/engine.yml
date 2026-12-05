@@ -1,0 +1,37 @@
+name: Bergamot engine
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build pkg-config libopenblas-dev libpcre2-dev libboost-all-dev libssl-dev zlib1g-dev
+      - name: Build pinned engine
+        run: bash scripts/build-engine.sh
+      - name: Inspect executable
+        run: |
+          readelf -h .build/engine/app/bergamot
+          ldd .build/engine/app/bergamot
+          .build/engine/app/bergamot --help
+      - name: Upload Linux diagnostic binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: bergamot-linux-${{ matrix.arch }}
+          path: .build/engine/app/bergamot
+          if-no-files-found: error

@@ -37,7 +37,7 @@ public:
                 for(auto v:array){
                     auto o=v.toObject();
                     QString repo=o.value("linguaRepository").toString("TranslateLocally");
-                    if(repo!="TranslateLocally"&&repo!="OPUS-MT")continue;
+                    if(repo!="TranslateLocally"&&repo!="OPUS-MT"&&repo!="HPLT")continue;
                     o["linguaRepository"]=repo;
                     repositories[repo].append(o);
                 }
@@ -123,10 +123,11 @@ public:
     Q_INVOKABLE void refresh(){
         if(loading)return;
         loading=true;fraction=0;received=expected=0;refreshErrors.clear();
-        pendingRepos=2;
-        message=tr("Fetching TranslateLocally and OPUS-MT catalogues…");emit changed();
+        pendingRepos=3;
+        message=tr("Fetching TranslateLocally, OPUS-MT and HPLT catalogues…");emit changed();
         fetchRepository("TranslateLocally","https://translatelocally.com/models.json");
         fetchRepository("OPUS-MT","https://object.pouta.csc.fi/OPUS-MT-models/app/models.json");
+        fetchRepository("HPLT","https://raw.githubusercontent.com/hplt-project/bitextor-mt-models/refs/heads/main/models.json");
     }
     Q_INVOKABLE QVariantMap find(QString from,QString to)const{
         if(from==to)return {};
@@ -199,6 +200,8 @@ private:
             const QString key=normalizeCode(i.key());
             if(validCode(key))normalized.insert(key,i.value());
         }
+        // Correct an upstream HPLT catalogue typo without changing the language code.
+        if(repo=="HPLT"&&normalized.contains("gl"))normalized["gl"]="Galician";
         target=normalizeCode(target);
         if(normalized.isEmpty()||!validCode(target))return {};
         if(QUrl(o.value("url").toString()).scheme()!="https"||
@@ -209,7 +212,7 @@ private:
     void mergeRepositories(){
         QJsonArray merged;
         // Keep TranslateLocally first to preserve the previously working choices.
-        const QStringList order={"TranslateLocally","OPUS-MT"};
+        const QStringList order={"TranslateLocally","OPUS-MT","HPLT"};
         for(const QString &repo:order){
             for(auto v:repositories.value(repo)){
                 auto o=normalizeEntry(v.toObject(),repo);
@@ -254,9 +257,9 @@ private:
         entries=array;QMap<QString,QString> names;
         for(auto v:entries){
             auto o=v.toObject();auto tags=o.value("srcTags").toObject();
-            for(auto i=tags.begin();i!=tags.end();++i)names[i.key()]=i.value().toString();
+            for(auto i=tags.begin();i!=tags.end();++i)if(!names.contains(i.key())||names.value(i.key()).isEmpty())names[i.key()]=i.value().toString();
             auto target=o.value("trgTag").toString();
-            if(!target.isEmpty())names[target]=o.value("trg").toString();
+            if(!target.isEmpty()&&(!names.contains(target)||names.value(target).isEmpty()))names[target]=o.value("trg").toString();
         }
         langs.clear();
         for(auto i=names.begin();i!=names.end();++i)langs.append(QVariantMap{{"code",i.key()},{"name",i.value().isEmpty()?i.key():i.value()}});

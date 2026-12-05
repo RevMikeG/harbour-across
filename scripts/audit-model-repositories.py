@@ -9,6 +9,7 @@ from collections import Counter
 SOURCES = {
     "TranslateLocally": "https://translatelocally.com/models.json",
     "OPUS-MT": "https://object.pouta.csc.fi/OPUS-MT-models/app/models.json",
+    "HPLT": "https://raw.githubusercontent.com/hplt-project/bitextor-mt-models/refs/heads/main/models.json",
     "Mozilla": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json",
 }
 HASH = re.compile(r"^[a-fA-F0-9]{64}$")

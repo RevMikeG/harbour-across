@@ -21,3 +21,16 @@ Model-specific licence review is still required. No pivot translation.
 Run the read-only audit on the development host:
 `python3 scripts/audit-model-repositories.py --pairs`.
 Counts use raw language codes and do not establish native engine compatibility.
+
+## Alpha6c
+
+HPLT's official TranslateLocally-compatible archive catalogue is now enabled:
+https://raw.githubusercontent.com/hplt-project/bitextor-mt-models/refs/heads/main/models.json
+
+The catalogue provides SHA-256 checksums and source tags. The Galician label
+is corrected locally because the upstream gl tag is incorrectly labelled Arabic.
+Existing TranslateLocally and OPUS-MT models retain priority at equal model type.
+Full OPUS-MT and Tatoeba training checkpoints still require conversion and
+native compatibility validation, not merely another catalogue URL. Mozilla
+Remote Settings v2 has attachment and decompressed hashes but uses zstd and
+newer model versions; a compatible native loader must be validated before enabling.

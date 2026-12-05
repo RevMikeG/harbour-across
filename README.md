@@ -163,13 +163,13 @@ See [Alpha7 native engine experiment](docs/alpha7-ct2.md) for the standalone pro
 | Alpha7 | Native CTranslate2 ARM64 engine | Tested |
 | Alpha8 | Optional M2M-100 universal offline pack | Local installation tested; GitHub download pending device test |
 | Alpha9 | Dual-engine selection and optimisation | Alpha9a in development |
-| Alpha10 | Offline text-to-speech | Planned |
 | Alpha11 | Translation history and favourites | Planned |
-| Alpha12 | Offline speech recognition | Planned |
 | Alpha13 | Camera and image translation | Planned |
+| Alpha10 | Offline text-to-speech | Planned |
+| Alpha12 | Offline speech recognition | Planned |
 | 0.2.0 beta | Broader testing and Harbour compliance | Planned |
 
-The roadmap may change as device performance, model compatibility and packaging requirements become clearer.
+The planned implementation order after Alpha9 is Alpha11 (history and favourites), Alpha13 (camera and image translation), Alpha10 (offline text-to-speech), Alpha12 (offline speech recognition), then 0.2.0 beta. Milestone numbers retain their original feature assignments.
 
 ## Developer documentation
 

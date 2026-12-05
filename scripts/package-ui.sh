@@ -5,14 +5,14 @@ root="$PWD"
 test "$(gcc -dumpmachine)" = aarch64-meego-linux-gnu
 enginebuild="$root/.build/sailfish-aarch64"
 bash scripts/build-harbour-deps.sh
-if [[ "${LINGUA_REBUILD_ENGINE:-0}" == 1 || ! -s "$enginebuild/app/liblingua-engine.so" || readelf -d "$enginebuild/app/liblingua-engine.so" | grep -q libpcre2-8.so ]]; then
+if [[ "${LINGUA_REBUILD_ENGINE:-0}" == 1 || ! -s "$enginebuild/app/liblingua-engine.so" ]] || readelf -d "$enginebuild/app/liblingua-engine.so" | grep -F "libpcre2-8.so" >/dev/null; then
   bash scripts/build-private-engine.sh
 else
   echo "Reusing compiled private Bergamot library (set LINGUA_REBUILD_ENGINE=1 to rebuild)"
 fi
 test -s "$enginebuild/app/liblingua-engine.so"
 bash scripts/build-ct2-probe.sh
-if [[ ! -s "$root/.build/ocr-aarch64/liblingua-ocr.so" ]] || readelf -d "$root/.build/ocr-aarch64/liblingua-ocr.so" | grep -q libarchive.so; then bash scripts/build-ocr-probe.sh; fi
+if [[ ! -s "$root/.build/ocr-aarch64/liblingua-ocr.so" ]] || readelf -d "$root/.build/ocr-aarch64/liblingua-ocr.so" | grep -F "libarchive.so" >/dev/null; then bash scripts/build-ocr-probe.sh; fi
 test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prepare-ocr-checksums.sh on the host first"; exit 1; }
 mkdir -p .build/ui
 cd .build/ui

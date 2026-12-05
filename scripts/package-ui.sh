@@ -10,6 +10,7 @@ else
   echo "Reusing compiled private Bergamot library (set LINGUA_REBUILD_ENGINE=1 to rebuild)"
 fi
 test -s "$enginebuild/app/liblingua-engine.so"
+test -s "$root/.build/ct2-aarch64/liblingua-ct2.so" || bash scripts/build-ct2-probe.sh
 mkdir -p .build/ui
 cd .build/ui
 qmake "$root/app/harbour-lingua.pro"
@@ -21,6 +22,13 @@ top="$root/.build/rpmbuild-ui"
 mkdir -p "$stage/$name/licenses" "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 install -m755 .build/ui/harbour-lingua "$stage/$name/harbour-lingua"
 install -m755 "$enginebuild/app/liblingua-engine.so" "$stage/$name/liblingua-engine.so"
+install -m755 "$root/.build/ct2-aarch64/liblingua-ct2.so" "$stage/$name/liblingua-ct2.so"
+for dep in ctranslate2 ct2-sentencepiece; do
+  while IFS= read -r -d '' f; do
+    rel="$(realpath --relative-to="$root/.build/$dep" "$f")"
+    install -Dm644 "$f" "$stage/$name/licenses/$dep/$rel"
+  done < <(find "$root/.build/$dep" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' \) -not -path '*/.git/*' -print0)
+done
 cp -a qml icons harbour-lingua.desktop "$stage/$name/"
 # Raster launcher assets are generated from the checked-in design before packaging.
 for size in 86 108 128 172; do

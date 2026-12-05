@@ -7,3 +7,5 @@ HEADERS += translator.h engine.h catalogue.h
 
 HEADERS += modelinstall.h
 LIBS += -larchive
+
+HEADERS += universal.h

@@ -31,3 +31,25 @@ std::string linguaTranslate(const std::string &config, const std::string &text) 
     return result ? result : "";
 }
 void linguaResetEngine() { if (resetFn) resetFn(); }
+
+namespace {
+using CtTranslate=int(*)(const char*,const char*,const char*,const char*,const char**,const char**);
+std::unique_ptr<QLibrary> ctLibrary;
+CtTranslate ctTranslate=nullptr;
+Reset ctReset=nullptr;
+}
+std::string linguaCt2Translate(const std::string &path,const std::string &from,const std::string &to,const std::string &text){
+    if(!ctTranslate){
+        auto lib=std::unique_ptr<QLibrary>(new QLibrary("/usr/share/harbour-lingua/lib/liblingua-ct2.so"));
+        lib->setLoadHints(QLibrary::PreventUnloadHint);
+        if(!lib->load())throw std::runtime_error(lib->errorString().toStdString());
+        auto translate=reinterpret_cast<CtTranslate>(lib->resolve("lingua_ct2_translate"));
+        auto reset=reinterpret_cast<Reset>(lib->resolve("lingua_ct2_reset"));
+        if(!translate||!reset)throw std::runtime_error("Universal engine ABI missing");
+        ctLibrary=std::move(lib);ctTranslate=translate;ctReset=reset;
+    }
+    const char *out=nullptr,*err=nullptr;
+    if(ctTranslate(path.c_str(),from.c_str(),to.c_str(),text.c_str(),&out,&err))throw std::runtime_error(err?err:"Universal translation failed");
+    return out?out:"";
+}
+void linguaCt2Reset(){if(ctReset)ctReset();}

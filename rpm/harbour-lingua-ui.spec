@@ -1,6 +1,6 @@
 Name: harbour-lingua
 Version: 0.1.0
-Release: 0.6.alpha6e
+Release: 0.8.alpha8a
 Summary: Native offline translator for Sailfish OS
 License: MPL-2.0 AND MIT
 URL: https://github.com/RevMikeG/harbour-lingua
@@ -19,6 +19,7 @@ Native offline translator using Bergamot. Models are installed separately.
 %install
 install -Dm755 harbour-lingua %{buildroot}%{_bindir}/harbour-lingua
 install -Dm755 liblingua-engine.so %{buildroot}%{_datadir}/%{name}/lib/liblingua-engine.so
+install -Dm755 liblingua-ct2.so %{buildroot}%{_datadir}/%{name}/lib/liblingua-ct2.so
 install -Dm644 harbour-lingua.desktop %{buildroot}%{_datadir}/applications/harbour-lingua.desktop
 for size in 86 108 128 172; do
     install -Dm644 icons/$size.png %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/harbour-lingua.png

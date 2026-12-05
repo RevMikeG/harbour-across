@@ -15,6 +15,7 @@
 #include <QtConcurrent/QtConcurrentRun>
 #include <QFutureWatcher>
 #include "modelinstall.h"
+#include "universal.h"
 #include <QDirIterator>
 #include <QSettings>
 #include <QLocale>
@@ -32,6 +33,9 @@ class Catalogue: public QObject {
     Q_PROPERTY(QString removalStatus READ removalStatus NOTIFY inventoryChanged)
     Q_PROPERTY(QVariantList installedLanguages READ installedLanguages NOTIFY inventoryChanged)
     Q_PROPERTY(QString transfer READ transfer NOTIFY changed)
+    Q_PROPERTY(bool universalInstalled READ universalInstalled NOTIFY inventoryChanged)
+    Q_PROPERTY(QString universalStorage READ universalStorage NOTIFY inventoryChanged)
+    Q_PROPERTY(bool universalPresent READ universalPresent NOTIFY inventoryChanged)
 public:
     explicit Catalogue(QObject *parent=nullptr):QObject(parent){
         QFile cache(modelRoot()+"/catalogue.json");
@@ -95,6 +99,17 @@ public:
         }
         sortByName(result);return result;
     }
+    bool universalPresent()const{return QFileInfo::exists(universalRoot());}
+    bool universalInstalled()const{return !universalCodes().isEmpty();}
+    QString universalStorage()const{qint64 bytes=0;QDirIterator i(universalRoot(),QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);while(i.hasNext()){i.next();bytes+=i.fileInfo().size();}return QString::number(bytes/1048576.0,'f',1)+" MiB";}
+    Q_INVOKABLE void importUniversal(QString path,QString hash){
+        if(loading)return;
+        if(path.startsWith("file:"))path=QUrl(path).toLocalFile();
+        loading=true;fraction=0;received=expected=0;message=tr("Verifying and installing universal pack…");emit changed();
+        connect(&watcher,&QFutureWatcher<QString>::finished,this,[this]{QString error=watcher.result();watcher.disconnect(this);loading=false;message=error.isEmpty()?tr("Universal pack installed"):error;++generation;emit inventoryChanged();emit changed();});
+        watcher.setFuture(QtConcurrent::run([path,hash]{return installUniversal(path,hash.trimmed());}));
+    }
+    Q_INVOKABLE void removeUniversal(){if(loading)return;QFileInfo info(universalRoot());if(info.isSymLink())return;bool ok=!info.exists()||QDir(universalRoot()).removeRecursively();message=ok?tr("Universal pack removed"):tr("Could not remove universal pack");++generation;emit inventoryChanged();emit changed();}
     QVariantList installedLanguages()const{
         QMap<QString,QString> names;
         for(const auto &v:installedPacks()){
@@ -102,6 +117,7 @@ public:
                 QString code=m.value(key).toString();names[code]=languageName(code);
             }
         }
+        for(const QString &code:universalCodes())names[code]=languageName(code);
         QVariantList result;
         for(auto i=names.begin();i!=names.end();++i)result.append(QVariantMap{{"code",i.key()},{"name",i.value()}});
         sortByName(result);return result;

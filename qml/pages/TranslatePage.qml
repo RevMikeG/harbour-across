@@ -16,6 +16,7 @@ Page {
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
             MenuItem { text: qsTr("About Lingua"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
+            MenuItem { text: qsTr("Universal language pack"); onClicked: pageStack.push(Qt.resolvedUrl("UniversalPage.qml")) }
             MenuItem { text: qsTr("Downloaded languages"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) }
             MenuItem { text: qsTr("Offline languages"); onClicked: pageStack.push(Qt.resolvedUrl("ModelsPage.qml")) }
             MenuItem { text: qsTr("Clear"); enabled: !translator.busy; onClicked: { source.text=""; translator.clear() } }
@@ -100,7 +101,7 @@ Page {
                 wrapMode: Text.Wrap
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeSmall
-                text: translator.error || (page.modelReady ? qsTr("Translated on your device. No internet needed.") : qsTr("Offline model not installed for this direction."))
+                text: translator.error || (page.modelReady ? qsTr("On-device translation · %1").arg((catalogue.revision>=0)?translator.engineFor(page.fromCode,page.toCode):"") : qsTr("Offline model not installed for this direction."))
             }
         }
         VerticalScrollDecorator {}

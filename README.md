@@ -163,7 +163,7 @@ See [Alpha7 native engine experiment](docs/alpha7-ct2.md) for the standalone pro
 
 ## Alpha11 OCR development
 
-The SDK does not offer Tesseract or Leptonica packages. The experimental build uses Tesseract 5.5.0 and Leptonica 1.85.0, static PIC libraries linked into a private C ABI shared library. Qt will decode images into grayscale buffers; no external image codecs are needed by OCR. The engine is not yet included in the application RPM.
+The SDK does not offer Tesseract or Leptonica packages. The experimental build uses Tesseract 5.5.0 and Leptonica 1.85.0, static PIC libraries linked into a private C ABI shared library. Qt will decode images into grayscale buffers; no external image codecs are needed by OCR. The native library has successfully cross-compiled and linked for AArch64. The engine is not yet included in the application RPM. The standalone OCR probe and English test fixture are available for device testing.
 
 ```sh
 bash scripts/fetch-ocr.sh

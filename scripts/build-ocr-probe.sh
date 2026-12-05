@@ -21,3 +21,5 @@ g++ -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -I.build/ocr-tesseract/incl
 readelf -h .build/ocr-aarch64/liblingua-ocr.so | grep Machine
 readelf -d .build/ocr-aarch64/liblingua-ocr.so | grep NEEDED
 nm -D --defined-only .build/ocr-aarch64/liblingua-ocr.so | grep lingua_ocr
+
+g++ -std=c++17 -O2 experiments/ocr/probe.cpp -ldl -o .build/ocr-aarch64/lingua-ocr-probe

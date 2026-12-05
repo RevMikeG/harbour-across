@@ -18,6 +18,8 @@
 #include <QDirIterator>
 #include <QSettings>
 #include <QLocale>
+#include <algorithm>
+#include <QTimer>
 class Catalogue: public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantList languages READ languages NOTIFY catalogueChanged)
@@ -39,7 +41,7 @@ public:
                 for(auto v:array){
                     auto o=v.toObject();
                     QString repo=o.value("linguaRepository").toString("TranslateLocally");
-                    if(repo!="TranslateLocally"&&repo!="OPUS-MT"&&repo!="HPLT")continue;
+                    if(repo!="TranslateLocally"&&repo!="OPUS-MT"&&repo!="HPLT"&&repo!="Mozilla")continue;
                     o["linguaRepository"]=repo;
                     repositories[repo].append(o);
                 }
@@ -91,7 +93,7 @@ public:
                 result.append(QVariantMap{{"from",from},{"to",to},{"name",languageName(from)+" → "+languageName(to)},{"size",QString::number(bytes/1048576.0,'f',1)+" MiB"},{"bytes",QVariant::fromValue(bytes)},{"managed",true},{"legacy",!match.hasMatch()||root!=modelRoot()}});
             }
         }
-        return result;
+        sortByName(result);return result;
     }
     QVariantList installedLanguages()const{
         QMap<QString,QString> names;
@@ -102,7 +104,7 @@ public:
         }
         QVariantList result;
         for(auto i=names.begin();i!=names.end();++i)result.append(QVariantMap{{"code",i.key()},{"name",i.value()}});
-        return result;
+        sortByName(result);return result;
     }
     QString installedStorage()const{
         qint64 bytes=0;
@@ -150,11 +152,12 @@ public:
     Q_INVOKABLE void refresh(){
         if(loading)return;
         loading=true;fraction=0;received=expected=0;refreshErrors.clear();
-        pendingRepos=3;
-        message=tr("Fetching TranslateLocally, OPUS-MT and HPLT catalogues…");emit changed();
+        pendingRepos=4;
+        message=tr("Fetching four model repositories…");emit changed();
         fetchRepository("TranslateLocally","https://translatelocally.com/models.json");
         fetchRepository("OPUS-MT","https://object.pouta.csc.fi/OPUS-MT-models/app/models.json");
         fetchRepository("HPLT","https://raw.githubusercontent.com/hplt-project/bitextor-mt-models/refs/heads/main/models.json");
+        fetchMozilla();
     }
     Q_INVOKABLE QVariantMap find(QString from,QString to)const{
         if(from==to)return {};
@@ -162,10 +165,10 @@ public:
         for(auto v:entries){
             auto o=v.toObject();
             if(!o.value("srcTags").toObject().contains(from)||o.value("trgTag").toString()!=to)continue;
-            if(QUrl(o.value("url").toString()).scheme()!="https" || !QRegularExpression("^[a-fA-F0-9]{64}$").match(o.value("checksum").toString()).hasMatch())continue;
+            if(o.value("linguaRepository").toString()!="Mozilla"&&(QUrl(o.value("url").toString()).scheme()!="https" || !QRegularExpression("^[a-fA-F0-9]{64}$").match(o.value("checksum").toString()).hasMatch()))continue;
             const bool tiny=o.value("type").toString().contains("tiny",Qt::CaseInsensitive);
             const bool bestTiny=best.value("type").toString().contains("tiny",Qt::CaseInsensitive);
-            if(best.isEmpty()||(!bestTiny&&tiny))best=o;
+            if(best.isEmpty()||(!bestTiny&&tiny&&o.value("linguaRepository").toString()!="Mozilla"))best=o;
         }
         return best.toVariantMap();
     }
@@ -205,6 +208,29 @@ signals:void changed();
     void catalogueChanged();
     void inventoryChanged();
 private:
+    static void sortByName(QVariantList &list){
+        std::sort(list.begin(),list.end(),[](const QVariant &a,const QVariant &b){
+            const auto x=a.toMap(),y=b.toMap();
+            int cmp=QString::localeAwareCompare(x.value("name").toString().toCaseFolded(),y.value("name").toString().toCaseFolded());
+            if(cmp!=0)return cmp<0;
+            return x.value("code").toString()<y.value("code").toString();
+        });
+    }
+    static QString displayName(const QString &code){
+        if(code=="nb")return QStringLiteral("Norwegian Bokmål");
+        if(code=="zh-hans")return QStringLiteral("Chinese (Simplified)");
+        QLocale loc(code);return loc.language()==QLocale::C?code:QLocale::languageToString(loc.language());
+    }
+    static bool validHash(const QString &s){return QRegularExpression("^[a-fA-F0-9]{64}$").match(s).hasMatch();}
+    static QString mozillaRegistry(){return "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records";}
+    QJsonArray mozillaRows;
+    QString mozillaBase;
+    QStringList mozillaPages;
+    std::shared_ptr<QTemporaryDir> mozillaTemp;
+    QVariantMap mozillaItem;
+    QVariantList mozillaFiles;
+    int mozillaIndex=0;
+    qint64 mozillaDone=0,mozillaTotal=0;
     QString removalMessage;
     QMap<QString,QJsonArray> repositories;
     QStringList refreshErrors;
@@ -226,6 +252,7 @@ private:
         return aliases.value(code,code);
     }
     static QJsonObject normalizeEntry(QJsonObject o,const QString &repo){
+        if(repo=="Mozilla")return validateMozillaEntry(o)?o:QJsonObject();
         QJsonObject tags=o.value("srcTags").toObject();
         QString target=o.value("trgTag").toString();
         // Older OPUS entries encode ISO 639-3 source and target in shortName.
@@ -253,7 +280,7 @@ private:
     void mergeRepositories(){
         QJsonArray merged;
         // Keep TranslateLocally first to preserve the previously working choices.
-        const QStringList order={"TranslateLocally","OPUS-MT","HPLT"};
+        const QStringList order={"TranslateLocally","OPUS-MT","HPLT","Mozilla"};
         for(const QString &repo:order){
             for(auto v:repositories.value(repo)){
                 auto o=normalizeEntry(v.toObject(),repo);
@@ -278,20 +305,154 @@ private:
                 auto o=normalizeEntry(v.toObject(),repo);
                 if(!o.isEmpty())accepted.append(o);
             }
-            if(accepted.isEmpty())refreshErrors.append(repo);
-            else repositories[repo]=accepted;
-            if(--pendingRepos>0)return;
-            mergeRepositories();
-            if(!entries.isEmpty()&&QDir().mkpath(modelRoot())){
-                QSaveFile cache(modelRoot()+"/catalogue.json");
-                QJsonObject obj;obj["models"]=entries;
-                QByteArray data=QJsonDocument(obj).toJson(QJsonDocument::Compact);
-                if(cache.open(QIODevice::WriteOnly)&&cache.write(data)==data.size())cache.commit();
+            finishRepository(repo,accepted);
+        });
+    }
+    void finishRepository(const QString &repo,const QJsonArray &accepted){
+        if(accepted.isEmpty())refreshErrors.append(repo);
+        else repositories[repo]=accepted;
+        if(--pendingRepos>0)return;
+        mergeRepositories();
+        if(!entries.isEmpty()&&QDir().mkpath(modelRoot())){
+            QSaveFile cache(modelRoot()+"/catalogue.json");
+            QJsonObject obj;obj["models"]=entries;
+            QByteArray data=QJsonDocument(obj).toJson(QJsonDocument::Compact);
+            if(cache.open(QIODevice::WriteOnly)&&cache.write(data)==data.size())cache.commit();
+        }
+        loading=false;
+        message=tr("%1 model entries across %2 repositories").arg(entries.size()).arg(repositories.size());
+        if(!refreshErrors.isEmpty())message+=tr(" · Refresh failed: %1 (saved entries retained)").arg(refreshErrors.join(", "));
+        emit inventoryChanged();emit catalogueChanged();emit changed();
+    }
+    static bool validateMozillaEntry(const QJsonObject &o){
+        if(o.value("linguaRepository").toString()!="Mozilla"||o.value("version").toString()!="3.0"||o.value("type").toString()!="tiny")return false;
+        const auto tags=o.value("srcTags").toObject();
+        if(tags.size()!=1||!validCode(tags.keys().first())||!validCode(o.value("trgTag").toString())||tags.keys().first()==o.value("trgTag").toString())return false;
+        QStringList roles;
+        qint64 total=0;
+        for(auto v:o.value("files").toArray()){
+            auto f=v.toObject();QString role=f.value("role").toString();
+            if(roles.contains(role)||!validHash(f.value("hash").toString())||!validHash(f.value("rawHash").toString()))return false;
+            const QUrl url(f.value("url").toString());
+            if(url.scheme()!="https"||url.host()!="firefox-settings-attachments.cdn.mozilla.net")return false;
+            qint64 size=qint64(f.value("size").toDouble()),raw=qint64(f.value("rawSize").toDouble());
+            if(size<=0||raw<=0||size>536870912||raw>536870912)return false;
+            total+=raw;roles.append(role);
+        }
+        roles.sort();
+        const QStringList shared={"lex","model","vocab"},split={"lex","model","srcvocab","trgvocab"};
+        return total<=1073741824&&(roles==shared||roles==split);
+    }
+    void fetchMozilla(){
+        mozillaRows=QJsonArray();mozillaPages.clear();
+        auto reply=net.get(QNetworkRequest(QUrl("https://firefox.settings.services.mozilla.com/v1/")));
+        QTimer::singleShot(45000,reply,[reply]{if(reply->isRunning())reply->abort();});
+        connect(reply,&QNetworkReply::finished,this,[this,reply]{
+            bool ok=reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https";
+            auto doc=QJsonDocument::fromJson(reply->readAll()).object();reply->deleteLater();
+            mozillaBase=doc.value("capabilities").toObject().value("attachments").toObject().value("base_url").toString();
+            QUrl base(mozillaBase);
+            if(!ok||base.scheme()!="https"||base.host()!="firefox-settings-attachments.cdn.mozilla.net"){finishRepository("Mozilla",{});return;}
+            if(!mozillaBase.endsWith("/"))mozillaBase+="/";
+            fetchMozillaPage(mozillaRegistry());
+        });
+    }
+    void fetchMozillaPage(const QString &url){
+        if(!url.startsWith(mozillaRegistry())||mozillaPages.contains(url)||mozillaPages.size()>=100){finishRepository("Mozilla",{});return;}
+        mozillaPages.append(url);
+        auto reply=net.get(QNetworkRequest(QUrl(url)));
+        QTimer::singleShot(45000,reply,[reply]{if(reply->isRunning())reply->abort();});
+        connect(reply,&QNetworkReply::finished,this,[this,reply,url]{
+            bool ok=reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https";
+            QByteArray bytes=reply->readAll();
+            auto doc=QJsonDocument::fromJson(bytes).object();
+            QString nextPage=QString::fromUtf8(reply->rawHeader("Next-Page"));reply->deleteLater();
+            if(!ok||bytes.size()>16777216||!doc.value("data").isArray()){finishRepository("Mozilla",{});return;}
+            for(auto v:doc.value("data").toArray())mozillaRows.append(v);
+            if(mozillaRows.size()>10000){finishRepository("Mozilla",{});return;}
+            if(!nextPage.isEmpty()){fetchMozillaPage(QUrl(url).resolved(QUrl(nextPage)).toString());return;}
+            QMap<QString,QJsonObject> groups;QStringList ambiguous;
+            for(auto v:mozillaRows){
+                auto row=v.toObject();QString src=normalizeCode(row.value("sourceLanguage").toString()),trg=normalizeCode(row.value("targetLanguage").toString());
+                QString role=row.value("fileType").toString();
+                if(!validCode(src)||!validCode(trg)||src==trg||row.value("version").toString()!="3.0"||row.value("architecture").toString()!="tiny")continue;
+                const QStringList allowed={"model","lex","vocab","srcvocab","trgvocab"};
+                if(!allowed.contains(role))continue;
+                auto att=row.value("attachment").toObject();QString loc=att.value("location").toString();
+                if(loc.isEmpty()||loc.startsWith("/")||loc.contains(":")||loc.split("/").contains(".."))continue;
+                QJsonObject f{{"role",role},{"url",QUrl(mozillaBase).resolved(QUrl(loc)).toString()},{"hash",att.value("hash")},{"size",att.value("size")},{"rawHash",row.value("decompressedHash")},{"rawSize",row.value("decompressedSize")}};
+                QString key=src+"_"+trg;
+                auto g=groups.value(key);
+                if(g.isEmpty())g=QJsonObject{{"srcTags",QJsonObject{{src,displayName(src)}}},{"trgTag",trg},{"trg",displayName(trg)},{"type","tiny"},{"version","3.0"},{"linguaRepository","Mozilla"},{"url",mozillaRegistry()}};
+                auto fs=g.value("files").toArray();
+                for(auto old:fs)if(old.toObject().value("role").toString()==role)ambiguous.append(key);
+                fs.append(f);g["files"]=fs;groups[key]=g;
             }
-            loading=false;
-            message=tr("%1 model entries across %2 repositories").arg(entries.size()).arg(repositories.size());
-            if(!refreshErrors.isEmpty())message+=tr(" · Refresh failed: %1 (saved entries retained)").arg(refreshErrors.join(", "));
-            emit inventoryChanged();emit catalogueChanged();emit changed();
+            QJsonArray accepted;
+            for(auto i=groups.begin();i!=groups.end();++i)if(!ambiguous.contains(i.key())&&validateMozillaEntry(i.value()))accepted.append(i.value());
+            mozillaRows=QJsonArray();finishRepository("Mozilla",accepted);
+        });
+    }
+    void startMozilla(const QVariantMap &item){
+        if(!validateMozillaEntry(QJsonObject::fromVariantMap(item))){fail(tr("Invalid Mozilla model metadata"));return;}
+        if(!QDir().mkpath(modelRoot())){fail(tr("Cannot create model directory"));return;}
+        mozillaTemp=std::make_shared<QTemporaryDir>(modelRoot()+"/mozilla-XXXXXX");
+        if(!mozillaTemp->isValid()){fail(tr("Cannot create model staging directory"));return;}
+        mozillaItem=item;mozillaFiles=item.value("files").toList();mozillaIndex=0;mozillaDone=mozillaTotal=0;
+        for(const auto &v:mozillaFiles)mozillaTotal+=v.toMap().value("size").toLongLong();
+        nextMozillaFile();
+    }
+    void nextMozillaFile(){
+        if(mozillaIndex>=mozillaFiles.size()){
+            QString from=mozillaItem.value("from").toString(),to=mozillaItem.value("to").toString();
+            QString path=mozillaTemp->path();
+            const QString target=modelRoot()+"/"+from+"_"+to;
+            const bool shared=QFileInfo::exists(path+"/vocab.spm");
+            QString src=shared?"vocab.spm":"srcvocab.spm",trg=shared?"vocab.spm":"trgvocab.spm";
+            QString config="relative-paths: true\nmodels: [model.intgemm.alphas.bin]\nvocabs: ["+src+", "+trg+"]\nshortlist: [lex.s2t.bin, false]\ngemm-precision: int8shiftAlphaAll\nbeam-size: 1\nworkspace: 128\nssplit-mode: paragraph\nmini-batch-words: 1024\nalignment: soft\n";
+            QSaveFile cfg(path+"/config.intgemm8bitalpha.yml.bergamot.yml");
+            QByteArray data=config.toUtf8();
+            if(!cfg.open(QIODevice::WriteOnly)||cfg.write(data)!=data.size()||!cfg.commit()){fail(tr("Cannot write Mozilla configuration"));return;}
+            QSaveFile meta(path+"/provenance.json");
+            QByteArray metadata=QJsonDocument(QJsonObject::fromVariantMap(mozillaItem)).toJson();
+            if(!meta.open(QIODevice::WriteOnly)||meta.write(metadata)!=metadata.size()||!meta.commit()){fail(tr("Cannot save Mozilla provenance"));return;}
+            if(QFileInfo::exists(target)||!QDir().rename(path,target)){fail(tr("Cannot publish Mozilla model"));return;}
+            mozillaTemp->setAutoRemove(false);mozillaTemp.reset();
+            ++generation;emit inventoryChanged();emit changed();next();return;
+        }
+        const auto f=mozillaFiles.at(mozillaIndex).toMap();
+        const QString role=f.value("role").toString();
+        const QString path=mozillaTemp->path();
+        auto file=new QTemporaryFile(path+"/download-XXXXXX",this);
+        if(!file->open()){file->deleteLater();fail(tr("Cannot create Mozilla download file"));return;}
+        auto hash=std::make_shared<QCryptographicHash>(QCryptographicHash::Sha256);
+        auto bad=std::make_shared<bool>(false);
+        const qint64 size=f.value("size").toLongLong();
+        auto reply=net.get(QNetworkRequest(QUrl(f.value("url").toString())));
+        message=tr("Downloading Mozilla · %1 (%2/%3)").arg(role).arg(mozillaIndex+1).arg(mozillaFiles.size());emit changed();
+        connect(reply,&QNetworkReply::readyRead,this,[file,hash,bad,reply,size]{
+            QByteArray bytes=reply->readAll();
+            if(file->size()+bytes.size()>size||file->write(bytes)!=bytes.size()){*bad=true;reply->abort();return;}hash->addData(bytes);
+        });
+        connect(reply,&QNetworkReply::downloadProgress,this,[this](qint64 done,qint64){
+            received=mozillaDone+qMax(qint64(0),done);expected=mozillaTotal;fraction=expected>0?double(received)/expected:0;emit changed();
+        });
+        connect(reply,&QNetworkReply::finished,this,[this,file,hash,bad,reply,f,size,path,role]{
+            QByteArray bytes=reply->readAll();
+            if(file->size()+bytes.size()>size||file->write(bytes)!=bytes.size())*bad=true;
+            hash->addData(bytes);
+            bool ok=!*bad&&reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https"&&file->size()==size&&hash->result().toHex()==f.value("hash").toByteArray().toLower();
+            reply->deleteLater();file->close();
+            if(!ok){file->deleteLater();fail(tr("Mozilla compressed checksum or size mismatch"));return;}
+            QString filename=role=="model"?"model.intgemm.alphas.bin":role=="lex"?"lex.s2t.bin":role+".spm";
+            const QString compressed=file->fileName(),dest=path+"/"+filename;
+            message=tr("Verifying Mozilla · %1").arg(role);emit changed();
+            connect(&watcher,&QFutureWatcher<QString>::finished,this,[this,file,size]{
+                QString error=watcher.result();watcher.disconnect(this);file->deleteLater();
+                if(!error.isEmpty()){fail(error);return;}
+                mozillaDone+=size;++mozillaIndex;nextMozillaFile();
+            });
+            watcher.setFuture(QtConcurrent::run([compressed,dest,f]{return decompressMozilla(compressed,dest,f.value("rawSize").toLongLong(),f.value("rawHash").toByteArray().toLower());}));
         });
     }
     void loadCatalogue(const QJsonArray &array){
@@ -303,17 +464,19 @@ private:
             if(!target.isEmpty()&&(!names.contains(target)||names.value(target).isEmpty()))names[target]=o.value("trg").toString();
         }
         langs.clear();
-        for(auto i=names.begin();i!=names.end();++i)langs.append(QVariantMap{{"code",i.key()},{"name",i.value().isEmpty()?i.key():i.value()}});
+        for(auto i=names.begin();i!=names.end();++i)langs.append(QVariantMap{{"code",i.key()},{"name",i.value().isEmpty()?displayName(i.key()):i.value()}});
+        sortByName(langs);
     }
     qint64 received=0,expected=0;
     QQueue<QVariantMap> queue;
     QFutureWatcher<QString> watcher;
     double fraction=0;
     int generation=0;
-    void fail(const QString &why){queue.clear();loading=false;fraction=0;message=why;emit changed();}
+    void fail(const QString &why){mozillaTemp.reset();queue.clear();loading=false;fraction=0;message=why;emit changed();}
     void next(){
         if(queue.isEmpty()){loading=false;fraction=1;message=tr("Available direct models installed");emit changed();return;}
         auto item=queue.dequeue();
+        if(item.value("linguaRepository").toString()=="Mozilla"){startMozilla(item);return;}
         QString from=item.value("from").toString(),to=item.value("to").toString();
         received=0;expected=0;fraction=0;message=tr("Downloading %1 → %2 · %3").arg(from,to,item.value("linguaRepository").toString());emit changed();
         auto file=new QTemporaryFile(this);

@@ -1,6 +1,6 @@
 Name: harbour-lingua
 Version: 0.1.0
-Release: 0.11.alpha11e1
+Release: 0.12.alpha12a
 Summary: Native offline translator for Sailfish OS
 License: MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause
 URL: https://github.com/RevMikeG/harbour-lingua
@@ -8,6 +8,8 @@ Source0: %{name}-%{version}.tar.gz
 ExclusiveArch: aarch64
 Requires: sailfishsilica-qt5
 Requires: qt5-qtdeclarative-import-multimedia
+Requires: qt5-qtmultimedia
+Requires: qt5-qtmultimedia-plugin-audio-pulseaudio
 
 %description
 Native offline translator using Bergamot and CTranslate2. Models are installed separately.
@@ -27,7 +29,7 @@ for size in 86 108 128 172; do
     install -Dm644 icons/$size.png %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/harbour-lingua.png
 done
 mkdir -p %{buildroot}%{_datadir}/%{name}
-cp -a qml licenses ocr-sha256.txt %{buildroot}%{_datadir}/%{name}/
+cp -a qml licenses assets ocr-sha256.txt %{buildroot}%{_datadir}/%{name}/
 
 %files
 %{_bindir}/harbour-lingua

@@ -18,7 +18,7 @@ Lingua is a native Sailfish OS translation app that runs neural translation and 
 
 No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
 
-> **Early access:** Lingua is currently in alpha development for AArch64 Sailfish OS devices. Alpha11d1 has been tested on a Jolla; Alpha11e1 (including the expanded About page) is the current development build and awaits device testing. Lingua is not yet Harbour-approved. Please report bugs and compatibility issues.
+> **Early access:** Lingua is currently in alpha development for AArch64 Sailfish OS devices. Alpha11e1 has been tested on a Jolla; Alpha12a introduces offline speech and awaits device testing. Lingua is not yet Harbour-approved. Please report bugs and compatibility issues.
 
 ## Features
 
@@ -45,6 +45,10 @@ No translation account, API key, subscription, Android compatibility layer or cl
 - Download both available translation directions together, skipping models already installed.
 - Review installed translation packs and their storage usage, and remove ones you no longer need.
 - Manage recognition languages independently of translation models.
+
+### Listen offline
+
+Alpha12a adds bundled PicoTTS voices for English (British and American), German, French, Spanish and Italian. Listen to original or translated text, with no cloud speech service. Speech currently accepts passages of up to 2,000 characters; longer passages can be read in sections. Unsupported languages have no listen button.
 
 ## Installation
 
@@ -107,7 +111,7 @@ Lingua is designed around local processing.
 - Saved translations and favourites are stored locally in application storage, not separately encrypted.
 - Camera captures use temporary application cache storage. Alpha11e adds improved cleanup of these temporary images.
 
-Sailjail permissions are used for Internet access, Pictures access and Camera capture. Internet access lets Lingua contact model repositories; those services may receive ordinary download request metadata. Camera and Pictures permissions enable the corresponding image features.
+Sailjail permissions are used for Internet access, Pictures access Camera capture and Audio playback. Audio permission may be described as allowing recording, but Alpha12a does not access the microphone. Internet access lets Lingua contact model repositories; those services may receive ordinary download request metadata. Camera and Pictures permissions enable the corresponding image features.
 
 ## Languages and technology
 
@@ -132,9 +136,9 @@ Translation model downloads use integrity checks appropriate to their source. Al
 | Native offline text translation and language management | Tested |
 | Universal 100-language translation pack | Tested |
 | Local history and favourites | Tested |
-| Camera, image import and offline OCR | Tested in Alpha11d1 |
-| Rotation, cropping, contrast enhancement and OCR checksum verification | Alpha11e — awaiting testing |
-| Native offline text-to-speech (PicoTTS) | Alpha12 — planned |
+| Camera, image import and offline OCR | Tested in Alpha11e1 |
+| Rotation, cropping, contrast enhancement and OCR checksum verification | Alpha11e1 — tested |
+| Native offline text-to-speech (PicoTTS) | Alpha12a — implemented, awaiting testing |
 | Native offline speech recognition | Alpha13 — planned |
 | Wider device testing and Harbour compliance review | 0.2.0 public beta — planned |
 
@@ -171,6 +175,7 @@ git -C .build/bergamot submodule update --init --recursive
 bash scripts/fetch-ct2.sh
 bash scripts/fetch-ocr.sh
 bash scripts/prepare-ocr-checksums.sh
+bash scripts/fetch-picotts.sh
 
 sfdk config target=SailfishOS-5.1.0.11-aarch64
 sfdk build-init
@@ -191,6 +196,7 @@ For an existing configured checkout:
 ```sh
 git pull
 bash scripts/prepare-ocr-checksums.sh
+bash scripts/fetch-picotts.sh
 python3 scripts/render-icons.py
 sfdk build-shell bash scripts/package-ui.sh
 ```
@@ -204,13 +210,13 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.11.alpha11e1.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.12.alpha12a.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11e1.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.1.0-0.12.alpha12a.aarch64.rpm
 ```
 
 ## Developer documentation
@@ -228,7 +234,7 @@ The standalone OCR probe can be built with `sfdk build-shell bash scripts/build-
 
 ## Licence and acknowledgements
 
-Lingua builds upon the work of the Sailfish OS community and the developers and contributors behind Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract, Leptonica, TranslateLocally, OPUS-MT, HPLT and Mozilla Firefox Translations.
+Lingua builds upon the work of the Sailfish OS community and the developers and contributors behind Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract, Leptonica, PicoTTS, TranslateLocally, OPUS-MT, HPLT and Mozilla Firefox Translations.
 
 The current RPM declares MPL-2.0, MIT, Apache-2.0 and BSD-2-Clause licensing and includes upstream library notices. Individual models have their own licensing and attribution requirements. Consult the respective upstream licences and model cards. A repository-level licence and full redistribution review remain outstanding; public source availability alone does not establish a licence for redistribution of the whole application.
 

@@ -1,0 +1,3 @@
+[submodule "third_party/bergamot"]
+	path = third_party/bergamot
+	url = https://github.com/browsermt/bergamot-translator.git

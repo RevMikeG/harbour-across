@@ -17,7 +17,7 @@ tess="$(find .build/ocr-tess-build -name libtesseract.a -print -quit)"
 lept="$(find "$prefix/lib" -name libleptonica.a -o -name liblept.a | head -1)"
 test -s "$tess"
 test -s "$lept"
-g++ -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -I.build/ocr-tesseract/include -I.build/ocr-tess-build/include -I"$prefix/include" experiments/ocr/engine.cpp "$tess" "$lept" -larchive -pthread -Wl,--exclude-libs,ALL -Wl,-Bsymbolic-functions -Wl,--no-undefined -o .build/ocr-aarch64/liblingua-ocr.so
+g++ -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -I.build/ocr-tesseract/include -I.build/ocr-tess-build/include -I"$prefix/include" experiments/ocr/engine.cpp "$tess" "$lept" "$root/.build/harbour-prefix/lib/libarchive.a" "$root/.build/harbour-prefix/lib/libzstd.a" "$root/.build/harbour-prefix/lib/libz.a" -pthread -Wl,--exclude-libs,ALL -Wl,-Bsymbolic-functions -Wl,--no-undefined -o .build/ocr-aarch64/liblingua-ocr.so
 readelf -h .build/ocr-aarch64/liblingua-ocr.so | grep Machine
 readelf -d .build/ocr-aarch64/liblingua-ocr.so | grep NEEDED
 nm -D --defined-only .build/ocr-aarch64/liblingua-ocr.so | grep lingua_ocr

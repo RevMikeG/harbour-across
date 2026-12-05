@@ -171,13 +171,14 @@ git -C .build/bergamot submodule update --init --recursive
 bash scripts/fetch-ct2.sh
 bash scripts/fetch-ocr.sh
 bash scripts/prepare-ocr-checksums.sh
+bash scripts/fetch-harbour-deps.sh
 
 sfdk config target=SailfishOS-5.1.0.11-aarch64
 sfdk build-init
 sfdk build-shell --maintain zypper install -y libarchive-devel
 ```
 
-The SDK target also needs CMake, Ninja, the native Qt/Sailfish development packages and a libarchive build with Zstandard support for Mozilla models. The first Bergamot build is more involved than incremental UI builds; the existing scripts may require SDK-specific dependency adjustments on a clean environment.
+The SDK target also needs CMake, Ninja and native Qt/Sailfish development packages. Private static archive, Zstandard, zlib and PCRE2 dependencies are built by the packaging script for Harbour compliance. The first Bergamot build is more involved than incremental UI builds; the existing scripts may require SDK-specific dependency adjustments on a clean environment.
 
 ```sh
 sfdk build-shell bash scripts/build-sailfish.sh -DCMAKE_POSITION_INDEPENDENT_CODE=ON
@@ -191,6 +192,7 @@ For an existing configured checkout:
 ```sh
 git pull
 bash scripts/prepare-ocr-checksums.sh
+bash scripts/fetch-harbour-deps.sh
 python3 scripts/render-icons.py
 sfdk build-shell bash scripts/package-ui.sh
 ```
@@ -204,13 +206,13 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.2.0-0.1.beta.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.2.0-1.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.2.0-0.1.beta.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.2.0-1.aarch64.rpm
 ```
 
 ## Developer documentation
@@ -230,7 +232,7 @@ The standalone OCR probe can be built with `sfdk build-shell bash scripts/build-
 
 Lingua builds upon the work of the Sailfish OS community and the developers and contributors behind Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract, Leptonica, TranslateLocally, OPUS-MT, HPLT and Mozilla Firefox Translations.
 
-The current RPM declares MPL-2.0, MIT, Apache-2.0 and BSD-2-Clause licensing and includes upstream library notices. Individual models have their own licensing and attribution requirements. Consult the respective upstream licences and model cards. A repository-level licence and full redistribution review remain outstanding; public source availability alone does not establish a licence for redistribution of the whole application.
+The current RPM declares MPL-2.0, MIT, Apache-2.0 and BSD-2-Clause licensing (additional bundled dependency licences are included for review) and includes upstream library notices. Individual models have their own licensing and attribution requirements. Consult the respective upstream licences and model cards. A repository-level licence and full redistribution review remain outstanding; public source availability alone does not establish a licence for redistribution of the whole application.
 
 ---
 

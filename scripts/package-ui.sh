@@ -4,14 +4,15 @@ cd "$(dirname "$0")/.."
 root="$PWD"
 test "$(gcc -dumpmachine)" = aarch64-meego-linux-gnu
 enginebuild="$root/.build/sailfish-aarch64"
-if [[ "${LINGUA_REBUILD_ENGINE:-0}" == 1 || ! -s "$enginebuild/app/liblingua-engine.so" ]]; then
+bash scripts/build-harbour-deps.sh
+if [[ "${LINGUA_REBUILD_ENGINE:-0}" == 1 || ! -s "$enginebuild/app/liblingua-engine.so" || readelf -d "$enginebuild/app/liblingua-engine.so" | grep -q libpcre2-8.so ]]; then
   bash scripts/build-private-engine.sh
 else
   echo "Reusing compiled private Bergamot library (set LINGUA_REBUILD_ENGINE=1 to rebuild)"
 fi
 test -s "$enginebuild/app/liblingua-engine.so"
 bash scripts/build-ct2-probe.sh
-test -s "$root/.build/ocr-aarch64/liblingua-ocr.so" || bash scripts/build-ocr-probe.sh
+if [[ ! -s "$root/.build/ocr-aarch64/liblingua-ocr.so" ]] || readelf -d "$root/.build/ocr-aarch64/liblingua-ocr.so" | grep -q libarchive.so; then bash scripts/build-ocr-probe.sh; fi
 test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prepare-ocr-checksums.sh on the host first"; exit 1; }
 mkdir -p .build/ui
 cd .build/ui
@@ -27,7 +28,7 @@ install -m755 .build/ui/harbour-lingua "$stage/$name/harbour-lingua"
 install -m755 "$enginebuild/app/liblingua-engine.so" "$stage/$name/liblingua-engine.so"
 install -m755 "$root/.build/ct2-aarch64/liblingua-ct2.so" "$stage/$name/liblingua-ct2.so"
 install -m755 "$root/.build/ocr-aarch64/liblingua-ocr.so" "$stage/$name/liblingua-ocr.so"
-for dep in ctranslate2 ct2-sentencepiece ocr-leptonica ocr-tesseract; do
+for dep in ctranslate2 ct2-sentencepiece ocr-leptonica ocr-tesseract harbour-src; do
   while IFS= read -r -d '' f; do
     rel="$(realpath --relative-to="$root/.build/$dep" "$f")"
     install -Dm644 "$f" "$stage/$name/licenses/$dep/$rel"
@@ -44,6 +45,14 @@ while IFS= read -r -d '' f; do
   rel="${f#"$src"/}"
   install -Dm644 "$f" "$stage/$name/licenses/$rel"
 done < <(find "$src" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' \) -not -path '*/.git/*' -print0)
+# Strip staged copies only and fail if any forbidden system dependency remains.
+for binary in "$stage/$name/harbour-lingua" "$stage/$name/"*.so; do
+  strip --strip-unneeded "$binary"
+  if readelf -d "$binary" | grep -E 'NEEDED.*(libarchive\.so|libpcre2-8\.so|libzstd\.so)'; then
+    echo "Unapproved shared dependency remains: $binary" >&2
+    exit 1
+  fi
+done
 tar -czf "$top/SOURCES/$name.tar.gz" -C "$stage" "$name"
 rpmbuild -bb --target aarch64 --define "_topdir $top" rpm/harbour-lingua-ui.spec
 find "$top/RPMS" -name '*.rpm'

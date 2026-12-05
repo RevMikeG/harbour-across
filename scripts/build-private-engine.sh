@@ -16,6 +16,20 @@ set_property(TARGET lingua-engine-private APPEND PROPERTY LINK_DEPENDS "${LINGUA
 CMAKE
 fi
 enginebuild="$root/.build/sailfish-aarch64"
-cmake -S "$root/.build/bergamot" -B "$enginebuild" -DLINGUA_APP_DIR="$root/app" -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+# Replace PCRE2 shared-library cache entries with the private static archive.
+prefix="$root/.build/harbour-prefix"
+test -s "$prefix/lib/libpcre2-8.a"
+args=()
+while IFS= read -r entry; do
+  key="${entry%%:*}"
+  val="${entry#*=}"
+  if [[ "$val" == *libpcre2-8.so* ]]; then
+    args+=("-D$key:FILEPATH=$prefix/lib/libpcre2-8.a")
+  fi
+done < "$enginebuild/CMakeCache.txt"
+# Also direct pkg-config and CMake discovery toward the private build.
+export PKG_CONFIG_PATH="$prefix/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+cmake -S "$root/.build/bergamot" -B "$enginebuild" -DLINGUA_APP_DIR="$root/app" -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_LIBRARY_PATH="$prefix/lib" "${args[@]}"
+
 cmake --build "$enginebuild" --target lingua-engine-private --parallel 2
 test -s "$enginebuild/app/liblingua-engine.so"

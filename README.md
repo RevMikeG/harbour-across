@@ -18,7 +18,7 @@ Lingua is a native Sailfish OS translation app that runs neural translation and 
 
 No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
 
-> **0.2.0 Beta:** Lingua is entering public beta for AArch64 Sailfish OS devices. The 0.2.0-1 package passed the Sailfish SDK Harbour validator and device testing on a Jolla. Release 2 adds licence notices and requires packaging verification. This is not Jolla Store approval. Feedback and compatibility reports are welcome.
+> **0.2.0 Beta:** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
 
 ## Features
 
@@ -46,11 +46,19 @@ No translation account, API key, subscription, Android compatibility layer or cl
 - Review installed translation packs and their storage usage, and remove ones you no longer need.
 - Manage recognition languages independently of translation models.
 
+## Screenshots
+
+<p align="center">
+  <img width="300" height="660" src="https://github.com/user-attachments/assets/cb25d8f9-452e-40f4-b101-b4f98be80b6a" alt="Lingua translating the English sentence This translator is fantastic! into German using the offline Bergamot engine, with copy and favourites options." />
+  <img width="300" height="660" src="https://github.com/user-attachments/assets/1bf29292-23a2-4259-a819-271c3f763efa" alt="Lingua image translation screen with photograph and screenshot selection, camera capture, recognition language selection and editable recognised text." />
+  <img width="300" height="660" src="https://github.com/user-attachments/assets/586d6c7b-be08-4045-b216-7a6f9c927a1b" alt="Scrollable language selection screen showing supported languages including German, Greek, Gujarati, Hausa, Hebrew, Hindi, Italian and Japanese." />
+</p>
+
 ## Installation
 
 Lingua currently targets 64-bit ARM (AArch64) Sailfish OS devices. Development uses the SailfishOS-5.1.0.11-aarch64 SDK target.
 
-Check [GitHub Releases](https://github.com/RevMikeG/harbour-lingua/releases) for available application RPMs. If a suitable RPM has not yet been published, see [Building from source](#building-from-source).
+Download the AArch64 RPM from the [0.2.0 Beta release](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta). The release also includes the corresponding source archive and SHA-256 checksums.
 
 Transfer the RPM to your phone and install it using Sailfish OS's local package installation facilities, or use `pkcon install-local` from the terminal with appropriate privileges. Launch Lingua normally from the application grid.
 
@@ -233,7 +241,7 @@ The standalone OCR probe can be built with `sfdk build-shell bash scripts/build-
 
 Lingua builds upon the work of the Sailfish OS community and the developers and contributors behind Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract, Leptonica, TranslateLocally, OPUS-MT, HPLT and Mozilla Firefox Translations.
 
-Lingua's original source code is licensed under the [Mozilla Public License 2.0](LICENSE). See [COPYRIGHT](COPYRIGHT) for attribution. Bundled third-party components and separately downloaded models retain their own licences. The RPM includes upstream notices; corresponding source for the release is to accompany the binary on GitHub Releases. See the [licensing review](docs/licensing-review.md) for remaining distribution checks.
+Lingua's original source code is licensed under the [Mozilla Public License 2.0](LICENSE). See [COPYRIGHT](COPYRIGHT) for attribution. Bundled third-party components and separately downloaded models retain their own licences. The RPM includes upstream notices; corresponding source for the release accompanies the binary on GitHub Releases. See the [licensing review](docs/licensing-review.md) for remaining distribution checks.
 
 ---
 

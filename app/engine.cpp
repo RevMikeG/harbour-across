@@ -35,3 +35,23 @@ std::string linguaTranslate(const std::string &config, const std::string &text) 
         throw;
     }
 }
+
+namespace { std::string responseText, errorText; }
+extern "C" __attribute__((visibility("default"))) int lingua_engine_translate(
+    const char *config, const char *text, const char **result, const char **error) noexcept {
+    *result = nullptr; *error = nullptr;
+    try {
+        responseText = linguaTranslate(config, text);
+        *result = responseText.c_str();
+        return 0;
+    } catch (const std::exception &e) {
+        errorText = e.what();
+    } catch (...) {
+        errorText = "Unknown translation error";
+    }
+    *error = errorText.c_str();
+    return 1;
+}
+extern "C" __attribute__((visibility("default"))) void lingua_engine_reset() noexcept {
+    try { linguaResetEngine(); } catch (...) {}
+}

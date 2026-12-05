@@ -1,0 +1,1 @@
+{ global: lingua_engine_translate; lingua_engine_reset; local: *; };

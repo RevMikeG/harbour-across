@@ -15,6 +15,9 @@
 #include <QtConcurrent/QtConcurrentRun>
 #include <QFutureWatcher>
 #include "modelinstall.h"
+#include <QDirIterator>
+#include <QSettings>
+#include <QLocale>
 class Catalogue: public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantList languages READ languages NOTIFY changed)
@@ -22,8 +25,86 @@ class Catalogue: public QObject {
     Q_PROPERTY(QString status READ status NOTIFY changed)
     Q_PROPERTY(double progress READ progress NOTIFY changed)
     Q_PROPERTY(int revision READ revision NOTIFY changed)
+    Q_PROPERTY(QVariantList installedPacks READ installedPacks NOTIFY inventoryChanged)
+    Q_PROPERTY(QVariantList installedLanguages READ installedLanguages NOTIFY inventoryChanged)
+    Q_PROPERTY(QString transfer READ transfer NOTIFY changed)
 public:
-    explicit Catalogue(QObject *parent=nullptr):QObject(parent){}
+    explicit Catalogue(QObject *parent=nullptr):QObject(parent){
+        QFile cache(modelRoot()+"/catalogue.json");
+        if(cache.open(QIODevice::ReadOnly)&&cache.size()<8388608) {
+            auto array=QJsonDocument::fromJson(cache.readAll()).object().value("models").toArray();
+            if(!array.isEmpty()){loadCatalogue(array);message=tr("Saved catalogue — refresh for updates");}
+        }
+    }
+    QString transfer()const {
+        if(received<=0)return QString();
+        QString s=QString::number(received/1048576.0,'f',1)+" MiB";
+        if(expected>0)s+=" / "+QString::number(expected/1048576.0,'f',1)+" MiB";
+        return s;
+    }
+    Q_INVOKABLE QString savedLanguage(QString key,QString fallback)const{
+        return QSettings("uk.thegreens","Lingua").value("languages/"+key,fallback).toString();
+    }
+    Q_INVOKABLE void saveLanguages(QString from,QString to){
+        QSettings s("uk.thegreens","Lingua");s.setValue("languages/from",from);s.setValue("languages/to",to);
+    }
+    Q_INVOKABLE QString languageName(QString code)const {
+        for(const auto &item:langs){auto m=item.toMap();if(m.value("code").toString()==code)return m.value("name").toString();}
+        if(code=="en")return tr("English");if(code=="de")return tr("German");if(code=="fr")return tr("French");
+        QLocale locale(code);QString name=QLocale::languageToString(locale.language());
+        return locale.language()==QLocale::C?code:name;
+    }
+    QVariantList installedPacks()const{
+        QVariantList result;
+        QStringList seen;
+        const QString legacy=QDir::homePath()+"/.local/share/harbour-lingua/models";
+        const QStringList roots={modelRoot(),legacy};
+        for(const QString &root:roots){
+            QDir d(root);
+            const QStringList dirs=d.entryList(QDir::Dirs|QDir::NoDotAndDotDot|QDir::NoSymLinks);
+            for(const QString &name:dirs){
+                QString from,to;
+                auto match=QRegularExpression("^([a-zA-Z0-9-]{2,16})_([a-zA-Z0-9-]{2,16})$").match(name);
+                auto old=QRegularExpression("^([a-z]{2})([a-z]{2})(?:\\.student\\.tiny11)?$").match(name);
+                if(match.hasMatch()){from=match.captured(1);to=match.captured(2);}
+                else if(old.hasMatch()){from=old.captured(1);to=old.captured(2);}
+                else continue;
+                QString path=d.filePath(name);
+                if(!QFileInfo(path+"/config.intgemm8bitalpha.yml.bergamot.yml").isReadable())continue;
+                if(seen.contains(path))continue;
+                seen.append(path);
+                qint64 bytes=0;
+                QDirIterator it(path,QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);
+                while(it.hasNext()){it.next();bytes+=it.fileInfo().size();}
+                result.append(QVariantMap{{"from",from},{"to",to},{"name",languageName(from)+" → "+languageName(to)},{"size",QString::number(bytes/1048576.0,'f',1)+" MiB"},{"managed",root==modelRoot()&&match.hasMatch()}});
+            }
+        }
+        return result;
+    }
+    QVariantList installedLanguages()const{
+        QMap<QString,QString> names;
+        for(const auto &v:installedPacks()){
+            auto m=v.toMap();for(const QString &key: {QString("from"),QString("to")}){
+                QString code=m.value(key).toString();names[code]=languageName(code);
+            }
+        }
+        QVariantList result;
+        for(auto i=names.begin();i!=names.end();++i)result.append(QVariantMap{{"code",i.key()},{"name",i.value()}});
+        return result;
+    }
+    Q_INVOKABLE void removeModel(QString from,QString to,bool both){
+        if(loading||!validCode(from)||!validCode(to)||from==to)return;
+        bool ok=true;bool found=false;
+        for(int i=0;i<(both?2:1);++i){
+            QString a=i?to:from,b=i?from:to;
+            QDir d(modelRoot()+"/"+a+"_"+b);
+            if(!d.exists())continue;
+            if(QFileInfo(d.absolutePath()).isSymLink()){ok=false;continue;}
+            found=true;if(!d.removeRecursively())ok=false;
+        }
+        ++generation;message=ok?(found?tr("Downloaded model removed"):tr("No managed model to remove")):tr("Could not remove all model files");
+        emit inventoryChanged();emit changed();
+    }
     QVariantList languages() const{return langs;}
     bool busy()const{return loading;}
     QString status()const{return message;}
@@ -40,15 +121,13 @@ public:
             auto doc=QJsonDocument::fromJson(reply->readAll());reply->deleteLater();
             auto array=doc.object().value("models").toArray();
             if(array.isEmpty()){message=tr("No models in catalogue");emit changed();return;}
-            entries=array;QMap<QString,QString> names;
-            for(auto v:entries){
-                auto o=v.toObject();auto tags=o.value("srcTags").toObject();
-                for(auto i=tags.begin();i!=tags.end();++i)names[i.key()]=i.value().toString();
-                auto target=o.value("trgTag").toString();
-                if(!target.isEmpty())names[target]=o.value("trg").toString();
+            loadCatalogue(array);
+            if(QDir().mkpath(modelRoot())){
+                QSaveFile cache(modelRoot()+"/catalogue.json");
+                QByteArray data=doc.toJson(QJsonDocument::Compact);
+                if(cache.open(QIODevice::WriteOnly)&&cache.write(data)==data.size())cache.commit();
             }
-            langs.clear();
-            for(auto i=names.begin();i!=names.end();++i)langs.append(QVariantMap{{"code",i.key()},{"name",i.value().isEmpty()?i.key():i.value()}});
+            emit inventoryChanged();
             message=tr("Select two languages to check direct model availability");emit catalogueChanged();emit changed();
         });
     }
@@ -84,7 +163,20 @@ public:
     }
 signals:void changed();
     void catalogueChanged();
+    void inventoryChanged();
 private:
+    void loadCatalogue(const QJsonArray &array){
+        entries=array;QMap<QString,QString> names;
+        for(auto v:entries){
+            auto o=v.toObject();auto tags=o.value("srcTags").toObject();
+            for(auto i=tags.begin();i!=tags.end();++i)names[i.key()]=i.value().toString();
+            auto target=o.value("trgTag").toString();
+            if(!target.isEmpty())names[target]=o.value("trg").toString();
+        }
+        langs.clear();
+        for(auto i=names.begin();i!=names.end();++i)langs.append(QVariantMap{{"code",i.key()},{"name",i.value().isEmpty()?i.key():i.value()}});
+    }
+    qint64 received=0,expected=0;
     QQueue<QVariantMap> queue;
     QFutureWatcher<QString> watcher;
     double fraction=0;
@@ -94,7 +186,7 @@ private:
         if(queue.isEmpty()){loading=false;fraction=1;message=tr("Available direct models installed");emit changed();return;}
         auto item=queue.dequeue();
         QString from=item.value("from").toString(),to=item.value("to").toString();
-        fraction=0;message=tr("Downloading %1 → %2").arg(from,to);emit changed();
+        received=0;expected=0;fraction=0;message=tr("Downloading %1 → %2").arg(from,to);emit changed();
         auto file=new QTemporaryFile(this);
         if(!file->open()){file->deleteLater();fail(tr("Cannot create download file"));return;}
         auto hash=std::make_shared<QCryptographicHash>(QCryptographicHash::Sha256);
@@ -107,7 +199,7 @@ private:
             if(file->size()+data.size()>536870912||file->write(data)!=data.size()){*bad=true;reply->abort();return;}
             hash->addData(data);
         });
-        connect(reply,&QNetworkReply::downloadProgress,this,[this](qint64 done,qint64 total){fraction=total>0?double(done)/total:0;emit changed();});
+        connect(reply,&QNetworkReply::downloadProgress,this,[this](qint64 done,qint64 total){received=done;expected=total;fraction=total>0?double(done)/total:0;emit changed();});
         connect(reply,&QNetworkReply::finished,this,[this,file,hash,bad,reply,item,from,to]{
             QByteArray tail=reply->readAll();
             if(file->size()+tail.size()>536870912||file->write(tail)!=tail.size())*bad=true;
@@ -121,7 +213,7 @@ private:
                 QString error=watcher.result();
                 watcher.disconnect(this);file->deleteLater();
                 if(!error.isEmpty()){fail(error);return;}
-                ++generation;emit changed();next();
+                ++generation;emit inventoryChanged();emit changed();next();
             });
             QString path=file->fileName();
             watcher.setFuture(QtConcurrent::run([path,from,to]{return installArchive(path,from,to);}));

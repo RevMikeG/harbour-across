@@ -2,11 +2,15 @@ import QtQuick 2.6
 import Sailfish.Silica 1.0
 Page {
     id: page
-    property var codes: ["en","de","fr"]
-    property int sourceIndex: 0
-    property int targetIndex: 1
-    property bool modelReady: { var revision=catalogue.revision; return translator.available(codes[sourceIndex],codes[targetIndex]) }
+    property string fromCode: catalogue.savedLanguage("from","en")
+    property string toCode: catalogue.savedLanguage("to","de")
+    property bool modelReady: { var revision=catalogue.revision; return translator.available(fromCode,toCode) }
     function resetResult() { translator.clear() }
+    function choose(from,to) {
+        fromCode=from;toCode=to
+        catalogue.saveLanguages(from,to)
+        resetResult()
+    }
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
@@ -20,32 +24,37 @@ Page {
             width: parent.width
             spacing: Theme.paddingMedium
             PageHeader { title: qsTr("Lingua") }
-            Row {
+            ValueButton {
                 width: parent.width
-                ComboBox {
-                    width: (parent.width - swap.width)/2
-                    label: qsTr("From")
-                    currentIndex: page.sourceIndex
-                    enabled: !translator.busy
-                    menu: ContextMenu { MenuItem { text: qsTr("English") } MenuItem { text: qsTr("German") } MenuItem { text: qsTr("French") } }
-                    onCurrentIndexChanged: { page.sourceIndex=currentIndex; page.resetResult() }
+                label: qsTr("From")
+                value: catalogue.languageName(page.fromCode)
+                enabled: !translator.busy
+                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.fromCode, callback: function(code){page.choose(code,page.toCode)}})
+            }
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: "⇄"
+                enabled: !translator.busy
+                onClicked: {
+                    var old=page.fromCode
+                    var translated=translator.result
+                    page.choose(page.toCode,old)
+                    if(translated.length>0) source.text=translated
                 }
-                Button {
-                    id: swap
-                    width: Theme.itemSizeSmall
-                    text: "⇄"
-                    anchors.verticalCenter: parent.verticalCenter
-                    enabled: !translator.busy
-                    onClicked: { var old=page.sourceIndex; page.sourceIndex=page.targetIndex; page.targetIndex=old; page.resetResult() }
-                }
-                ComboBox {
-                    width: (parent.width - swap.width)/2
-                    label: qsTr("To")
-                    currentIndex: page.targetIndex
-                    enabled: !translator.busy
-                    menu: ContextMenu { MenuItem { text: qsTr("English") } MenuItem { text: qsTr("German") } MenuItem { text: qsTr("French") } }
-                    onCurrentIndexChanged: { page.targetIndex=currentIndex; page.resetResult() }
-                }
+            }
+            ValueButton {
+                width: parent.width
+                label: qsTr("To")
+                value: catalogue.languageName(page.toCode)
+                enabled: !translator.busy
+                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.toCode, callback: function(code){page.choose(page.fromCode,code)}})
+            }
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: qsTr("Get offline languages")
+                visible: !page.modelReady
+                enabled: !translator.busy
+                onClicked: pageStack.push(Qt.resolvedUrl("ModelsPage.qml"))
             }
             SectionHeader { text: qsTr("Original text") }
             TextArea {
@@ -66,7 +75,7 @@ Page {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: translator.busy ? qsTr("Cancel") : qsTr("Translate")
                 enabled: translator.busy || (page.modelReady && source.text.trim().length>0)
-                onClicked: { if(translator.busy) translator.cancel(); else { source.focus=false; translator.translate(source.text,page.codes[page.sourceIndex],page.codes[page.targetIndex]) } }
+                onClicked: { if(translator.busy) translator.cancel(); else { source.focus=false; translator.translate(source.text,page.fromCode,page.toCode) } }
             }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: translator.busy; visible: running; size: BusyIndicatorSize.Medium }
             SectionHeader { text: qsTr("Translation") }

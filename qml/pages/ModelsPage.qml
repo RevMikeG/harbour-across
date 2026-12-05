@@ -14,7 +14,7 @@ Page {
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: column.height+Theme.paddingLarge
-        PullDownMenu { MenuItem { text: qsTr("Refresh catalogue"); onClicked: catalogue.refresh() } }
+        PullDownMenu { MenuItem { text: qsTr("Installed models"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) } MenuItem { text: qsTr("Refresh catalogue"); onClicked: catalogue.refresh() } }
         Column {
             id: column
             width: parent.width
@@ -48,9 +48,9 @@ Page {
                 onClicked: catalogue.downloadPair(page.first,page.second)
             }
             ProgressBar { width: parent.width; minimumValue: 0; maximumValue: 1; value: catalogue.progress; visible: catalogue.busy }
-            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; visible: catalogue.busy && catalogue.progress > 0; text: Math.round(catalogue.progress*100)+"%" }
-            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: !page.first||!page.second ? qsTr("Choose two languages") : page.first===page.second ? qsTr("Choose different languages") : page.first+" → "+page.second+": "+(page.forward.url ? qsTr("Available in catalogue") : qsTr("Not available")) }
-            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; visible: page.first!==page.second && page.first!=="" && page.second!==""; text: page.second+" → "+page.first+": "+(page.reverse.url ? qsTr("Available in catalogue") : qsTr("Not available")) }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; visible: catalogue.busy && catalogue.progress > 0; text: Math.round(catalogue.progress*100)+"%  "+catalogue.transfer }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: !page.first||!page.second ? qsTr("Choose two languages") : page.first===page.second ? qsTr("Choose different languages") : page.first+" → "+page.second+": "+((catalogue.revision>=0 && catalogue.installed(page.first,page.second)) ? qsTr("Installed") : page.forward.url ? qsTr("Available in catalogue") : qsTr("Not available")) }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; visible: page.first!==page.second && page.first!=="" && page.second!==""; text: page.second+" → "+page.first+": "+((catalogue.revision>=0 && catalogue.installed(page.second,page.first)) ? qsTr("Installed") : page.reverse.url ? qsTr("Available in catalogue") : qsTr("Not available")) }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; text: qsTr("Downloads only missing direct models. No intermediate languages are used.") }
         }
         VerticalScrollDecorator {}

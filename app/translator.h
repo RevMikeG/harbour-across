@@ -74,6 +74,7 @@ public:
         cancelled=false;active=true;emit changed();
         emit requested(cfg,text);
     }
+    Q_INVOKABLE void unload(){if(!active)QMetaObject::invokeMethod(worker,"reset",Qt::BlockingQueuedConnection);}
     Q_INVOKABLE void clear(){if(!active){output.clear();failure.clear();emit changed();}}
     Q_INVOKABLE void cancel(){if(active){cancelled=true;failure="Cancelling: waiting for the current translation to finish";emit changed();}}
 signals:

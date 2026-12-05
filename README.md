@@ -11,7 +11,7 @@ No translation account, API key, subscription or cloud inference is required. Li
 ## Development status
 
 **Current tested application: 0.1.0 Alpha10a (AArch64).**  
-**Development: Alpha11c — offline image recognition and language management.**
+**Development: Alpha11c1 — offline image recognition and language management.**
 
 Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha8, Alpha9 and Alpha10 have been reported working on a Jolla device; not every model or hardware configuration has been tested.
 
@@ -140,13 +140,13 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.11.alpha11c.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.11.alpha11c1.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11c.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11c1.aarch64.rpm
 ```
 
 ## CTranslate2 engine and model development

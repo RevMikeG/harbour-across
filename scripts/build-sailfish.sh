@@ -16,6 +16,11 @@ if grep -Fq 'execute_process(COMMAND git submodule update --init --recursive --n
   sed -i 's/execute_process(COMMAND git submodule update --init --recursive --no-fetch/lingua_skip_submodule_update(COMMAND git submodule update --init --recursive --no-fetch/' "$archfile"
   sed -i '1i function(lingua_skip_submodule_update)\nendfunction()' "$archfile"
 fi
+# Marian's version header must not invoke Git inside Scratchbox2.
+revision_cmake="$src/3rd_party/marian-dev/src/CMakeLists.txt"
+if grep -q 'COMMAND git log -1' "$revision_cmake"; then
+  sed -i '/COMMAND git log -1/c\  COMMAND ${CMAKE_COMMAND} -E echo "#define GIT_REVISION \\"2781d735d\\"" > ${CMAKE_CURRENT_SOURCE_DIR}/common/git_revision.h' "$revision_cmake"
+fi
 cmake -S "$src" -B "$build" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
   -DBUILD_ARCH=armv8-a -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \

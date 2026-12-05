@@ -6,12 +6,16 @@ build="$root/.build/sailfish-aarch64"
 cd "$root"
 test "$(gcc -dumpmachine)" = aarch64-meego-linux-gnu || { echo "Run inside the Sailfish aarch64 build shell"; exit 1; }
 test -f "$src/CMakeLists.txt" || { echo "Prepare upstream sources on the host first"; exit 1; }
-# Scratchbox2 already exposes a verified ARM64 compiler. Avoid Marian's try_run probe.
+# Sources and all submodules are prepared on the host.
+# Restore normal architecture detection (the trace identified Git as the stall).
 archfile="$src/3rd_party/marian-dev/CMakeLists.txt"
-if grep -Fxq 'target_architecture(CMAKE_TARGET_ARCHITECTURES)' "$archfile"; then
-  sed -i 's/^target_architecture(CMAKE_TARGET_ARCHITECTURES)$/set(CMAKE_TARGET_ARCHITECTURES armv8)/' "$archfile"
+sed -i 's/^set(CMAKE_TARGET_ARCHITECTURES armv8)$/target_architecture(CMAKE_TARGET_ARCHITECTURES)/' "$archfile"
+# Disable only the redundant submodule update. CMake accepts a no-op function
+# with the same arguments, so the original closing parenthesis is preserved.
+if grep -Fq 'execute_process(COMMAND git submodule update --init --recursive --no-fetch' "$archfile"; then
+  sed -i 's/execute_process(COMMAND git submodule update --init --recursive --no-fetch/lingua_skip_submodule_update(COMMAND git submodule update --init --recursive --no-fetch/' "$archfile"
+  sed -i '1i function(lingua_skip_submodule_update)\nendfunction()' "$archfile"
 fi
-grep -Fxq 'set(CMAKE_TARGET_ARCHITECTURES armv8)' "$archfile"
 cmake -S "$src" -B "$build" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
   -DCOMPILE_CPU=ON -DCOMPILE_CUDA=OFF -DCOMPILE_WASM=OFF \

@@ -58,7 +58,12 @@ inline QString installArchive(const QString &archivePath,const QString &from,con
     auto lex=dir.entryList(QStringList()<<"lex*.bin",QDir::Files);
     if(models.size()!=1||vocabs.size()!=1||lex.size()!=1)return "Unsupported model layout";
     QRegularExpression safe("^[A-Za-z0-9._-]+$");
-    for(const QString &f:QStringList()<<models[0]<<vocabs[0]<<lex[0])if(!safe.match(f).hasMatch())return "Unsupported filename";
+    // operator<< returns a reference to the temporary QStringList. In C++11
+    // a range-for over that reference leaves a dangling container.
+    const QStringList filenames = {models.at(0), vocabs.at(0), lex.at(0)};
+    for(const QString &f : filenames) {
+        if(!safe.match(f).hasMatch())return "Unsupported filename";
+    }
     QString config="relative-paths: true\nmodels: ["+models[0]+"]\nvocabs: ["+vocabs[0]+", "+vocabs[0]+"]\nshortlist: ["+lex[0]+", false]\nbeam-size: 1\nnormalize: 1.0\nword-penalty: 0\nmini-batch: 64\nmaxi-batch: 1000\nworkspace: 128\nmax-length-factor: 2.0\ngemm-precision: int8shiftAlphaAll\nssplit-mode: paragraph\nmax-length-break: 128\nmini-batch-words: 1024\nalignment: soft\n";
     QSaveFile cfg(dir.filePath("config.intgemm8bitalpha.yml.bergamot.yml"));
     if(!cfg.open(QIODevice::WriteOnly)||cfg.write(config.toUtf8())!=config.toUtf8().size()||!cfg.commit())return "Cannot write model configuration";

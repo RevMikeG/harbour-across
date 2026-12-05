@@ -49,7 +49,7 @@ public:
             }
             langs.clear();
             for(auto i=names.begin();i!=names.end();++i)langs.append(QVariantMap{{"code",i.key()},{"name",i.value().isEmpty()?i.key():i.value()}});
-            message=tr("Select two languages to check direct model availability");emit changed();
+            message=tr("Select two languages to check direct model availability");emit catalogueChanged();emit changed();
         });
     }
     Q_INVOKABLE QVariantMap find(QString from,QString to)const{
@@ -83,6 +83,7 @@ public:
         loading=true;next();
     }
 signals:void changed();
+    void catalogueChanged();
 private:
     QQueue<QVariantMap> queue;
     QFutureWatcher<QString> watcher;

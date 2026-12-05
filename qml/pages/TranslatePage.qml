@@ -16,6 +16,7 @@ Page {
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
             MenuItem { text: qsTr("About Lingua"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
+            MenuItem { text: qsTr("Downloaded languages"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) }
             MenuItem { text: qsTr("Offline languages"); onClicked: pageStack.push(Qt.resolvedUrl("ModelsPage.qml")) }
             MenuItem { text: qsTr("Clear"); enabled: !translator.busy; onClicked: { source.text=""; translator.clear() } }
         }

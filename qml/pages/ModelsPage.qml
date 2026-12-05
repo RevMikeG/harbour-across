@@ -25,7 +25,7 @@ Page {
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: column.height+Theme.paddingLarge
-        PullDownMenu { MenuItem { text: qsTr("Installed models"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) } MenuItem { text: qsTr("Refresh catalogue"); onClicked: catalogue.refresh() } }
+        PullDownMenu { MenuItem { text: qsTr("Downloaded languages"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) } MenuItem { text: qsTr("Refresh catalogue"); onClicked: catalogue.refresh() } }
         Column {
             id: column
             width: parent.width

@@ -26,6 +26,8 @@ class Catalogue: public QObject {
     Q_PROPERTY(double progress READ progress NOTIFY changed)
     Q_PROPERTY(int revision READ revision NOTIFY changed)
     Q_PROPERTY(QVariantList installedPacks READ installedPacks NOTIFY inventoryChanged)
+    Q_PROPERTY(QString installedStorage READ installedStorage NOTIFY inventoryChanged)
+    Q_PROPERTY(QString removalStatus READ removalStatus NOTIFY inventoryChanged)
     Q_PROPERTY(QVariantList installedLanguages READ installedLanguages NOTIFY inventoryChanged)
     Q_PROPERTY(QString transfer READ transfer NOTIFY changed)
 public:
@@ -78,14 +80,15 @@ public:
                 if(match.hasMatch()){from=match.captured(1);to=match.captured(2);}
                 else if(old.hasMatch()){from=old.captured(1);to=old.captured(2);}
                 else continue;
-                QString path=d.filePath(name);
+                QString path=QFileInfo(d.filePath(name)).canonicalFilePath();
+                if(path.isEmpty())continue;
                 if(!QFileInfo(path+"/config.intgemm8bitalpha.yml.bergamot.yml").isReadable())continue;
                 if(seen.contains(path))continue;
                 seen.append(path);
                 qint64 bytes=0;
                 QDirIterator it(path,QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);
                 while(it.hasNext()){it.next();bytes+=it.fileInfo().size();}
-                result.append(QVariantMap{{"from",from},{"to",to},{"name",languageName(from)+" → "+languageName(to)},{"size",QString::number(bytes/1048576.0,'f',1)+" MiB"},{"managed",root==modelRoot()&&match.hasMatch()}});
+                result.append(QVariantMap{{"from",from},{"to",to},{"name",languageName(from)+" → "+languageName(to)},{"size",QString::number(bytes/1048576.0,'f',1)+" MiB"},{"bytes",QVariant::fromValue(bytes)},{"managed",true},{"legacy",!match.hasMatch()||root!=modelRoot()}});
             }
         }
         return result;
@@ -101,17 +104,41 @@ public:
         for(auto i=names.begin();i!=names.end();++i)result.append(QVariantMap{{"code",i.key()},{"name",i.value()}});
         return result;
     }
+    QString installedStorage()const{
+        qint64 bytes=0;
+        const auto packs=installedPacks();
+        for(const auto &v:packs)bytes+=v.toMap().value("bytes").toLongLong();
+        return QString::number(bytes/1048576.0,'f',1)+" MiB";
+    }
+    QString removalStatus()const{return removalMessage;}
     Q_INVOKABLE void removeModel(QString from,QString to,bool both){
         if(loading||!validCode(from)||!validCode(to)||from==to)return;
-        bool ok=true;bool found=false;
-        for(int i=0;i<(both?2:1);++i){
-            QString a=i?to:from,b=i?from:to;
-            QDir d(modelRoot()+"/"+a+"_"+b);
-            if(!d.exists())continue;
-            if(QFileInfo(d.absolutePath()).isSymLink()){ok=false;continue;}
-            found=true;if(!d.removeRecursively())ok=false;
+        bool ok=true,found=false;
+        const QStringList roots={modelRoot(),QDir::homePath()+"/.local/share/harbour-lingua/models"};
+        QStringList seen;
+        for(const QString &root:roots){
+            if(!QFileInfo(root).isDir()||QFileInfo(root).isSymLink())continue;
+            const QString canonicalRoot=QFileInfo(root).canonicalFilePath();
+            for(int i=0;i<(both?2:1);++i){
+                const QString a=i?to:from,b=i?from:to;
+                QStringList names={a+"_"+b};
+                if(a.size()==2&&b.size()==2)names<<a+b<<a+b+".student.tiny11";
+                for(const QString &name:names){
+                    QFileInfo info(QDir(root).filePath(name));
+                    if(!info.isDir()||info.isSymLink())continue;
+                    const QString path=info.canonicalFilePath();
+                    if(path.isEmpty()||QFileInfo(path).absolutePath()!=canonicalRoot||seen.contains(path))continue;
+                    const QFileInfo cfg(path+"/config.intgemm8bitalpha.yml.bergamot.yml");
+                    if(!cfg.isFile()||cfg.isSymLink()||!cfg.isReadable())continue;
+                    seen.append(path);found=true;
+                    // QDir removes symlink entries themselves, never their targets.
+                    if(!QDir(path).removeRecursively())ok=false;
+                }
+            }
         }
-        ++generation;message=ok?(found?tr("Downloaded model removed"):tr("No managed model to remove")):tr("Could not remove all model files");
+        ++generation;
+        removalMessage=ok?(found?tr("Selected model files removed"):tr("No matching model files found")):tr("Could not remove all model files");
+        message=removalMessage;
         emit inventoryChanged();emit changed();
     }
     QVariantList languages() const{return langs;}
@@ -157,6 +184,9 @@ public:
         const QString cfg="/config.intgemm8bitalpha.yml.bergamot.yml";
         return QFileInfo::exists(modelRoot()+"/"+from+"_"+to+cfg)
             || QFileInfo::exists(modelRoot()+"/"+from+to+cfg)
+            || QFileInfo::exists(modelRoot()+"/"+from+to+".student.tiny11"+cfg)
+            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-lingua/models/"+from+"_"+to+cfg)
+            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-lingua/models/"+from+to+cfg)
             || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-lingua/models/"+from+to+".student.tiny11"+cfg);
     }
     Q_INVOKABLE void downloadPair(QString from,QString to){
@@ -175,6 +205,7 @@ signals:void changed();
     void catalogueChanged();
     void inventoryChanged();
 private:
+    QString removalMessage;
     QMap<QString,QJsonArray> repositories;
     QStringList refreshErrors;
     int pendingRepos=0;

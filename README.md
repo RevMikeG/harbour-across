@@ -10,10 +10,10 @@ No translation account, API key, subscription or cloud inference is required. Li
 
 ## Development status
 
-**Current tested application: 0.1.0 Alpha8a (AArch64).**  
-**Development: Alpha10a — local translation history and favourites.**
+**Current tested application: 0.1.0 Alpha10a (AArch64).**  
+**Development: Alpha11a — menu redesign and native OCR engine build experiment.**
 
-Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha8a has been reported working on a Jolla device; not every model or hardware configuration has been tested.
+Lingua is an early development project, not yet a production release or a Harbour-approved application. Alpha8, Alpha9 and Alpha10 have been reported working on a Jolla device; not every model or hardware configuration has been tested.
 
 ## Features
 
@@ -32,30 +32,30 @@ Lingua is an early development project, not yet a production release or a Harbou
 
 - Optional universal pack supporting 100 languages and up to 9,900 direct directions.
 - GitHub Releases distribution with automatic SHA-256 verification and installation progress (Alpha8b).
-- Dedicated-model preference, optional universal preference, and longer segmented translations (Alpha9a, pending device testing).
+- Dedicated-model preference, optional universal preference, and longer segmented translations (Alpha9, tested).
 
-- Optional local translation history (off by default), up to 200 ordinary entries, searchable favourites and individual or bulk deletion (Alpha10a).
+- Optional local translation history (off by default), up to 200 ordinary entries, searchable favourites and individual or bulk deletion (Alpha10a, tested).
 
 ## Getting started
 
 Install the AArch64 RPM built for your compatible Sailfish OS device. Open Lingua and use the main pull-down menu:
 
-1. Select **Offline languages**.
+1. Select **Manage languages**, then **Download language packs**.
 2. Tap **Refresh catalogue** to retrieve available models.
 3. Choose the first language, then a compatible second language.
 4. Download the available direct translation models. If only one direction is published, only that direction is installed.
 5. Return to the translation page, select the installed source and target languages and enter or paste your text.
 6. Tap **Translate**. Once the models are installed, translation works offline.
 
-Use **Downloaded languages** from the main menu to review storage usage or remove model files. Deleting a direction removes its local model, not the upstream download.
+Use **Manage languages → Installed language packs** to review storage usage or remove model files. Deleting a direction removes its local model, not the upstream download.
 
 ### Universal language pack
 
-Open **Universal language pack** from the pull-down menu and choose **Download universal pack**. The approximately 440 MiB download requires around 1.2 GiB of free storage for installation. Models are distributed through [Lingua Models releases](https://github.com/RevMikeG/lingua-models/releases/tag/m2m100-418m-int8-v1), not a personal server. The release includes conversion provenance and upstream licence notices.
+Open **Manage languages → Universal language pack** from the pull-down menu and choose **Download universal pack**. The approximately 440 MiB download requires around 1.2 GiB of free storage for installation. Models are distributed through [Lingua Models releases](https://github.com/RevMikeG/lingua-models/releases/tag/m2m100-418m-int8-v1), not a personal server. The release includes conversion provenance and upstream licence notices.
 
-GitHub download integration requires end-to-end device testing. The previously tested local import remains available, subject to Sailjail file access.
+Alpha8 has been reported working on the device. The previously tested local import remains available, subject to Sailjail file access.
 
-By default dedicated models take priority; the universal model is used when no dedicated model is installed. Alpha9a adds a **Prefer universal model** switch. Model quality varies across languages. Only one engine's model is kept loaded at a time.
+By default dedicated models take priority; the universal model is used when no dedicated model is installed. The **Prefer universal model** switch is now in Settings. Model quality varies across languages. Only one engine's model is kept loaded at a time.
 
 ### History and favourites
 
@@ -139,13 +139,13 @@ sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
 The current application RPM is written to:
 
 ```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.10.alpha10a.aarch64.rpm
+.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.1.0-0.11.alpha11a.aarch64.rpm
 ```
 
 Transfer the RPM to your device and install it locally (developer mode/root access may be required):
 
 ```sh
-devel-su pkcon install-local harbour-lingua-0.1.0-0.10.alpha10a.aarch64.rpm
+devel-su pkcon install-local harbour-lingua-0.1.0-0.11.alpha11a.aarch64.rpm
 ```
 
 ## CTranslate2 engine and model development
@@ -161,6 +161,17 @@ sfdk build-shell bash scripts/build-ct2-probe.sh
 
 See [Alpha7 native engine experiment](docs/alpha7-ct2.md) for the standalone probe, model preparation and device benchmarking procedure.
 
+## Alpha11 OCR development
+
+The SDK does not offer Tesseract or Leptonica packages. The experimental build uses Tesseract 5.5.0 and Leptonica 1.85.0, static PIC libraries linked into a private C ABI shared library. Qt will decode images into grayscale buffers; no external image codecs are needed by OCR. The engine is not yet included in the application RPM.
+
+```sh
+bash scripts/fetch-ocr.sh
+sfdk build-shell bash scripts/build-ocr-probe.sh
+```
+
+Camera capture, image import, recognition data downloads and editable recognised text are subsequent Alpha11 integration steps. Settings and Manage languages are already implemented in Alpha11a, pending device testing.
+
 ## Roadmap
 
 | Milestone | Scope | Status |
@@ -169,10 +180,10 @@ See [Alpha7 native engine experiment](docs/alpha7-ct2.md) for the standalone pro
 | Alpha4–5 | Model downloads, language management and local caching | Implemented |
 | Alpha6 | Multiple model sources, filtered and alphabetical selectors, storage management | Implemented |
 | Alpha7 | Native CTranslate2 ARM64 engine | Tested |
-| Alpha8 | Optional M2M-100 universal offline pack | Local installation tested; GitHub download pending device test |
-| Alpha9 | Dual-engine selection and optimisation | Alpha9a in development |
-| Alpha10 | Translation history and favourites | Alpha10a in development |
-| Alpha11 | Camera and image translation | Planned |
+| Alpha8 | Optional M2M-100 universal offline pack | Tested |
+| Alpha9 | Dual-engine selection and optimisation | Tested |
+| Alpha10 | Translation history and favourites | Tested |
+| Alpha11 | Camera and image translation | Alpha11a: menus and OCR build experiment |
 | Alpha12 | Offline text-to-speech | Planned |
 | Alpha13 | Offline speech recognition | Planned |
 | 0.2.0 beta | Broader testing and Harbour compliance | Planned |

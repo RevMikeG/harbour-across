@@ -9,7 +9,7 @@ Page {
         header: Column {
             width: parent.width
             spacing: Theme.paddingMedium
-            PageHeader { title: qsTr("Downloaded languages") }
+            PageHeader { title: qsTr("Installed language packs") }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width-2*x
@@ -69,7 +69,7 @@ Page {
             }
             onClicked: if(managed&&!catalogue.busy&&!translator.busy) openMenu()
         }
-        ViewPlaceholder { enabled: page.packs.length===0; text: qsTr("No downloaded languages"); hintText: qsTr("Download language packs from Offline languages") }
+        ViewPlaceholder { enabled: page.packs.length===0; text: qsTr("No downloaded languages"); hintText: qsTr("Choose Download language packs in Manage languages") }
         VerticalScrollDecorator {}
     }
 }

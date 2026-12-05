@@ -26,10 +26,9 @@ Page {
         PullDownMenu {
             MenuItem { text: qsTr("History and favourites"); enabled: !translator.busy; onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"),{restoreEntry:function(entry){page.choose(entry.from,entry.to);source.text=entry.source;translator.restore(entry.target,entry.engine)}}) }
             MenuItem { text: qsTr("About Lingua"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
-            MenuItem { text: qsTr("Universal language pack"); onClicked: pageStack.push(Qt.resolvedUrl("UniversalPage.qml")) }
-            MenuItem { text: qsTr("Downloaded languages"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) }
-            MenuItem { text: qsTr("Offline languages"); onClicked: pageStack.push(Qt.resolvedUrl("ModelsPage.qml")) }
-            MenuItem { text: qsTr("Clear"); enabled: !translator.busy; onClicked: { source.text=""; translator.clear() } }
+            MenuItem { text: qsTr("Settings"); enabled: !translator.busy; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml")) }
+            MenuItem { text: qsTr("Manage languages"); onClicked: pageStack.push(Qt.resolvedUrl("ManageLanguagesPage.qml")) }
+            MenuItem { text: qsTr("Clear translation"); enabled: !translator.busy; onClicked: { source.text=""; translator.clear() } }
         }
         Column {
             id: content
@@ -63,18 +62,10 @@ Page {
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: qsTr("Get offline languages")
+                text: qsTr("Download language packs")
                 visible: !page.modelReady
                 enabled: !translator.busy
                 onClicked: pageStack.push(Qt.resolvedUrl("ModelsPage.qml"))
-            }
-            TextSwitch {
-                text: qsTr("Prefer universal model")
-                description: qsTr("Use M2M-100 when both languages are supported, otherwise use a dedicated model.")
-                checked: translator.preferUniversal
-                visible: catalogue.universalInstalled
-                enabled: !translator.busy
-                onCheckedChanged: if(checked!==translator.preferUniversal)translator.preferUniversal=checked
             }
             SectionHeader { text: qsTr("Original text") }
             TextArea {

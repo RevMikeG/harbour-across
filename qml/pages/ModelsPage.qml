@@ -25,12 +25,12 @@ Page {
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: column.height+Theme.paddingLarge
-        PullDownMenu { MenuItem { text: qsTr("Downloaded languages"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) } MenuItem { text: qsTr("Refresh catalogue"); onClicked: catalogue.refresh() } }
+        PullDownMenu { MenuItem { text: qsTr("Installed language packs"); onClicked: pageStack.push(Qt.resolvedUrl("InstalledModelsPage.qml")) } MenuItem { text: qsTr("Refresh catalogue"); onClicked: catalogue.refresh() } }
         Column {
             id: column
             width: parent.width
             spacing: Theme.paddingMedium
-            PageHeader { title: qsTr("Offline languages") }
+            PageHeader { title: qsTr("Download language packs") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Refresh catalogue"); enabled: !catalogue.busy; onClicked: catalogue.refresh() }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: catalogue.busy; visible: running; size: BusyIndicatorSize.Medium }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; text: catalogue.status }

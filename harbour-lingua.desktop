@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Lingua
+Icon=harbour-lingua
+Exec=harbour-lingua
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+OrganizationName=uk.thegreens
+ApplicationName=Lingua
+Permissions=

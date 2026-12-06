@@ -1,4 +1,5 @@
 #pragma once
+#include "languagenames.h"
 #include <QObject>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -53,7 +54,7 @@ public:
         QVariantList out;
         const QStringList rows={
             "afr|af|Afrikaans","ara|ar|Arabic","ben|bn|Bengali","bul|bg|Bulgarian","cat|ca|Catalan","ces|cs|Czech","chi_sim|zh|Chinese (simplified)","chi_tra|zh|Chinese (traditional)","cym|cy|Welsh","dan|da|Danish","deu|de|German","ell|el|Greek","eng|en|English","est|et|Estonian","fas|fa|Persian","fin|fi|Finnish","fra|fr|French","gle|ga|Irish","heb|he|Hebrew","hin|hi|Hindi","hrv|hr|Croatian","hun|hu|Hungarian","ind|id|Indonesian","isl|is|Icelandic","ita|it|Italian","jpn|ja|Japanese","kor|ko|Korean","lat|la|Latin","lav|lv|Latvian","lit|lt|Lithuanian","msa|ms|Malay","nld|nl|Dutch","nor|no|Norwegian","pol|pl|Polish","por|pt|Portuguese","ron|ro|Romanian","rus|ru|Russian","slk|sk|Slovak","slv|sl|Slovenian","spa|es|Spanish","srp|sr|Serbian","swe|sv|Swedish","tam|ta|Tamil","tel|te|Telugu","tha|th|Thai","tur|tr|Turkish","ukr|uk|Ukrainian","urd|ur|Urdu","vie|vi|Vietnamese"};
-        for(const auto &row:rows){auto p=row.split('|');out.append(QVariantMap{{"code",p[0]},{"translationCode",p[1]},{"name",p[2]}});}
+        for(const auto &row:rows){auto p=row.split('|');out.append(QVariantMap{{"code",p[0]},{"translationCode",p[1]},{"name",p[0]=="chi_sim"?LanguageNames::display("zh-hans"):p[0]=="chi_tra"?LanguageNames::display("zh-hant"):LanguageNames::display(p[1],p[2])}});}
         std::sort(out.begin(),out.end(),[](const QVariant &a,const QVariant &b){return QString::localeAwareCompare(a.toMap().value("name").toString(),b.toMap().value("name").toString())<0;});
         return out;
     }

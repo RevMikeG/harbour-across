@@ -28,3 +28,5 @@ HEADERS += tts.h
 PRE_TARGETDEPS += $$PRIVATE_DEPS/lib/libbz2.a
 
 HEADERS += voicemodels.h voiceinstall.h
+
+HEADERS += languagenames.h

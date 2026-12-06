@@ -16,6 +16,7 @@
 #include <QFutureWatcher>
 #include "modelinstall.h"
 #include "universal.h"
+#include "languagenames.h"
 #include <QDirIterator>
 #include <QSettings>
 #include <QLocale>
@@ -68,12 +69,8 @@ public:
         QSettings s("uk.thegreens","Lingua");s.setValue("languages/from",from);s.setValue("languages/to",to);
     }
     Q_INVOKABLE QString languageName(QString code)const {
-        for(const auto &item:langs){auto m=item.toMap();if(m.value("code").toString()==code)return m.value("name").toString();}
-        if(code=="en")return tr("English");
-        if(code=="de")return tr("German");
-        if(code=="fr")return tr("French");
-        QLocale locale(code);QString name=QLocale::languageToString(locale.language());
-        return locale.language()==QLocale::C?code:name;
+        for(const auto &item:langs){auto m=item.toMap();if(m.value("code").toString()==code)return LanguageNames::display(code,m.value("name").toString());}
+        return LanguageNames::display(code);
     }
     QVariantList installedPacks()const{
         QVariantList result;
@@ -265,11 +262,7 @@ private:
             return x.value("code").toString()<y.value("code").toString();
         });
     }
-    static QString displayName(const QString &code){
-        if(code=="nb")return QStringLiteral("Norwegian Bokmål");
-        if(code=="zh-hans")return QStringLiteral("Chinese (Simplified)");
-        QLocale loc(code);return loc.language()==QLocale::C?code:QLocale::languageToString(loc.language());
-    }
+    static QString displayName(const QString &code){return LanguageNames::display(code);}
     static bool validHash(const QString &s){return QRegularExpression("^[a-fA-F0-9]{64}$").match(s).hasMatch();}
     static QString mozillaRegistry(){return "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records";}
     QJsonArray mozillaRows;
@@ -558,7 +551,7 @@ private:
             if(!target.isEmpty()&&(!names.contains(target)||names.value(target).isEmpty()))names[target]=o.value("trg").toString();
         }
         langs.clear();
-        for(auto i=names.begin();i!=names.end();++i)langs.append(QVariantMap{{"code",i.key()},{"name",i.value().isEmpty()?displayName(i.key()):i.value()}});
+        for(auto i=names.begin();i!=names.end();++i)langs.append(QVariantMap{{"code",i.key()},{"name",LanguageNames::display(i.key(),i.value())}});
         sortByName(langs);
     }
     qint64 received=0,expected=0;

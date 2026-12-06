@@ -1,6 +1,6 @@
 Name: harbour-lingua
 Version: 0.3.0
-Release: 6.1
+Release: 7
 Summary: Native offline translator for Sailfish OS
 License: MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-lingua
@@ -12,7 +12,7 @@ Requires: qt5-qtdeclarative-import-multimedia
 %global __provides_exclude_from ^%{_datadir}/%{name}/lib/.*\\.so$
 
 %description
-Native offline text and image translator using Bergamot, CTranslate2 and Tesseract. Models are installed separately.
+Native offline text, image and speech translator using Bergamot, CTranslate2, Tesseract, Whisper and Sherpa-ONNX. Models are installed separately.
 
 %prep
 %setup -q

@@ -23,6 +23,7 @@
 #include <atomic>
 
 #include "voiceinstall.h"
+#include "languagenames.h"
 
 class VoiceModels : public QObject {
     Q_OBJECT
@@ -181,12 +182,7 @@ public:
     Q_INVOKABLE QString localeName(
         const QString &locale
     ) const {
-        const QLocale loc(locale);
-
-        return QLocale::languageToString(loc.language())
-            +" ("+
-            QLocale::countryToString(loc.country())
-            +")";
+        return LanguageNames::regional(locale);
     }
 
     QString path(const QString &id) const {

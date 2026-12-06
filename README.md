@@ -20,6 +20,8 @@ No translation account, API key, subscription, Android compatibility layer or cl
 
 > **0.2.0 Beta:** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
 
+> **0.3.0 development branch:** Offline speech recognition and neural speech synthesis are under testing. The voice catalogue currently lists 173 archives across 42 languages and 47 locales. Availability and compatibility vary by voice. Public binary distribution is pending licence and corresponding-source review.
+
 ## Features
 
 ### Translate text offline
@@ -38,6 +40,14 @@ No translation account, API key, subscription, Android compatibility layer or cl
 - Review and edit recognised text before passing it to the translation screen.
 - Rotate images, select a region of text by dragging over the preview, and optionally enhance contrast.
 - Image recognition takes place locally; your photographs are not uploaded.
+
+### Offline speech (0.3.0 development)
+
+- Record speech using downloadable Whisper Tiny or Base models.
+- Edit recognised text before translating.
+- Listen to original and translated text using separately downloaded neural voices.
+- Select voices independently for each language and adjust speaking speed in Settings.
+- Speech inference runs locally; microphone recordings and generated speech are not uploaded.
 
 ### Manage your own language packs
 
@@ -108,8 +118,8 @@ You can save a favourite even with history disabled, search saved text, restore 
 
 Lingua is designed around local processing.
 
-- Translation and text recognition run on your device.
-- Your text and photographs are not sent to a translation or recognition service.
+- Translation, text recognition and speech inference run on your device in the development version.
+- Your text, speech recordings and photographs are not sent to a translation or recognition service.
 - Internet access is needed for downloading catalogues and language models, not for inference after installation.
 - No Lingua account or personal server is required.
 - Saved translations and favourites are stored locally in application storage, not separately encrypted.

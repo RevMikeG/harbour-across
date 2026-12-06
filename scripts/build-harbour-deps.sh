@@ -18,9 +18,21 @@ cmake --install "$build/zstd"
 cmake -S "$src/pcre2" -B "$build/pcre2" "${common[@]}" -DPCRE2_BUILD_PCRE2_8=ON -DPCRE2_BUILD_PCRE2_16=OFF -DPCRE2_BUILD_PCRE2_32=OFF -DPCRE2_BUILD_TESTS=OFF -DPCRE2_BUILD_PCRE2GREP=OFF -DPCRE2_SUPPORT_JIT=OFF
 cmake --build "$build/pcre2" --parallel 2
 cmake --install "$build/pcre2"
-cmake -S "$src/libarchive" -B "$build/libarchive" "${common[@]}" -DCMAKE_PREFIX_PATH="$prefix" -DENABLE_ZLIB=ON -DZLIB_LIBRARY="$prefix/lib/libz.a" -DZLIB_INCLUDE_DIR="$prefix/include" -DENABLE_ZSTD=ON -DZSTD_LIBRARY="$prefix/lib/libzstd.a" -DZSTD_INCLUDE_DIR="$prefix/include" -DENABLE_BZip2=OFF -DENABLE_LZMA=OFF -DENABLE_LZ4=OFF -DENABLE_LZO=OFF -DENABLE_LIBB2=OFF -DENABLE_OPENSSL=OFF -DENABLE_MBEDTLS=OFF -DENABLE_NETTLE=OFF -DENABLE_LIBXML2=OFF -DENABLE_EXPAT=OFF -DENABLE_PCREPOSIX=OFF -DENABLE_PCRE2POSIX=OFF -DENABLE_ACL=OFF -DENABLE_XATTR=OFF -DENABLE_ICONV=OFF -DENABLE_TEST=OFF -DENABLE_TAR=OFF -DENABLE_CPIO=OFF -DENABLE_CAT=OFF -DENABLE_UNZIP=OFF
+# Private static Bzip2 for neural voice archives
+mkdir -p "$build/bzip2"
+for unit in blocksort huffman crctable randtable compress decompress bzlib; do
+  gcc -O2 -fPIC \
+    -I"$src/bzip2" \
+    -c "$src/bzip2/$unit.c" \
+    -o "$build/bzip2/$unit.o"
+done
+
+ar rcs "$prefix/lib/libbz2.a" "$build/bzip2/"*.o
+install -m644 "$src/bzip2/bzlib.h" "$prefix/include/"
+
+cmake -S "$src/libarchive" -B "$build/libarchive" "${common[@]}" -DCMAKE_PREFIX_PATH="$prefix" -DENABLE_ZLIB=ON -DZLIB_LIBRARY="$prefix/lib/libz.a" -DZLIB_INCLUDE_DIR="$prefix/include" -DENABLE_ZSTD=ON -DZSTD_LIBRARY="$prefix/lib/libzstd.a" -DZSTD_INCLUDE_DIR="$prefix/include" -DENABLE_BZip2=ON -DBZIP2_LIBRARIES="$prefix/lib/libbz2.a" -DBZIP2_LIBRARY_RELEASE="$prefix/lib/libbz2.a" -DBZIP2_INCLUDE_DIR="$prefix/include" -DENABLE_LZMA=OFF -DENABLE_LZ4=OFF -DENABLE_LZO=OFF -DENABLE_LIBB2=OFF -DENABLE_OPENSSL=OFF -DENABLE_MBEDTLS=OFF -DENABLE_NETTLE=OFF -DENABLE_LIBXML2=OFF -DENABLE_EXPAT=OFF -DENABLE_PCREPOSIX=OFF -DENABLE_PCRE2POSIX=OFF -DENABLE_ACL=OFF -DENABLE_XATTR=OFF -DENABLE_ICONV=OFF -DENABLE_TEST=OFF -DENABLE_TAR=OFF -DENABLE_CPIO=OFF -DENABLE_CAT=OFF -DENABLE_UNZIP=OFF
 cmake --build "$build/libarchive" --target archive_static --parallel 2
 install -m644 "$build/libarchive/libarchive/libarchive.a" "$prefix/lib/"
 install -m644 "$src/libarchive/libarchive/archive.h" "$src/libarchive/libarchive/archive_entry.h" "$prefix/include/"
-for lib in archive z zstd pcre2-8; do test -s "$prefix/lib/lib$lib.a"; done
+for lib in archive z zstd pcre2-8 bz2; do test -s "$prefix/lib/lib$lib.a"; done
 echo "Private static dependencies ready"

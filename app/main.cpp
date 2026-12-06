@@ -9,6 +9,8 @@
 #include "ocr.h"
 #include "speechmodels.h"
 #include "speech.h"
+#include "tts.h"
+#include "voicemodels.h"
 int main(int argc, char **argv) {
     std::unique_ptr<QGuiApplication> app(SailfishApp::application(argc, argv));
     TranslationHistory history;
@@ -18,6 +20,8 @@ int main(int argc, char **argv) {
     Ocr ocr;
     SpeechModels speechModels;
     Speech speech(&speechModels);
+    VoiceModels voiceModels;
+    Tts tts;
     std::unique_ptr<QQuickView> view(SailfishApp::createView());
     view->rootContext()->setContextProperty("translator", &translator);
     view->rootContext()->setContextProperty("catalogue", &catalogue);
@@ -25,6 +29,8 @@ int main(int argc, char **argv) {
     view->rootContext()->setContextProperty("ocr", &ocr);
     view->rootContext()->setContextProperty("speech", &speech);
     view->rootContext()->setContextProperty("speechModels", &speechModels);
+    view->rootContext()->setContextProperty("tts", &tts);
+    view->rootContext()->setContextProperty("voiceModels", &voiceModels);
     view->setSource(SailfishApp::pathTo("qml/harbour-lingua.qml"));
     view->show();
     return app->exec();

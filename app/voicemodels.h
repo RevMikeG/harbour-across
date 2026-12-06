@@ -1,0 +1,531 @@
+#pragma once
+
+#include <QObject>
+#include <QVariantList>
+#include <QVariantMap>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QNetworkAccessManager>
+#include <QNetworkRequest>
+#include <QNetworkReply>
+#include <QCryptographicHash>
+#include <QStandardPaths>
+#include <QTemporaryFile>
+#include <QFutureWatcher>
+#include <QtConcurrent/QtConcurrentRun>
+#include <QSettings>
+#include <QTimer>
+#include <QLocale>
+#include <QDir>
+#include <QFile>
+#include <QUrl>
+#include <atomic>
+
+#include "voiceinstall.h"
+
+class VoiceModels : public QObject {
+    Q_OBJECT
+
+    Q_PROPERTY(bool busy READ busy NOTIFY changed)
+    Q_PROPERTY(bool installing READ installing NOTIFY changed)
+    Q_PROPERTY(double progress READ progress NOTIFY changed)
+    Q_PROPERTY(QString status READ status NOTIFY changed)
+    Q_PROPERTY(QString downloading READ downloading NOTIFY changed)
+    Q_PROPERTY(int revision READ revision NOTIFY changed)
+
+public:
+    explicit VoiceModels(QObject *parent=nullptr)
+        : QObject(parent),
+          hash(QCryptographicHash::Sha256)
+    {
+        QFile file(
+            "/usr/share/harbour-lingua/tts-voices.json"
+        );
+
+        if(file.open(QIODevice::ReadOnly)) {
+            const QJsonArray array=
+                QJsonDocument::fromJson(file.readAll())
+                .object().value("voices").toArray();
+
+            for(const auto &entry:array) {
+                QVariantMap voice=
+                    entry.toObject().toVariantMap();
+
+                const QString id=voice.value("id").toString();
+
+                if(!QRegularExpression(
+                    "^[A-Za-z0-9_-]{1,160}$"
+                ).match(id).hasMatch())
+                    continue;
+
+                if(voice.value("sha256").toString().size()!=64)
+                    continue;
+
+                if(voice.value("size").toLongLong()<=0)
+                    continue;
+
+                voices.append(voice);
+            }
+        }
+
+        timeout.setSingleShot(true);
+
+        connect(&timeout,&QTimer::timeout,this,[this](){
+            fail("Voice download timed out");
+        });
+
+        connect(&watcher,
+                &QFutureWatcher<QString>::finished,
+                this,&VoiceModels::installationFinished);
+    }
+
+    ~VoiceModels() {
+        cancelled.store(true);
+        watcher.waitForFinished();
+        cleanup();
+    }
+
+    bool busy() const {
+        return reply!=nullptr || extracting;
+    }
+
+    bool installing() const {
+        return extracting;
+    }
+
+    double progress() const {
+        return fraction;
+    }
+
+    QString status() const {
+        return message;
+    }
+
+    QString downloading() const {
+        return current;
+    }
+
+    int revision() const {
+        return generation;
+    }
+
+    Q_INVOKABLE QVariantList available(
+        const QString &language=QString()
+    ) const {
+        QVariantList result;
+
+        for(const QVariant &entry:voices) {
+            const QVariantMap voice=entry.toMap();
+
+            if(language.isEmpty()
+                || voice.value("language").toString()
+                    ==language)
+                result.append(voice);
+        }
+
+        return result;
+    }
+
+    Q_INVOKABLE bool supports(
+        const QString &language
+    ) const {
+        return !available(language).isEmpty();
+    }
+
+    Q_INVOKABLE bool installed(
+        const QString &id
+    ) const {
+        return !info(id).isEmpty()
+            && VoiceInstall::valid(path(id));
+    }
+
+    Q_INVOKABLE QString selected(
+        const QString &language
+    ) const {
+        const QString preferred=QSettings().value(
+            "tts/voice/"+language
+        ).toString();
+
+        if(installed(preferred)
+            && info(preferred).value("language").toString()
+                ==language)
+            return preferred;
+
+        for(const QVariant &entry:available(language)) {
+            const QString id=
+                entry.toMap().value("id").toString();
+
+            if(installed(id))
+                return id;
+        }
+
+        return QString();
+    }
+
+    Q_INVOKABLE bool ready(
+        const QString &language
+    ) const {
+        return !selected(language).isEmpty();
+    }
+
+    Q_INVOKABLE QString storage(
+        const QString &id
+    ) const {
+        return QString::number(
+            info(id).value("size").toLongLong()/1048576.0,
+            'f',1
+        )+" MiB";
+    }
+
+    Q_INVOKABLE QString localeName(
+        const QString &locale
+    ) const {
+        const QLocale loc(locale);
+
+        return QLocale::languageToString(loc.language())
+            +" ("+
+            QLocale::countryToString(loc.country())
+            +")";
+    }
+
+    QString path(const QString &id) const {
+        if(info(id).isEmpty())
+            return QString();
+
+        return QDir(root()).absoluteFilePath(id);
+    }
+
+    QString activePath(const QString &language) const {
+        return path(selected(language));
+    }
+
+    Q_INVOKABLE void select(const QString &id) {
+        if(busy() || !installed(id))
+            return;
+
+        const QString language=
+            info(id).value("language").toString();
+
+        QSettings().setValue(
+            "tts/voice/"+language,id
+        );
+
+        message="Voice selected";
+        notify();
+    }
+
+    Q_INVOKABLE void remove(const QString &id) {
+        if(busy() || !installed(id))
+            return;
+
+        if(QDir(path(id)).removeRecursively())
+            message="Voice removed";
+        else
+            message="Cannot remove voice";
+
+        notify();
+    }
+
+    Q_INVOKABLE void download(const QString &id) {
+        if(busy() || installed(id))
+            return;
+
+        const QVariantMap voice=info(id);
+
+        if(voice.isEmpty())
+            return;
+
+        if(!QDir().mkpath(root())) {
+            fail("Cannot create voice storage");
+            return;
+        }
+
+        current=id;
+        cancelled.store(false);
+        redirects=0;
+        received=0;
+        fraction=0;
+
+        message="Downloading neural voice...";
+
+        request(QUrl(voice.value("url").toString()));
+    }
+
+    Q_INVOKABLE void cancel() {
+        if(extracting) {
+            cancelled.store(true);
+            message="Cancelling voice installation...";
+            notify();
+            return;
+        }
+
+        if(reply) {
+            cleanup();
+            message="Voice download cancelled";
+            notify();
+        }
+    }
+
+signals:
+    void changed();
+
+private:
+    QVariantMap info(const QString &id) const {
+        for(const QVariant &entry:voices) {
+            const QVariantMap voice=entry.toMap();
+
+            if(voice.value("id").toString()==id)
+                return voice;
+        }
+
+        return QVariantMap();
+    }
+
+    QString root() const {
+        return QStandardPaths::writableLocation(
+            QStandardPaths::AppDataLocation
+        )+"/tts-voices";
+    }
+
+    void notify() {
+        ++generation;
+        emit changed();
+    }
+
+    void request(const QUrl &url) {
+        if(!url.isValid()
+            || url.scheme()!="https"
+            || redirects>8) {
+            fail("Invalid voice download redirect");
+            return;
+        }
+
+        delete temporary;
+
+        temporary=new QTemporaryFile(
+            root()+"/.download-XXXXXX"
+        );
+
+        if(!temporary->open()) {
+            fail("Cannot create temporary download");
+            return;
+        }
+
+        received=0;
+        hash.reset();
+
+        QNetworkRequest req(url);
+
+        req.setRawHeader(
+            "User-Agent","Lingua-Sailfish/0.3.0"
+        );
+
+        reply=network.get(req);
+
+        connect(reply,&QNetworkReply::readyRead,
+                this,&VoiceModels::consume);
+
+        connect(reply,&QNetworkReply::finished,
+                this,&VoiceModels::downloadFinished);
+
+        timeout.start(60000);
+
+        notify();
+    }
+
+    void consume() {
+        if(!reply)
+            return;
+
+        timeout.start(60000);
+
+        const QByteArray data=reply->readAll();
+
+        const int statusCode=reply->attribute(
+            QNetworkRequest::HttpStatusCodeAttribute
+        ).toInt();
+
+        if(statusCode!=200)
+            return;
+
+        const qint64 expected=
+            info(current).value("size").toLongLong();
+
+        if(received+data.size()>expected) {
+            fail("Voice archive exceeds expected size");
+            return;
+        }
+
+        if(temporary->write(data)!=data.size()) {
+            fail("Cannot write voice download");
+            return;
+        }
+
+        hash.addData(data);
+        received+=data.size();
+
+        fraction=double(received)/double(expected);
+
+        emit changed();
+    }
+
+    void downloadFinished() {
+        if(!reply)
+            return;
+
+        const QVariant redirect=reply->attribute(
+            QNetworkRequest::RedirectionTargetAttribute
+        );
+
+        if(redirect.isValid()) {
+            const QUrl next=
+                reply->url().resolved(redirect.toUrl());
+
+            reply->deleteLater();
+            reply=nullptr;
+
+            ++redirects;
+
+            request(next);
+            return;
+        }
+
+        if(reply->error()!=QNetworkReply::NoError) {
+            fail("Voice download failed: "+
+                 reply->errorString());
+            return;
+        }
+
+        if(reply->attribute(
+            QNetworkRequest::HttpStatusCodeAttribute
+        ).toInt()!=200) {
+            fail("Unexpected HTTP response");
+            return;
+        }
+
+        consume();
+
+        if(!reply)
+            return;
+
+        const QVariantMap voice=info(current);
+
+        if(received!=voice.value("size").toLongLong()
+            || hash.result().toHex()!=
+                voice.value("sha256").toString().toLatin1()) {
+            fail("Voice checksum verification failed");
+            return;
+        }
+
+        if(!temporary->flush()) {
+            fail("Cannot finish voice download");
+            return;
+        }
+
+        temporary->close();
+
+        timeout.stop();
+
+        reply->deleteLater();
+        reply=nullptr;
+
+        const QString filename=temporary->fileName();
+        const QString destination=root();
+        const QString id=current;
+
+        extracting=true;
+        fraction=1;
+
+        message="Installing verified voice...";
+
+        notify();
+
+        watcher.setFuture(QtConcurrent::run(
+            [this,filename,destination,id]() {
+                return VoiceInstall::extract(
+                    filename,
+                    destination,
+                    id,
+                    &cancelled
+                );
+            }
+        ));
+    }
+
+    void installationFinished() {
+        const QString error=watcher.result();
+        const QString id=current;
+
+        extracting=false;
+
+        cleanup();
+
+        if(!error.isEmpty()) {
+            message=error;
+        } else {
+            const QString language=
+                info(id).value("language").toString();
+
+            QSettings().setValue(
+                "tts/voice/"+language,id
+            );
+
+            fraction=1;
+            message="Voice installed and selected";
+        }
+
+        notify();
+    }
+
+    void cleanup() {
+        timeout.stop();
+
+        if(reply) {
+            QNetworkReply *old=reply;
+            reply=nullptr;
+
+            old->disconnect(this);
+            old->abort();
+            old->deleteLater();
+        }
+
+        delete temporary;
+        temporary=nullptr;
+
+        current.clear();
+        fraction=0;
+        received=0;
+    }
+
+    void fail(const QString &error) {
+        cleanup();
+
+        message=error;
+
+        notify();
+    }
+
+    QVariantList voices;
+
+    QNetworkAccessManager network;
+    QNetworkReply *reply=nullptr;
+    QTemporaryFile *temporary=nullptr;
+
+    QCryptographicHash hash;
+    QFutureWatcher<QString> watcher;
+    QTimer timeout;
+
+    std::atomic<bool> cancelled{false};
+
+    QString current,message;
+
+    qint64 received=0;
+
+    double fraction=0;
+
+    int redirects=0;
+    int generation=0;
+
+    bool extracting=false;
+};

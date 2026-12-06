@@ -46,6 +46,29 @@ done
 # zlib's licence is also embedded in the public header.
 install -Dm644 "$root/.build/harbour-src/zlib/zlib.h" "$stage/$name/licenses/harbour-src/zlib/zlib.h"
 cp -a qml icons harbour-lingua.desktop "$stage/$name/"
+
+install -Dm644 assets/tts-voices.json \
+  "$stage/$name/tts-voices.json"
+
+
+
+# Private neural TTS engine
+install -Dm755 \
+  "$root/.build/sherpa-aarch64/liblingua-tts.so" \
+  "$stage/$name/liblingua-tts.so"
+
+# Experimental bundled voice (Alpha 4 only)
+mkdir -p "$stage/$name/voices"
+
+cp -a \
+  "$root/.build/tts-voices/vits-piper-en_US-lessac-medium" \
+  "$stage/$name/voices/"
+
+install -Dm644 \
+  "$root/.build/sherpa-onnx/LICENSE" \
+  "$stage/$name/licenses/sherpa-onnx/LICENSE"
+
+
 install -Dm755 \
   "$root/.build/whisper-private/liblingua-whisper.so" \
   "$stage/$name/liblingua-whisper.so"
@@ -69,7 +92,7 @@ done < <(find "$src" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname
 # Strip staged copies only and fail if any forbidden system dependency remains.
 for binary in "$stage/$name/harbour-lingua" "$stage/$name/"*.so; do
   strip --strip-unneeded "$binary"
-  if readelf -d "$binary" | grep -E 'NEEDED.*(libarchive\.so|libpcre2-8\.so|libzstd\.so)'; then
+  if readelf -d "$binary" | grep -E 'NEEDED.*(libarchive\.so|libpcre2-8\.so|libzstd\.so|libbz2\.so)'; then
     echo "Unapproved shared dependency remains: $binary" >&2
     exit 1
   fi

@@ -3,7 +3,7 @@ import Sailfish.Silica 1.0
 Page {
     id: page
 
-    property bool working: translator.busy || speech.busy
+    property bool working: translator.busy || speech.busy || tts.busy
 
     Connections {
         target: speech
@@ -104,7 +104,7 @@ Page {
                         ? qsTr("Cancel recognition")
                         : qsTr("Speak")
 
-                enabled: !translator.busy && !ocr.busy
+                enabled: !translator.busy && !ocr.busy && !tts.busy
 
                 onClicked: {
                     source.focus = false
@@ -162,11 +162,30 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: translator.busy ? qsTr("Cancel") : qsTr("Translate")
-                enabled: !speech.busy && (translator.busy || (page.modelReady && source.text.trim().length>0))
+                enabled: !speech.busy && !tts.busy && (translator.busy || (page.modelReady && source.text.trim().length>0))
                 onClicked: { if(translator.busy) translator.cancel(); else { source.focus=false; translator.translate(source.text,page.fromCode,page.toCode) } }
             }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: translator.busy; visible: running; size: BusyIndicatorSize.Medium }
             ProgressBar { width: parent.width; minimumValue: 0; maximumValue: 1; value: translator.progress; visible: translator.busy && translator.progress>0 }
+
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                visible: tts.supports(page.fromCode)
+
+                enabled: !page.working
+                         && source.text.trim().length > 0
+
+                text: qsTr("Listen to original")
+
+                onClicked: {
+                    source.focus = false
+                    translator.unload()
+                    tts.speak(source.text, page.fromCode)
+                }
+            }
+
             SectionHeader { text: qsTr("Translation") }
             Label {
                 x: Theme.horizontalPageMargin
@@ -176,6 +195,78 @@ Page {
                 color: Theme.highlightColor
                 text: translator.result || qsTr("Your translation will appear here")
             }
+
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                visible: tts.supports(page.toCode)
+                         && translator.result.length > 0
+
+                enabled: !page.working
+
+                text: qsTr("Listen to translation")
+
+                onClicked: {
+                    var spokenText = translator.result
+                    translator.unload()
+                    tts.speak(spokenText, page.toCode)
+                }
+            }
+
+            BusyIndicator {
+                anchors.horizontalCenter: parent.horizontalCenter
+                running: tts.busy && !tts.playing
+                visible: running
+                size: BusyIndicatorSize.Medium
+            }
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                visible: tts.busy
+
+                text: tts.playing
+                    ? qsTr("Stop playback")
+                    : qsTr("Cancel speech synthesis")
+
+                onClicked: tts.cancel()
+            }
+
+            Slider {
+                width: parent.width
+
+                visible: tts.supports(page.fromCode)
+                         || tts.supports(page.toCode)
+
+                enabled: !page.working
+
+                minimumValue: 0.5
+                maximumValue: 2.0
+                stepSize: 0.1
+
+                value: tts.speed
+
+                label: qsTr("Speaking speed")
+
+                valueText: value.toFixed(1) + "×"
+
+                onReleased: tts.speed = value
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                wrapMode: Text.Wrap
+
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.secondaryColor
+
+                visible: tts.status.length > 0
+
+                text: tts.status
+            }
+
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Copy translation")

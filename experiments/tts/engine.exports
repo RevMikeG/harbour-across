@@ -1,0 +1,9 @@
+{
+    global:
+        lingua_tts_prepare;
+        lingua_tts_cancel;
+        lingua_tts_generate;
+        lingua_tts_free;
+    local:
+        *;
+};

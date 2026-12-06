@@ -1,0 +1,13 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -369,3 +369,10 @@
+     enable_testing()
+     add_subdirectory(test)
+ endif()
++
++# Lingua: avoid libmvec dependency
++set_source_files_properties(
++    kiss_fft.c
++    kiss_fftr.c
++    PROPERTIES COMPILE_FLAGS "-fno-tree-vectorize"
++)

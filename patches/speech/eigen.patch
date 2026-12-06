@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -122,7 +122,7 @@
+ if(IS_DIRECTORY ${CMAKE_SOURCE_DIR}/.git)
+   # if the git program is absent or this will leave the EIGEN_GIT_REVNUM string empty,
+   # but won't stop CMake.
+-  execute_process(COMMAND git ls-remote -q ${CMAKE_SOURCE_DIR} HEAD OUTPUT_VARIABLE EIGEN_GIT_OUTPUT)
++  set(EIGEN_GIT_OUTPUT "")
+ endif()
+ 
+ # extract the git rev number from the git output...

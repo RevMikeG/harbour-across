@@ -4,10 +4,9 @@ import Sailfish.Silica 1.0
 Page {
     id: page
     property string language: ""
-    property var choices: voiceModels.available("")
+    property string activeVoice: ""
     property string query: ""
     function filtered() {
-        var revision = voiceModels.revision
         var all = voiceModels.available(language)
         var result = []
         var needle = query.toLowerCase().trim()
@@ -20,7 +19,10 @@ Page {
         return result
     }
     SilicaListView {
-        anchors.fill: parent
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: transferPanel.visible ? transferPanel.top : parent.bottom
         model: page.filtered()
         header: Column {
             width: parent.width
@@ -51,20 +53,6 @@ Page {
                 visible: voiceModels.status.length>0
                 text: voiceModels.status
             }
-            ProgressBar {
-                width: parent.width
-                visible: voiceModels.busy
-                minimumValue: 0
-                maximumValue: 1
-                value: voiceModels.progress
-                label: voiceModels.installing ? qsTr("Installing voice") : qsTr("Downloading voice")
-            }
-            Button {
-                anchors.horizontalCenter: parent.horizontalCenter
-                visible: voiceModels.busy
-                text: qsTr("Cancel")
-                onClicked: voiceModels.cancel()
-            }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width-2*x
@@ -90,7 +78,7 @@ Page {
             onClicked: {
                 if (voiceModels.busy || tts.busy) return
                 if (installed) voiceModels.select(voice.id)
-                else voiceModels.download(voice.id)
+                else { page.activeVoice=voiceModels.localeName(voice.locale)+" — "+voice.name; voiceModels.download(voice.id) }
             }
             Column {
                 id: details
@@ -108,10 +96,52 @@ Page {
                     wrapMode: Text.Wrap
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.secondaryColor
-                    text: item.voice.quality+" · "+(item.selected ? qsTr("Selected") : item.installed ? qsTr("Installed — tap to select") : qsTr("Download")+" "+voiceModels.storage(item.voice.id))
+                    text: item.voice.quality+" · "+(voiceModels.busy && voiceModels.downloading===item.voice.id ? (voiceModels.installing ? qsTr("Installing…") : qsTr("Downloading %1%").arg(Math.floor(voiceModels.progress*100))) : item.selected ? qsTr("Selected") : item.installed ? qsTr("Installed — tap to select") : qsTr("Download")+" "+voiceModels.storage(item.voice.id))
                 }
             }
         }
         VerticalScrollDecorator {}
+    }
+    Column {
+        id: transferPanel
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        visible: voiceModels.busy
+        spacing: Theme.paddingSmall
+        Separator { width: parent.width; color: Theme.highlightColor }
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width-2*x
+            wrapMode: Text.Wrap
+            text: page.activeVoice || qsTr("Neural voice")
+            color: Theme.highlightColor
+        }
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width-2*x
+            wrapMode: Text.Wrap
+            text: voiceModels.installing ? voiceModels.status : qsTr("Downloading voice — %1%").arg(Math.floor(voiceModels.progress*100))
+        }
+        ProgressBar {
+            width: parent.width
+            visible: !voiceModels.installing
+            minimumValue: 0
+            maximumValue: 1
+            value: voiceModels.progress
+        }
+        BusyIndicator {
+            anchors.horizontalCenter: parent.horizontalCenter
+            running: voiceModels.installing
+            visible: running
+            size: BusyIndicatorSize.Medium
+        }
+        Button {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: qsTr("Cancel download")
+            enabled: voiceModels.busy
+            onClicked: voiceModels.cancel()
+        }
+        Item { width: 1; height: Theme.paddingMedium }
     }
 }

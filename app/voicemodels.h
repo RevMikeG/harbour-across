@@ -32,7 +32,7 @@ class VoiceModels : public QObject {
     Q_PROPERTY(double progress READ progress NOTIFY changed)
     Q_PROPERTY(QString status READ status NOTIFY changed)
     Q_PROPERTY(QString downloading READ downloading NOTIFY changed)
-    Q_PROPERTY(int revision READ revision NOTIFY changed)
+    Q_PROPERTY(int revision READ revision NOTIFY inventoryChanged)
 
 public:
     explicit VoiceModels(QObject *parent=nullptr)
@@ -258,7 +258,7 @@ public:
         if(extracting) {
             cancelled.store(true);
             message="Cancelling voice installation...";
-            notify();
+            emit changed();
             return;
         }
 
@@ -271,6 +271,7 @@ public:
 
 signals:
     void changed();
+    void inventoryChanged();
 
 private:
     QVariantMap info(const QString &id) const {
@@ -292,6 +293,7 @@ private:
 
     void notify() {
         ++generation;
+        emit inventoryChanged();
         emit changed();
     }
 
@@ -333,7 +335,7 @@ private:
 
         timeout.start(60000);
 
-        notify();
+        emit changed();
     }
 
     void consume() {
@@ -367,9 +369,11 @@ private:
         hash.addData(data);
         received+=data.size();
 
-        fraction=double(received)/double(expected);
-
-        emit changed();
+        const double next=double(received)/double(expected);
+        if(next-fraction>=0.005 || received==expected) {
+            fraction=next;
+            emit changed();
+        }
     }
 
     void downloadFinished() {
@@ -441,7 +445,7 @@ private:
 
         message="Installing verified voice...";
 
-        notify();
+        emit changed();
 
         watcher.setFuture(QtConcurrent::run(
             [this,filename,destination,id]() {

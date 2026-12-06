@@ -14,6 +14,7 @@
 #include <QSettings>
 #include <QtGlobal>
 #include <cstdint>
+#include "voicemodels.h"
 
 class Tts : public QObject {
     Q_OBJECT
@@ -33,9 +34,10 @@ class Tts : public QObject {
     );
 
 public:
-    explicit Tts(QObject *parent=nullptr)
+    explicit Tts(VoiceModels *models, QObject *parent=nullptr)
         : QObject(parent),
           buffer(&pcm),
+          voiceModels(models),
           library("/usr/share/harbour-lingua/lib/liblingua-tts.so")
     {
         rate=qBound(
@@ -82,14 +84,14 @@ public:
     }
 
     Q_INVOKABLE bool supports(const QString &code) const {
-        return code=="en";
+        return voiceModels->supports(code);
     }
 
     Q_INVOKABLE void speak(
         const QString &text,
         const QString &language
     ) {
-        if(busy())
+        if(busy() || voiceModels->busy())
             return;
 
         if(!supports(language)) {
@@ -108,12 +110,13 @@ public:
         if(!loadEngine())
             return;
 
-        const QString root=
-            "/usr/share/harbour-lingua/voices/"
-            "vits-piper-en_US-lessac-medium";
+        const QString root=voiceModels->activePath(language);
+        if(root.isEmpty() || !VoiceInstall::valid(root)) {
+            setMessage("No voice installed for this language");
+            return;
+        }
 
-        const QByteArray model=
-            (root+"/en_US-lessac-medium.onnx").toUtf8();
+        const QByteArray model=VoiceInstall::modelPath(root).toUtf8();
 
         const QByteArray tokens=
             (root+"/tokens.txt").toUtf8();
@@ -359,6 +362,7 @@ private:
 
     QByteArray pcm;
     QBuffer buffer;
+    VoiceModels *voiceModels;
 
     QAudioOutput *output=nullptr;
 

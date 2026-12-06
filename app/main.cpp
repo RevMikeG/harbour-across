@@ -21,7 +21,10 @@ int main(int argc, char **argv) {
     SpeechModels speechModels;
     Speech speech(&speechModels);
     VoiceModels voiceModels;
-    Tts tts;
+    Tts tts(&voiceModels);
+    QObject::connect(&tts, &Tts::changed, &voiceModels, [&]() {
+        voiceModels.setPlaybackBusy(tts.busy());
+    });
     std::unique_ptr<QQuickView> view(SailfishApp::createView());
     view->rootContext()->setContextProperty("translator", &translator);
     view->rootContext()->setContextProperty("catalogue", &catalogue);

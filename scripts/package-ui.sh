@@ -57,13 +57,6 @@ install -Dm755 \
   "$root/.build/sherpa-aarch64/liblingua-tts.so" \
   "$stage/$name/liblingua-tts.so"
 
-# Experimental bundled voice (Alpha 4 only)
-mkdir -p "$stage/$name/voices"
-
-cp -a \
-  "$root/.build/tts-voices/vits-piper-en_US-lessac-medium" \
-  "$stage/$name/voices/"
-
 install -Dm644 \
   "$root/.build/sherpa-onnx/LICENSE" \
   "$stage/$name/licenses/sherpa-onnx/LICENSE"

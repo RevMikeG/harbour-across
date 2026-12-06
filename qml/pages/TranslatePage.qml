@@ -3,7 +3,17 @@ import Sailfish.Silica 1.0
 Page {
     id: page
 
-    property bool working: translator.busy || speech.busy || tts.busy
+    property bool working: translator.busy || speech.busy || tts.busy || voiceModels.busy
+
+    function listen(text, code) {
+        if (!voiceModels.ready(code)) {
+            pageStack.push(Qt.resolvedUrl("VoiceModelsPage.qml"), {language: code})
+            return
+        }
+        source.focus = false
+        translator.unload()
+        tts.speak(text, code)
+    }
 
     Connections {
         target: speech
@@ -39,6 +49,11 @@ Page {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
+            MenuItem {
+                text: qsTr("Speech synthesis voices")
+                enabled: !page.working
+                onClicked: pageStack.push(Qt.resolvedUrl("VoiceModelsPage.qml"))
+            }
 
             MenuItem {
                 text: qsTr("Speech recognition models")
@@ -104,7 +119,7 @@ Page {
                         ? qsTr("Cancel recognition")
                         : qsTr("Speak")
 
-                enabled: !translator.busy && !ocr.busy && !tts.busy
+                enabled: !translator.busy && !ocr.busy && !tts.busy && !voiceModels.busy
 
                 onClicked: {
                     source.focus = false
@@ -162,7 +177,7 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: translator.busy ? qsTr("Cancel") : qsTr("Translate")
-                enabled: !speech.busy && !tts.busy && (translator.busy || (page.modelReady && source.text.trim().length>0))
+                enabled: !speech.busy && !tts.busy && !voiceModels.busy && (translator.busy || (page.modelReady && source.text.trim().length>0))
                 onClicked: { if(translator.busy) translator.cancel(); else { source.focus=false; translator.translate(source.text,page.fromCode,page.toCode) } }
             }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: translator.busy; visible: running; size: BusyIndicatorSize.Medium }
@@ -172,18 +187,9 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                visible: tts.supports(page.fromCode)
-
-                enabled: !page.working
-                         && source.text.trim().length > 0
-
+                enabled: !page.working && !ocr.busy && source.text.trim().length > 0
                 text: qsTr("Listen to original")
-
-                onClicked: {
-                    source.focus = false
-                    translator.unload()
-                    tts.speak(source.text, page.fromCode)
-                }
+                onClicked: page.listen(source.text, page.fromCode)
             }
 
             SectionHeader { text: qsTr("Translation") }
@@ -200,18 +206,9 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                visible: tts.supports(page.toCode)
-                         && translator.result.length > 0
-
-                enabled: !page.working
-
+                enabled: !page.working && !ocr.busy && translator.result.length > 0
                 text: qsTr("Listen to translation")
-
-                onClicked: {
-                    var spokenText = translator.result
-                    translator.unload()
-                    tts.speak(spokenText, page.toCode)
-                }
+                onClicked: page.listen(translator.result, page.toCode)
             }
 
             BusyIndicator {

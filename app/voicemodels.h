@@ -130,7 +130,7 @@ public:
     Q_INVOKABLE bool supports(
         const QString &language
     ) const {
-        return !available(language).isEmpty();
+        return !language.isEmpty() && !available(language).isEmpty();
     }
 
     Q_INVOKABLE bool installed(
@@ -200,8 +200,10 @@ public:
         return path(selected(language));
     }
 
+    void setPlaybackBusy(bool value) { playbackBusy=value; }
+
     Q_INVOKABLE void select(const QString &id) {
-        if(busy() || !installed(id))
+        if(busy() || playbackBusy || !installed(id))
             return;
 
         const QString language=
@@ -216,7 +218,7 @@ public:
     }
 
     Q_INVOKABLE void remove(const QString &id) {
-        if(busy() || !installed(id))
+        if(busy() || playbackBusy || !installed(id))
             return;
 
         if(QDir(path(id)).removeRecursively())
@@ -228,7 +230,7 @@ public:
     }
 
     Q_INVOKABLE void download(const QString &id) {
-        if(busy() || installed(id))
+        if(busy() || playbackBusy || installed(id))
             return;
 
         const QVariantMap voice=info(id);
@@ -528,4 +530,5 @@ private:
     int generation=0;
 
     bool extracting=false;
+    bool playbackBusy=false;
 };

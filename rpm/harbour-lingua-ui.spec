@@ -1,6 +1,6 @@
 Name: harbour-lingua
 Version: 0.3.0
-Release: 4
+Release: 5
 Summary: Native offline translator for Sailfish OS
 License: MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-lingua
@@ -31,7 +31,7 @@ for size in 86 108 128 172; do
     install -Dm644 icons/$size.png %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/harbour-lingua.png
 done
 mkdir -p %{buildroot}%{_datadir}/%{name}
-cp -a qml licenses voices ocr-sha256.txt tts-voices.json %{buildroot}%{_datadir}/%{name}/
+cp -a qml licenses ocr-sha256.txt tts-voices.json %{buildroot}%{_datadir}/%{name}/
 
 %files
 %{_bindir}/harbour-lingua

@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Lingua
-Icon=harbour-lingua
-Exec=harbour-lingua
+Name=Across
+Icon=harbour-across
+Exec=harbour-across
 X-Nemo-Application-Type=silica-qt5
 
 [X-Sailjail]
 OrganizationName=uk.thegreens
-ApplicationName=Lingua
+ApplicationName=Across
 Permissions=Internet;Pictures;Camera;Microphone;Audio

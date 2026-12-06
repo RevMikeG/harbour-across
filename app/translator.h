@@ -85,14 +85,14 @@ public:
     }
     bool busy() const{return active;}
     double progress()const{return fraction;}
-    bool preferUniversal()const{return QSettings("uk.thegreens","Lingua").value("engine/preferUniversal",false).toBool();}
-    void setPreferUniversal(bool value){if(active||preferUniversal()==value)return;QSettings("uk.thegreens","Lingua").setValue("engine/preferUniversal",value);clear();emit changed();}
+    bool preferUniversal()const{return QSettings("uk.thegreens","Across").value("engine/preferUniversal",false).toBool();}
+    void setPreferUniversal(bool value){if(active||preferUniversal()==value)return;QSettings("uk.thegreens","Across").setValue("engine/preferUniversal",value);clear();emit changed();}
     QString result() const{return output;}
     QString resultEngine()const{return lastEngine;}
     Q_INVOKABLE void restore(QString text,QString engine){if(!active){output=text;lastEngine=engine;failure.clear();emit changed();}}
     QString error() const{return failure;}
     QString config(const QString &from,const QString &to) const {
-        const QString base=QDir::homePath()+"/.local/share/harbour-lingua/models/";
+        const QString base=QDir::homePath()+"/.local/share/harbour-across/models/";
         const QString alternate=QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)+"/models/";
         const QString file="config.intgemm8bitalpha.yml.bergamot.yml";
         for(const QString &dir : {base,alternate}) {

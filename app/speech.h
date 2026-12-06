@@ -36,7 +36,7 @@ public:
         : QObject(parent),
           buffer(&pcm),
           speechModels(models),
-          library("/usr/share/harbour-lingua/lib/liblingua-whisper.so")
+          library("/usr/share/harbour-across/lib/libacross-whisper.so")
     {
         limit.setSingleShot(true);
 

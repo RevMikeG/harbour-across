@@ -1,5 +1,5 @@
 TEMPLATE = app
-TARGET = harbour-lingua
+TARGET = harbour-across
 QT += quick qml gui network concurrent multimedia
 CONFIG += c++11 sailfishapp
 SOURCES += main.cpp engine-loader.cpp

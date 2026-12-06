@@ -34,7 +34,7 @@ int main(int argc, char **argv) {
     view->rootContext()->setContextProperty("speechModels", &speechModels);
     view->rootContext()->setContextProperty("tts", &tts);
     view->rootContext()->setContextProperty("voiceModels", &voiceModels);
-    view->setSource(SailfishApp::pathTo("qml/harbour-lingua.qml"));
+    view->setSource(SailfishApp::pathTo("qml/harbour-across.qml"));
     view->show();
     return app->exec();
 }

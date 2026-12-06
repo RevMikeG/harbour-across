@@ -1,0 +1,40 @@
+Name: harbour-across
+Version: 0.3.0
+Release: 8
+Summary: Native offline translator for Sailfish OS
+License: MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
+URL: https://github.com/RevMikeG/harbour-lingua
+Source0: %{name}-%{version}.tar.gz
+ExclusiveArch: aarch64
+Requires: sailfishsilica-qt5
+Requires: qt5-qtdeclarative-import-multimedia
+
+%global __provides_exclude_from ^%{_datadir}/%{name}/lib/.*\\.so$
+
+%description
+Native offline text, image and speech translator using Bergamot, CTranslate2, Tesseract, Whisper and Sherpa-ONNX. Models are installed separately.
+
+%prep
+%setup -q
+
+%build
+
+%install
+install -Dm755 harbour-across %{buildroot}%{_bindir}/harbour-across
+install -Dm755 libacross-engine.so %{buildroot}%{_datadir}/%{name}/lib/libacross-engine.so
+install -Dm755 libacross-ct2.so %{buildroot}%{_datadir}/%{name}/lib/libacross-ct2.so
+install -Dm755 libacross-ocr.so %{buildroot}%{_datadir}/%{name}/lib/libacross-ocr.so
+install -Dm755 libacross-whisper.so %{buildroot}%{_datadir}/%{name}/lib/libacross-whisper.so
+install -Dm755 libacross-tts.so %{buildroot}%{_datadir}/%{name}/lib/libacross-tts.so
+install -Dm644 harbour-across.desktop %{buildroot}%{_datadir}/applications/harbour-across.desktop
+for size in 86 108 128 172; do
+    install -Dm644 icons/$size.png %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/harbour-across.png
+done
+mkdir -p %{buildroot}%{_datadir}/%{name}
+cp -a qml licenses ocr-sha256.txt tts-voices.json %{buildroot}%{_datadir}/%{name}/
+
+%files
+%{_bindir}/harbour-across
+%{_datadir}/applications/harbour-across.desktop
+%{_datadir}/icons/hicolor/*/apps/harbour-across.png
+%{_datadir}/%{name}/

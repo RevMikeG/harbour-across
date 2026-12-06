@@ -32,8 +32,8 @@ public:
             if(!o.value("id").toString().isEmpty()&&!o.value("source").toString().isEmpty()&&!o.value("target").toString().isEmpty())items.append(o);
         }
     }
-    bool enabled()const{return QSettings("uk.thegreens","Lingua").value("history/enabled",false).toBool();}
-    void setEnabled(bool value){QSettings s("uk.thegreens","Lingua");s.setValue("history/enabled",value);s.sync();emit changed();}
+    bool enabled()const{return QSettings("uk.thegreens","Across").value("history/enabled",false).toBool();}
+    void setEnabled(bool value){QSettings s("uk.thegreens","Across");s.setValue("history/enabled",value);s.sync();emit changed();}
     int revision()const{return generation;}
     QString error()const{return failure;}
     Q_INVOKABLE QVariantList entries(QString query=QString(),bool favouritesOnly=false)const{

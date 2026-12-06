@@ -38,7 +38,7 @@ public:
         : QObject(parent),
           buffer(&pcm),
           voiceModels(models),
-          library("/usr/share/harbour-lingua/lib/liblingua-tts.so")
+          library("/usr/share/harbour-across/lib/libacross-tts.so")
     {
         rate=qBound(
             0.5,

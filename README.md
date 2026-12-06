@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="icons/harbour-lingua.svg" width="112" alt="Lingua application icon">
+  <img src="icons/harbour-across.svg" width="112" alt="Across application icon">
 </p>
 
-<h1 align="center">Lingua</h1>
+<h1 align="center">Across</h1>
 
 <p align="center"><strong>Native, private, offline translation for Sailfish OS.</strong></p>
 
@@ -14,13 +14,15 @@
   <a href="https://github.com/RevMikeG/harbour-lingua/issues">Feedback</a>
 </p>
 
-Lingua is a native Sailfish OS translation app that runs neural translation and image text recognition directly on your phone. Download the languages you need, then translate without an internet connection — at home, while travelling, or wherever connectivity is limited.
+Across is a native Sailfish OS translation app that runs neural translation and image text recognition directly on your phone. Download the languages you need, then translate without an internet connection — at home, while travelling, or wherever connectivity is limited.
 
 No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
 
-> **0.2.0 Beta:** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
+> **0.2.0 Beta (published as Lingua):** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
 
 > **0.3.0 development branch:** Offline speech recognition and neural speech synthesis are under testing. The voice catalogue currently lists 173 archives across 42 languages and 47 locales. Availability and compatibility vary by voice. Public binary distribution is pending licence and corresponding-source review.
+
+The 0.3.0 development version is renamed Across. It uses a distinct package and Sailjail identity. Existing Lingua users must migrate their own data before first launch; see [migration instructions](docs/rename-across.md).
 
 ## Features
 
@@ -59,18 +61,18 @@ No translation account, API key, subscription, Android compatibility layer or cl
 ## Screenshots
 
 <p align="center">
-  <img width="300" height="660" src="https://github.com/user-attachments/assets/cb25d8f9-452e-40f4-b101-b4f98be80b6a" alt="Lingua translating the English sentence This translator is fantastic! into German using the offline Bergamot engine, with copy and favourites options." />
-  <img width="300" height="660" src="https://github.com/user-attachments/assets/1bf29292-23a2-4259-a819-271c3f763efa" alt="Lingua image translation screen with photograph and screenshot selection, camera capture, recognition language selection and editable recognised text." />
+  <img width="300" height="660" src="https://github.com/user-attachments/assets/cb25d8f9-452e-40f4-b101-b4f98be80b6a" alt="Across translating the English sentence This translator is fantastic! into German using the offline Bergamot engine, with copy and favourites options." />
+  <img width="300" height="660" src="https://github.com/user-attachments/assets/1bf29292-23a2-4259-a819-271c3f763efa" alt="Across image translation screen with photograph and screenshot selection, camera capture, recognition language selection and editable recognised text." />
   <img width="300" height="660" src="https://github.com/user-attachments/assets/586d6c7b-be08-4045-b216-7a6f9c927a1b" alt="Scrollable language selection screen showing supported languages including German, Greek, Gujarati, Hausa, Hebrew, Hindi, Italian and Japanese." />
 </p>
 
 ## Installation
 
-Lingua currently targets 64-bit ARM (AArch64) Sailfish OS devices. Development uses the SailfishOS-5.1.0.11-aarch64 SDK target.
+Across currently targets 64-bit ARM (AArch64) Sailfish OS devices. Development uses the SailfishOS-5.1.0.11-aarch64 SDK target.
 
-Download the AArch64 RPM from the [0.2.0 Beta release](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta). The release also includes the corresponding source archive and SHA-256 checksums.
+For the earlier Lingua beta, download the AArch64 RPM from the [0.2.0 Beta release](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta). The release also includes the corresponding source archive and SHA-256 checksums.
 
-Transfer the RPM to your phone and install it using Sailfish OS's local package installation facilities, or use `pkcon install-local` from the terminal with appropriate privileges. Launch Lingua normally from the application grid.
+Transfer the RPM to your phone and install it using Sailfish OS's local package installation facilities, or use `pkcon install-local` from the terminal with appropriate privileges. Launch Across normally from the application grid.
 
 Allow the relevant Sailjail permissions when requested. Models are downloaded separately, so you do not need to install every supported language.
 
@@ -92,13 +94,13 @@ If you regularly use several languages, open **Manage languages → Universal la
 
 The quantised model supports 100 languages in up to 9,900 direct directions. The download is approximately 440 MiB; allow around 1.2 GiB of free space during installation. The pack is distributed through the [Lingua Models repository](https://github.com/RevMikeG/lingua-models/releases/tag/m2m100-418m-int8-v1).
 
-Lingua prefers dedicated translation models by default where available. Enable **Prefer universal model** in Settings to change that behaviour. Quality and performance vary by language and device.
+Across prefers dedicated translation models by default where available. Enable **Prefer universal model** in Settings to change that behaviour. Quality and performance vary by language and device.
 
 ### Image translation
 
 1. Choose **Translate from image** from the pull-down menu.
 2. Take a photograph or select an existing image.
-3. Select a recognition language. If it is not installed, Lingua offers to download it.
+3. Select a recognition language. If it is not installed, Across offers to download it.
 4. Rotate the image or drag across the preview to select a smaller text region. Contrast enhancement is optional.
 5. Tap **Recognise text**.
 6. Correct the recognised text if needed, then tap **Use text for translation**.
@@ -110,26 +112,26 @@ For best results, use sharp images with clearly printed text and good lighting. 
 
 ### History and favourites
 
-Automatic translation history is **off by default**. Enable it in Settings or History and favourites if desired. Lingua retains the latest 200 ordinary history entries and protects favourites from automatic pruning.
+Automatic translation history is **off by default**. Enable it in Settings or History and favourites if desired. Across retains the latest 200 ordinary history entries and protects favourites from automatic pruning.
 
 You can save a favourite even with history disabled, search saved text, restore earlier translations and clear ordinary history without losing favourites. Turning history off does not delete existing records; deletion controls are available separately.
 
 ## Privacy
 
-Lingua is designed around local processing.
+Across is designed around local processing.
 
 - Translation, text recognition and speech inference run on your device in the development version.
 - Your text, speech recordings and photographs are not sent to a translation or recognition service.
 - Internet access is needed for downloading catalogues and language models, not for inference after installation.
-- No Lingua account or personal server is required.
+- No Across account or personal server is required.
 - Saved translations and favourites are stored locally in application storage, not separately encrypted.
 - Camera captures use temporary application cache storage. Temporary images are cleaned up when leaving image translation or starting the application.
 
-Sailjail permissions are used for Internet access, Pictures access and Camera capture. Internet access lets Lingua contact model repositories; those services may receive ordinary download request metadata. Camera and Pictures permissions enable the corresponding image features.
+Sailjail permissions are used for Internet access, Pictures access and Camera capture. Internet access lets Across contact model repositories; those services may receive ordinary download request metadata. Camera and Pictures permissions enable the corresponding image features.
 
 ## Languages and technology
 
-Lingua brings together established neural translation and OCR projects rather than relying on a proprietary online translation API.
+Across brings together established neural translation and OCR projects rather than relying on a proprietary online translation API.
 
 | Engine or model | Purpose |
 | --- | --- |
@@ -141,7 +143,7 @@ Dedicated translation packs are discovered from [TranslateLocally](https://trans
 
 Not every dedicated language pair is available in both directions. Model availability depends on the upstream catalogues. The universal pack provides wider coverage, but translation quality varies and important translations should be checked by a fluent speaker.
 
-Translation model downloads use integrity checks appropriate to their source. Lingua uses SHA-256 checks for newly downloaded OCR models against a manifest bundled into the RPM. Previously installed OCR models remain usable without retrospective verification.
+Translation model downloads use integrity checks appropriate to their source. Across uses SHA-256 checks for newly downloaded OCR models against a manifest bundled into the RPM. Previously installed OCR models remain usable without retrospective verification.
 
 ## Roadmap
 
@@ -161,9 +163,9 @@ The roadmap describes planned development, not guaranteed release dates.
 
 ## Feedback and contributions
 
-Lingua is developed by Mike Green. Feedback from the Sailfish community is especially welcome, including language model availability, translation quality, OCR accuracy, device compatibility and usability.
+Across is developed by Mike Green. Feedback from the Sailfish community is especially welcome, including language model availability, translation quality, OCR accuracy, device compatibility and usability.
 
-Please use [GitHub Issues](https://github.com/RevMikeG/harbour-lingua/issues) to report problems or suggest improvements. Include your Lingua version, Sailfish OS version, device model and steps to reproduce the problem. Avoid sharing private translation text or photographs in public reports.
+Please use [GitHub Issues](https://github.com/RevMikeG/harbour-lingua/issues) to report problems or suggest improvements. Include your Across version, Sailfish OS version, device model and steps to reproduce the problem. Avoid sharing private translation text or photographs in public reports.
 
 ## Building from source
 
@@ -236,7 +238,7 @@ devel-su pkcon install-local harbour-lingua-0.2.0-2.aarch64.rpm
 
 ## Developer documentation
 
-Lingua uses a native Qt Quick / Silica interface and background processing. The translation and recognition engines are isolated in private shared libraries with narrow C interfaces. Model files are installed separately from the application.
+Across uses a native Qt Quick / Silica interface and background processing. The translation and recognition engines are isolated in private shared libraries with narrow C interfaces. Model files are installed separately from the application.
 
 The native builds use Bergamot/Marian, CTranslate2 4.6.0 with SentencePiece 0.2.0, Tesseract 5.5.0 and Leptonica 1.85.0. The OCR checksum preparation script generates a manifest from the upstream recognition model tag on the build host.
 
@@ -249,10 +251,10 @@ The standalone OCR probe can be built with `sfdk build-shell bash scripts/build-
 
 ## Licence and acknowledgements
 
-Lingua builds upon the work of the Sailfish OS community and the developers and contributors behind Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract, Leptonica, TranslateLocally, OPUS-MT, HPLT and Mozilla Firefox Translations.
+Across builds upon the work of the Sailfish OS community and the developers and contributors behind Bergamot, Marian, CTranslate2, SentencePiece, M2M-100, Tesseract, Leptonica, TranslateLocally, OPUS-MT, HPLT and Mozilla Firefox Translations.
 
-Lingua's original source code is licensed under the [Mozilla Public License 2.0](LICENSE). See [COPYRIGHT](COPYRIGHT) for attribution. Bundled third-party components and separately downloaded models retain their own licences. The RPM includes upstream notices; corresponding source for the release accompanies the binary on GitHub Releases. See the [licensing review](docs/licensing-review.md) for remaining distribution checks.
+Across's original source code is licensed under the [Mozilla Public License 2.0](LICENSE). See [COPYRIGHT](COPYRIGHT) for attribution. Bundled third-party components and separately downloaded models retain their own licences. The RPM includes upstream notices; corresponding source for the release accompanies the binary on GitHub Releases. See the [licensing review](docs/licensing-review.md) for remaining distribution checks.
 
 ---
 
-<p align="center"><strong>Lingua — your words, your device.</strong></p>
+<p align="center"><strong>Across languages. Across borders. Always private.</strong></p>

@@ -16,27 +16,27 @@ if [[ ! -s "$root/.build/ocr-aarch64/liblingua-ocr.so" ]] || readelf -d "$root/.
 test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prepare-ocr-checksums.sh on the host first"; exit 1; }
 mkdir -p .build/ui
 cd .build/ui
-qmake "$root/app/harbour-lingua.pro"
+qmake "$root/app/harbour-across.pro"
 # Check the generated link dependencies before invoking make.
 grep -F "$root/.build/harbour-prefix/lib/libarchive.a" Makefile >/dev/null || { echo "Private archive path missing from generated Makefile" >&2; exit 1; }
 # qmake does not always relink an existing executable when LIBS changes.
-if [[ -s harbour-lingua ]] && readelf -d harbour-lingua | grep -F "libarchive.so" >/dev/null; then
+if [[ -s harbour-across ]] && readelf -d harbour-across | grep -F "libarchive.so" >/dev/null; then
   echo "Relinking UI against private static libarchive"
-  rm -f harbour-lingua
+  rm -f harbour-across
 fi
 make -j2
 cd "$root"
-name=harbour-lingua-0.3.0
+name=harbour-across-0.3.0
 stage="$root/.build/package-ui"
 top="$root/.build/rpmbuild-ui"
 rm -rf "$stage/$name"
 mkdir -p "$stage/$name/licenses" "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
-install -Dm644 LICENSE "$stage/$name/licenses/Lingua/LICENSE"
-install -Dm644 COPYRIGHT "$stage/$name/licenses/Lingua/COPYRIGHT"
-install -m755 .build/ui/harbour-lingua "$stage/$name/harbour-lingua"
-install -m755 "$enginebuild/app/liblingua-engine.so" "$stage/$name/liblingua-engine.so"
-install -m755 "$root/.build/ct2-aarch64/liblingua-ct2.so" "$stage/$name/liblingua-ct2.so"
-install -m755 "$root/.build/ocr-aarch64/liblingua-ocr.so" "$stage/$name/liblingua-ocr.so"
+install -Dm644 LICENSE "$stage/$name/licenses/Across/LICENSE"
+install -Dm644 COPYRIGHT "$stage/$name/licenses/Across/COPYRIGHT"
+install -m755 .build/ui/harbour-across "$stage/$name/harbour-across"
+install -m755 "$enginebuild/app/liblingua-engine.so" "$stage/$name/libacross-engine.so"
+install -m755 "$root/.build/ct2-aarch64/liblingua-ct2.so" "$stage/$name/libacross-ct2.so"
+install -m755 "$root/.build/ocr-aarch64/liblingua-ocr.so" "$stage/$name/libacross-ocr.so"
 for dep in ctranslate2 ct2-sentencepiece ocr-leptonica ocr-tesseract harbour-src; do
   while IFS= read -r -d '' f; do
     rel="$(realpath --relative-to="$root/.build/$dep" "$f")"
@@ -45,7 +45,7 @@ for dep in ctranslate2 ct2-sentencepiece ocr-leptonica ocr-tesseract harbour-src
 done
 # zlib's licence is also embedded in the public header.
 install -Dm644 "$root/.build/harbour-src/zlib/zlib.h" "$stage/$name/licenses/harbour-src/zlib/zlib.h"
-cp -a qml icons harbour-lingua.desktop "$stage/$name/"
+cp -a qml icons harbour-across.desktop "$stage/$name/"
 
 install -Dm644 assets/tts-voices.json \
   "$stage/$name/tts-voices.json"
@@ -55,7 +55,7 @@ install -Dm644 assets/tts-voices.json \
 # Private neural TTS engine
 install -Dm755 \
   "$root/.build/sherpa-aarch64/liblingua-tts.so" \
-  "$stage/$name/liblingua-tts.so"
+  "$stage/$name/libacross-tts.so"
 
 install -Dm644 \
   "$root/.build/sherpa-onnx/LICENSE" \
@@ -74,9 +74,9 @@ done
 
 install -Dm755 \
   "$root/.build/whisper-private/liblingua-whisper.so" \
-  "$stage/$name/liblingua-whisper.so"
+  "$stage/$name/libacross-whisper.so"
 
-strip --strip-unneeded "$stage/$name/liblingua-whisper.so"
+strip --strip-unneeded "$stage/$name/libacross-whisper.so"
 
 install -Dm644 \
   "$root/.build/whisper.cpp/LICENSE" \
@@ -93,7 +93,7 @@ while IFS= read -r -d '' f; do
   install -Dm644 "$f" "$stage/$name/licenses/$rel"
 done < <(find "$src" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' -o -iname 'licence*' -o -iname 'copyright*' -o -iname 'authors*' -o -iname 'patents*' -o -iname 'legal*' \) -not -path '*/.git/*' -print0)
 # Strip staged copies only and fail if any forbidden system dependency remains.
-for binary in "$stage/$name/harbour-lingua" "$stage/$name/"*.so; do
+for binary in "$stage/$name/harbour-across" "$stage/$name/"*.so; do
   strip --strip-unneeded "$binary"
   if readelf -d "$binary" | grep -E 'NEEDED.*(libarchive\.so|libpcre2-8\.so|libzstd\.so|libbz2\.so)'; then
     echo "Unapproved shared dependency remains: $binary" >&2
@@ -101,5 +101,5 @@ for binary in "$stage/$name/harbour-lingua" "$stage/$name/"*.so; do
   fi
 done
 tar -czf "$top/SOURCES/$name.tar.gz" -C "$stage" "$name"
-rpmbuild -bb --target aarch64 --define "_topdir $top" rpm/harbour-lingua-ui.spec
+rpmbuild -bb --target aarch64 --define "_topdir $top" rpm/harbour-across-ui.spec
 find "$top/RPMS" -name '*.rpm'

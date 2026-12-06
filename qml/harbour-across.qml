@@ -9,7 +9,7 @@ ApplicationWindow {
                 anchors.centerIn: parent
                 width: parent.width - 2*Theme.paddingMedium
                 spacing: Theme.paddingMedium
-                Label { text: "Lingua"; font.pixelSize: Theme.fontSizeLarge }
+                Label { text: "Across"; font.pixelSize: Theme.fontSizeLarge }
                 Label { width: parent.width; wrapMode: Text.Wrap; text: translator.busy ? qsTr("Translating…") : qsTr("Offline translator"); color: Theme.secondaryColor }
             }
         }

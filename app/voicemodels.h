@@ -41,7 +41,7 @@ public:
           hash(QCryptographicHash::Sha256)
     {
         QFile file(
-            "/usr/share/harbour-lingua/tts-voices.json"
+            "/usr/share/harbour-across/tts-voices.json"
         );
 
         if(file.open(QIODevice::ReadOnly)) {
@@ -318,7 +318,7 @@ private:
         QNetworkRequest req(url);
 
         req.setRawHeader(
-            "User-Agent","Lingua-Sailfish/0.3.0"
+            "User-Agent","Across-Sailfish/0.3.0"
         );
 
         reply=network.get(req);

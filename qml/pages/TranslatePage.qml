@@ -66,7 +66,7 @@ Page {
             }
 
             MenuItem { text: qsTr("History and favourites"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"),{restoreEntry:function(entry){page.choose(entry.from,entry.to);source.text=entry.source;translator.restore(entry.target,entry.engine)}}) }
-            MenuItem { text: qsTr("About Lingua"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
+            MenuItem { text: qsTr("About Across"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
             MenuItem { text: qsTr("Settings"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml")) }
             MenuItem { text: qsTr("Manage languages"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("ManageLanguagesPage.qml")) }
             MenuItem { text: qsTr("Translate from image"); enabled: !page.working&&!ocr.busy; onClicked: {translator.unload();pageStack.push(Qt.resolvedUrl("ImageTranslatePage.qml"),{originalLanguage:page.fromCode,useText:function(text,code){page.choose(code,page.toCode);source.text=text}})} }
@@ -76,7 +76,7 @@ Page {
             id: content
             width: parent.width
             spacing: Theme.paddingMedium
-            PageHeader { title: qsTr("Lingua") }
+            PageHeader { title: qsTr("Across") }
             ValueButton {
                 width: parent.width
                 label: qsTr("From")

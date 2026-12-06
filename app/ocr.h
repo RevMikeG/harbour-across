@@ -169,7 +169,7 @@ public:
                 n=0;while(hi>0&&n+histogram[hi]<=trim)n+=histogram[hi--];
                 if(hi-lo>10)for(int y=0;y<gray.height();++y){uchar *p=gray.scanLine(y);for(int x=0;x<gray.width();++x)p[x]=qBound(0,(int(p[x])-lo)*255/(hi-lo),255);}
             }
-            QLibrary lib("/usr/share/harbour-lingua/lib/liblingua-ocr.so");lib.setLoadHints(QLibrary::PreventUnloadHint);
+            QLibrary lib("/usr/share/harbour-across/lib/libacross-ocr.so");lib.setLoadHints(QLibrary::PreventUnloadHint);
             typedef int (*Fn)(const char*,const char*,const unsigned char*,int,int,int,const char**,const char**);
             auto run=reinterpret_cast<Fn>(lib.resolve("lingua_ocr_recognise"));
             if(!run)return {{"error",lib.errorString()}};
@@ -185,7 +185,7 @@ private:
     bool cleanupPending=false;
     QString replyErrorMessage(bool verified)const{return verified?tr("Recognition language download failed"):tr("Download failed or model checksum did not match");}
     QByteArray expectedHash(const QString &code)const{
-        QFile file("/usr/share/harbour-lingua/ocr-sha256.txt");
+        QFile file("/usr/share/harbour-across/ocr-sha256.txt");
         if(!file.open(QIODevice::ReadOnly))return {};
         while(!file.atEnd()){
             const auto fields=file.readLine().simplified().split(' ');

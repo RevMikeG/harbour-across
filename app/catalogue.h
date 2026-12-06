@@ -63,10 +63,10 @@ public:
         return s;
     }
     Q_INVOKABLE QString savedLanguage(QString key,QString fallback)const{
-        return QSettings("uk.thegreens","Lingua").value("languages/"+key,fallback).toString();
+        return QSettings("uk.thegreens","Across").value("languages/"+key,fallback).toString();
     }
     Q_INVOKABLE void saveLanguages(QString from,QString to){
-        QSettings s("uk.thegreens","Lingua");s.setValue("languages/from",from);s.setValue("languages/to",to);
+        QSettings s("uk.thegreens","Across");s.setValue("languages/from",from);s.setValue("languages/to",to);
     }
     Q_INVOKABLE QString languageName(QString code)const {
         for(const auto &item:langs){auto m=item.toMap();if(m.value("code").toString()==code)return LanguageNames::display(code,m.value("name").toString());}
@@ -75,7 +75,7 @@ public:
     QVariantList installedPacks()const{
         QVariantList result;
         QStringList seen;
-        const QString legacy=QDir::homePath()+"/.local/share/harbour-lingua/models";
+        const QString legacy=QDir::homePath()+"/.local/share/harbour-across/models";
         const QStringList roots={modelRoot(),legacy};
         for(const QString &root:roots){
             QDir d(root);
@@ -117,7 +117,7 @@ public:
         loading=true;fraction=0;received=expected=0;message=tr("Checking GitHub model release…");emit changed();
         QNetworkRequest req(QUrl("https://api.github.com/repos/RevMikeG/lingua-models/releases/tags/m2m100-418m-int8-v1"));
         req.setRawHeader("Accept","application/vnd.github+json");
-        req.setRawHeader("User-Agent","Lingua-Sailfish");
+        req.setRawHeader("User-Agent","Across-Sailfish");
         auto reply=net.get(req);
         QTimer::singleShot(45000,reply,[reply]{if(reply->isRunning())reply->abort();});
         connect(reply,&QNetworkReply::finished,this,[this,reply]{
@@ -162,7 +162,7 @@ public:
     Q_INVOKABLE void removeModel(QString from,QString to,bool both){
         if(loading||!validCode(from)||!validCode(to)||from==to)return;
         bool ok=true,found=false;
-        const QStringList roots={modelRoot(),QDir::homePath()+"/.local/share/harbour-lingua/models"};
+        const QStringList roots={modelRoot(),QDir::homePath()+"/.local/share/harbour-across/models"};
         QStringList seen;
         for(const QString &root:roots){
             if(!QFileInfo(root).isDir()||QFileInfo(root).isSymLink())continue;
@@ -234,9 +234,9 @@ public:
         return QFileInfo::exists(modelRoot()+"/"+from+"_"+to+cfg)
             || QFileInfo::exists(modelRoot()+"/"+from+to+cfg)
             || QFileInfo::exists(modelRoot()+"/"+from+to+".student.tiny11"+cfg)
-            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-lingua/models/"+from+"_"+to+cfg)
-            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-lingua/models/"+from+to+cfg)
-            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-lingua/models/"+from+to+".student.tiny11"+cfg);
+            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-across/models/"+from+"_"+to+cfg)
+            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-across/models/"+from+to+cfg)
+            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-across/models/"+from+to+".student.tiny11"+cfg);
     }
     Q_INVOKABLE void downloadPair(QString from,QString to){
         if(loading||from==to||!validCode(from)||!validCode(to))return;
@@ -299,7 +299,7 @@ private:
         auto bad=std::make_shared<bool>(false);
         QNetworkRequest req{QUrl(url)};
         req.setAttribute(QNetworkRequest::FollowRedirectsAttribute,true);
-        req.setRawHeader("User-Agent","Lingua-Sailfish");
+        req.setRawHeader("User-Agent","Across-Sailfish");
         auto reply=net.get(req);
         message=tr("Downloading universal pack from GitHub");received=0;expected=size;fraction=0;emit changed();
         connect(reply,&QNetworkReply::readyRead,this,[reply,file,bad,size]{

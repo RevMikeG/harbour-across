@@ -248,7 +248,7 @@ private:
         QNetworkRequest req(url);
 
         req.setRawHeader(
-            "User-Agent","Lingua-Sailfish/0.3.0"
+            "User-Agent","Across-Sailfish/0.3.0"
         );
 
         reply=network.get(req);

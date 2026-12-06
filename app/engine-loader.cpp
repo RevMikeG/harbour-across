@@ -11,7 +11,7 @@ Translate translateFn = nullptr;
 Reset resetFn = nullptr;
 void load() {
     if (translateFn) return;
-    auto candidate = std::unique_ptr<QLibrary>(new QLibrary("/usr/share/harbour-lingua/lib/liblingua-engine.so"));
+    auto candidate = std::unique_ptr<QLibrary>(new QLibrary("/usr/share/harbour-across/lib/libacross-engine.so"));
     if (!candidate->load()) throw std::runtime_error(candidate->errorString().toStdString());
     auto translate = reinterpret_cast<Translate>(candidate->resolve("lingua_engine_translate"));
     auto reset = reinterpret_cast<Reset>(candidate->resolve("lingua_engine_reset"));
@@ -20,7 +20,7 @@ void load() {
     library = std::move(candidate);
     translateFn = translate;
     resetFn = reset;
-    qInfo("Lingua: private engine loaded");
+    qInfo("Across: private engine loaded");
 }
 }
 std::string linguaTranslate(const std::string &config, const std::string &text) {
@@ -40,7 +40,7 @@ Reset ctReset=nullptr;
 }
 std::string linguaCt2Translate(const std::string &path,const std::string &from,const std::string &to,const std::string &text){
     if(!ctTranslate){
-        auto lib=std::unique_ptr<QLibrary>(new QLibrary("/usr/share/harbour-lingua/lib/liblingua-ct2.so"));
+        auto lib=std::unique_ptr<QLibrary>(new QLibrary("/usr/share/harbour-across/lib/libacross-ct2.so"));
         lib->setLoadHints(QLibrary::PreventUnloadHint);
         if(!lib->load())throw std::runtime_error(lib->errorString().toStdString());
         auto translate=reinterpret_cast<CtTranslate>(lib->resolve("lingua_ct2_translate"));

@@ -137,9 +137,13 @@ Page {
                 onTextChanged: page.resetResult()
             }
             Row {
-                anchors.horizontalCenter: parent.horizontalCenter
+                id: sourceActions
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
                 spacing: Theme.paddingSmall
+                property real actionWidth: (width - 3*spacing)/4
                 IconButton {
+                    width: sourceActions.actionWidth
                     icon.source: speech.busy ? "image://theme/icon-m-cancel" : Qt.resolvedUrl("../icons/microphone.svg")
                     enabled: !translator.busy && !ocr.busy && !tts.busy && !voiceModels.busy
                     Accessible.name: speech.recording ? qsTr("Stop recording") : speech.busy ? qsTr("Cancel recognition") : qsTr("Record speech")
@@ -166,6 +170,7 @@ Page {
 
                 }
                 IconButton {
+                    width: sourceActions.actionWidth
                     icon.source: tts.busy && page.speakingSide === "source" ? "image://theme/icon-m-cancel" : Qt.resolvedUrl("../icons/speaker.svg")
                     Accessible.name: qsTr("Listen to original")
                     enabled: (tts.busy && page.speakingSide === "source") || (!page.working && !ocr.busy && source.text.trim().length > 0)
@@ -174,8 +179,20 @@ Page {
                         else { page.speakingSide="source"; page.listen(source.text,page.fromCode) }
                     }
                 }
-                Button { text: qsTr("Paste"); enabled: !page.working; onClicked: source.text=Clipboard.text }
-                Button { text: qsTr("Clear"); enabled: !page.working; onClicked: source.text="" }
+                IconButton {
+                    width: sourceActions.actionWidth
+                    icon.source: "image://theme/icon-m-clipboard"
+                    Accessible.name: qsTr("Paste")
+                    enabled: !page.working
+                    onClicked: source.text=Clipboard.text
+                }
+                IconButton {
+                    width: sourceActions.actionWidth
+                    icon.source: "image://theme/icon-m-clear"
+                    Accessible.name: qsTr("Clear original text")
+                    enabled: !page.working && source.text.length>0
+                    onClicked: source.text=""
+                }
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter

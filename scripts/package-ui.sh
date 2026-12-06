@@ -61,6 +61,16 @@ install -Dm644 \
   "$root/.build/sherpa-onnx/LICENSE" \
   "$stage/$name/licenses/sherpa-onnx/LICENSE"
 
+# Preserve notices from fetched speech dependencies, including transitive licences.
+for dep in "$root/.build/sherpa-aarch64/_deps/"*-src; do
+  test -d "$dep"
+  while IFS= read -r -d '' f; do
+    rel="${f#"$dep"/}"
+    install -Dm644 "$f" "$stage/$name/licenses/sherpa-deps/$(basename "$dep")/$rel"
+  done < <(find "$dep" -type f \( -iname 'license*' -o -iname 'copying*' -o -iname 'notice*' -o -iname 'copyright*' -o -iname 'thirdpartynotices*' -o -iname 'authors*' \) -not -path '*/.git/*' -print0)
+done
+
+
 
 install -Dm755 \
   "$root/.build/whisper-private/liblingua-whisper.so" \

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import json
 import re
 import subprocess
@@ -7,6 +8,35 @@ from pathlib import Path
 from collections import Counter
 
 root = Path(__file__).resolve().parent.parent
+
+parser = argparse.ArgumentParser(
+    description="Generate the Across voice catalogue"
+)
+parser.add_argument(
+    "--development",
+    action="store_true",
+    help="Include unapproved voices for internal testing"
+)
+args = parser.parse_args()
+
+approval_path = root / "licensing" / "voice-approvals.json"
+
+approvals = {}
+
+if not args.development:
+    manifest = json.loads(approval_path.read_text())
+
+    if manifest.get("schema") != 1:
+        raise SystemExit("Unsupported approval manifest schema")
+
+    for entry in manifest["voices"]:
+        if entry["id"] in approvals:
+            raise SystemExit(
+                f"Duplicate approval entry: {entry['id']}"
+            )
+        approvals[entry["id"]] = entry
+
+
 
 repo = "k2-fsa/sherpa-onnx"
 
@@ -88,7 +118,50 @@ voices.sort(
     )
 )
 
-assert voices, "No verified voices found"
+assert voices, "No checksum-bearing voices found"
+
+if not args.development:
+    approved_voices = []
+
+    for voice in voices:
+        approval = approvals.get(voice["id"])
+
+        if not approval or approval.get("approved") is not True:
+            continue
+
+        if approval.get("verified_archive_sha256") != voice["sha256"]:
+            raise SystemExit(
+                f"Approved archive checksum changed: {voice['id']}"
+            )
+
+        for field in ("model_license", "source_revision"):
+            if not approval.get(field):
+                raise SystemExit(
+                    f"Missing {field}: {voice['id']}"
+                )
+
+        if approval.get("attribution_reviewed") is not True:
+            raise SystemExit(
+                f"Attribution not reviewed: {voice['id']}"
+            )
+
+        voice["license"] = approval["model_license"]
+        voice["source_revision"] = approval["source_revision"]
+        voice["attribution"] = approval.get("attribution", [])
+
+        approved_voices.append(voice)
+
+    voices = approved_voices
+
+    if not voices:
+        raise SystemExit(
+            "RELEASE BLOCKED: No approved voices. "
+            "Existing catalogue has not been changed."
+        )
+else:
+    print("WARNING: Internal development catalogue")
+    print("Contains voices not cleared for public release")
+
 
 destination = root / "assets" / "tts-voices.json"
 destination.parent.mkdir(parents=True, exist_ok=True)
@@ -96,13 +169,16 @@ destination.parent.mkdir(parents=True, exist_ok=True)
 destination.write_text(
     json.dumps({
         "schema": 1,
+        "distribution": (
+            "development" if args.development else "release"
+        ),
         "voices": voices
     }, indent=2, ensure_ascii=False) + "\n"
 )
 
 print("VOICE CATALOGUE")
 print("===============")
-print("Verified voices:", len(voices))
+print("Included voices:", len(voices))
 print("Languages:", len(set(v["language"] for v in voices)))
 print("Locales:", len(set(v["locale"] for v in voices)))
 

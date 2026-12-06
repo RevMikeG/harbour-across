@@ -2,6 +2,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root="$PWD"
+
+if [[ "${ACROSS_DEVELOPMENT_BUILD:-0}" == 1 ]]; then
+    echo "WARNING: INTERNAL DEVELOPMENT BUILD"
+    echo "Not cleared for public distribution"
+else
+    python3 scripts/validate-release-catalogue.py
+
+    echo "RELEASE BLOCKED: Outstanding source and licensing obligations" >&2
+    exit 1
+fi
+
 sherpa_root="${ACROSS_SHERPA_ROOT:-$root}"
 sherpa_root="$(realpath "$sherpa_root")"
 

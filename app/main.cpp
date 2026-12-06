@@ -7,6 +7,8 @@
 #include "catalogue.h"
 #include "history.h"
 #include "ocr.h"
+#include "speechmodels.h"
+#include "speech.h"
 int main(int argc, char **argv) {
     std::unique_ptr<QGuiApplication> app(SailfishApp::application(argc, argv));
     TranslationHistory history;
@@ -14,11 +16,15 @@ int main(int argc, char **argv) {
     QObject::connect(&translator,&Translator::translated,&history,&TranslationHistory::record);
     Catalogue catalogue;
     Ocr ocr;
+    SpeechModels speechModels;
+    Speech speech(&speechModels);
     std::unique_ptr<QQuickView> view(SailfishApp::createView());
     view->rootContext()->setContextProperty("translator", &translator);
     view->rootContext()->setContextProperty("catalogue", &catalogue);
     view->rootContext()->setContextProperty("historyStore", &history);
     view->rootContext()->setContextProperty("ocr", &ocr);
+    view->rootContext()->setContextProperty("speech", &speech);
+    view->rootContext()->setContextProperty("speechModels", &speechModels);
     view->setSource(SailfishApp::pathTo("qml/harbour-lingua.qml"));
     view->show();
     return app->exec();

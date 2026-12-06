@@ -1,6 +1,6 @@
 TEMPLATE = app
 TARGET = harbour-lingua
-QT += quick qml gui network concurrent
+QT += quick qml gui network concurrent multimedia
 CONFIG += c++11 sailfishapp
 SOURCES += main.cpp engine-loader.cpp
 HEADERS += translator.h engine.h catalogue.h
@@ -18,3 +18,7 @@ HEADERS += history.h
 HEADERS += ocr.h
 
 PRE_TARGETDEPS += $$PRIVATE_DEPS/lib/libarchive.a $$PRIVATE_DEPS/lib/libzstd.a $$PRIVATE_DEPS/lib/libz.a
+
+HEADERS += speech.h
+
+HEADERS += speechmodels.h speech-model-info.h

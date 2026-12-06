@@ -26,7 +26,7 @@ if [[ -s harbour-lingua ]] && readelf -d harbour-lingua | grep -F "libarchive.so
 fi
 make -j2
 cd "$root"
-name=harbour-lingua-0.2.0
+name=harbour-lingua-0.3.0
 stage="$root/.build/package-ui"
 top="$root/.build/rpmbuild-ui"
 rm -rf "$stage/$name"
@@ -46,6 +46,16 @@ done
 # zlib's licence is also embedded in the public header.
 install -Dm644 "$root/.build/harbour-src/zlib/zlib.h" "$stage/$name/licenses/harbour-src/zlib/zlib.h"
 cp -a qml icons harbour-lingua.desktop "$stage/$name/"
+install -Dm755 \
+  "$root/.build/whisper-private/liblingua-whisper.so" \
+  "$stage/$name/liblingua-whisper.so"
+
+strip --strip-unneeded "$stage/$name/liblingua-whisper.so"
+
+install -Dm644 \
+  "$root/.build/whisper.cpp/LICENSE" \
+  "$stage/$name/licenses/whisper/LICENSE"
+
 install -m644 "$root/.build/ocr-checksums/sha256.txt" "$stage/$name/ocr-sha256.txt"
 # Raster launcher assets are generated from the checked-in design before packaging.
 for size in 86 108 128 172; do

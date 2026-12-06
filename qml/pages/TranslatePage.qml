@@ -2,6 +2,21 @@ import QtQuick 2.6
 import Sailfish.Silica 1.0
 Page {
     id: page
+
+    property bool working: translator.busy || speech.busy
+
+    Connections {
+        target: speech
+        onRecognised: {
+            source.text = text
+        }
+    }
+
+    onStatusChanged: {
+        if (status !== PageStatus.Active && speech.recording)
+            speech.cancel()
+    }
+
     property string fromCode: catalogue.savedLanguage("from","en")
     property string toCode: catalogue.savedLanguage("to","de")
     property bool modelReady: { var revision=catalogue.revision; return translator.available(fromCode,toCode) }
@@ -24,12 +39,22 @@ Page {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
-            MenuItem { text: qsTr("History and favourites"); enabled: !translator.busy; onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"),{restoreEntry:function(entry){page.choose(entry.from,entry.to);source.text=entry.source;translator.restore(entry.target,entry.engine)}}) }
+
+            MenuItem {
+                text: qsTr("Speech recognition models")
+                enabled: !page.working
+
+                onClicked: pageStack.push(
+                    Qt.resolvedUrl("SpeechModelsPage.qml")
+                )
+            }
+
+            MenuItem { text: qsTr("History and favourites"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"),{restoreEntry:function(entry){page.choose(entry.from,entry.to);source.text=entry.source;translator.restore(entry.target,entry.engine)}}) }
             MenuItem { text: qsTr("About Lingua"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
-            MenuItem { text: qsTr("Settings"); enabled: !translator.busy; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml")) }
+            MenuItem { text: qsTr("Settings"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml")) }
             MenuItem { text: qsTr("Manage languages"); onClicked: pageStack.push(Qt.resolvedUrl("ManageLanguagesPage.qml")) }
-            MenuItem { text: qsTr("Translate from image"); enabled: !translator.busy&&!ocr.busy; onClicked: {translator.unload();pageStack.push(Qt.resolvedUrl("ImageTranslatePage.qml"),{originalLanguage:page.fromCode,useText:function(text,code){page.choose(code,page.toCode);source.text=text}})} }
-            MenuItem { text: qsTr("Clear translation"); enabled: !translator.busy; onClicked: { source.text=""; translator.clear() } }
+            MenuItem { text: qsTr("Translate from image"); enabled: !page.working&&!ocr.busy; onClicked: {translator.unload();pageStack.push(Qt.resolvedUrl("ImageTranslatePage.qml"),{originalLanguage:page.fromCode,useText:function(text,code){page.choose(code,page.toCode);source.text=text}})} }
+            MenuItem { text: qsTr("Clear translation"); enabled: !page.working; onClicked: { source.text=""; translator.clear() } }
         }
         Column {
             id: content
@@ -40,13 +65,13 @@ Page {
                 width: parent.width
                 label: qsTr("From")
                 value: catalogue.languageName(page.fromCode)
-                enabled: !translator.busy
+                enabled: !page.working
                 onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.fromCode, callback: function(code){page.choose(code,page.toCode)}})
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "⇄"
-                enabled: !translator.busy
+                enabled: !page.working
                 onClicked: {
                     var old=page.fromCode
                     var translated=translator.result
@@ -58,35 +83,86 @@ Page {
                 width: parent.width
                 label: qsTr("To")
                 value: catalogue.languageName(page.toCode)
-                enabled: !translator.busy
+                enabled: !page.working
                 onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.toCode, choices: page.usablePartners(page.fromCode,false), callback: function(code){page.choose(page.fromCode,code)}})
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Download language packs")
                 visible: !page.modelReady
-                enabled: !translator.busy
+                enabled: !page.working
                 onClicked: pageStack.push(Qt.resolvedUrl("ModelsPage.qml"))
             }
             SectionHeader { text: qsTr("Original text") }
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                text: speech.recording
+                    ? qsTr("Stop recording")
+                    : speech.busy
+                        ? qsTr("Cancel recognition")
+                        : qsTr("Speak")
+
+                enabled: !translator.busy && !ocr.busy
+
+                onClicked: {
+                    source.focus = false
+
+                    if (speech.recording) {
+                        speech.stopRecording()
+                    } else if (speech.busy) {
+                        speech.cancel()
+                    } else {
+                        if (!speechModels.supports(page.fromCode)) {
+                            speech.startRecording(page.fromCode)
+                        } else if (!speechModels.ready()) {
+                            pageStack.push(
+                                Qt.resolvedUrl("SpeechModelsPage.qml")
+                            )
+                        } else {
+                            translator.unload()
+                            speech.startRecording(page.fromCode)
+                        }
+                    }
+                }
+            }
+
+            BusyIndicator {
+                anchors.horizontalCenter: parent.horizontalCenter
+                running: speech.busy && !speech.recording
+                visible: running
+                size: BusyIndicatorSize.Medium
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.secondaryColor
+                visible: speech.status.length > 0
+                text: speech.status
+            }
+
             TextArea {
                 id: source
                 width: parent.width
                 placeholderText: qsTr("Enter text to translate")
                 label: qsTr("Original text")
-                enabled: !translator.busy
+                enabled: !page.working
                 onTextChanged: page.resetResult()
             }
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: Theme.paddingMedium
-                Button { text: qsTr("Paste"); enabled: !translator.busy; onClicked: source.text=Clipboard.text }
-                Button { text: qsTr("Clear"); enabled: !translator.busy; onClicked: source.text="" }
+                Button { text: qsTr("Paste"); enabled: !page.working; onClicked: source.text=Clipboard.text }
+                Button { text: qsTr("Clear"); enabled: !page.working; onClicked: source.text="" }
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: translator.busy ? qsTr("Cancel") : qsTr("Translate")
-                enabled: translator.busy || (page.modelReady && source.text.trim().length>0)
+                enabled: !speech.busy && (translator.busy || (page.modelReady && source.text.trim().length>0))
                 onClicked: { if(translator.busy) translator.cancel(); else { source.focus=false; translator.translate(source.text,page.fromCode,page.toCode) } }
             }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: translator.busy; visible: running; size: BusyIndicatorSize.Medium }
@@ -103,13 +179,13 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Copy translation")
-                enabled: translator.result.length>0 && !translator.busy
+                enabled: translator.result.length>0 && !page.working
                 onClicked: Clipboard.text=translator.result
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: translator.result.length>0
-                enabled: !translator.busy
+                enabled: !page.working
                 text: {var revision=historyStore.revision;return historyStore.isFavourite(source.text,translator.result,page.fromCode,page.toCode)?qsTr("Remove from favourites"):qsTr("Add to favourites")}
                 onClicked: historyStore.toggleCurrent(source.text,translator.result,page.fromCode,page.toCode,translator.resultEngine)
             }

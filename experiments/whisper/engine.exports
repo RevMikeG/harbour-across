@@ -1,0 +1,8 @@
+{
+    global:
+        lingua_whisper_transcribe;
+        lingua_whisper_prepare;
+        lingua_whisper_cancel;
+    local:
+        *;
+};

@@ -6,7 +6,16 @@ test "$(gcc -dumpmachine)" = aarch64-meego-linux-gnu
 test -f .build/sherpa-onnx/CMakeLists.txt
 build=.build/sherpa-aarch64
 if [[ -e "$build/liblingua-tts.so" ]]; then echo "Refusing to overwrite existing TTS binary" >&2; exit 1; fi
-# First configuration fetches dependencies; it may fail until Eigen is patched.
+# Install a configure-time hook immediately after FetchContent populates Eigen.
+# This runs before add_subdirectory, including on a genuinely fresh build.
+recipe=.build/sherpa-onnx/cmake/eigen.cmake
+marker='# Lingua: patch Eigen before configuration'
+if ! grep -Fq "$marker" "$recipe"; then
+  test "$(grep -Fc '  add_subdirectory(' "$recipe")" = 1
+  awk '/^  add_subdirectory\(/ {print "  # Lingua: patch Eigen before configuration"; print "  include(\"\${CMAKE_CURRENT_LIST_DIR}/../../../patches/speech/apply-eigen.cmake\")"} {print}' "$recipe" > "$recipe.tmp"
+  mv "$recipe.tmp" "$recipe"
+fi
+
 configure() {
   cmake -S .build/sherpa-onnx -B "$build" -G Ninja \
     -DBUILD_SHARED_LIBS=OFF \
@@ -26,13 +35,10 @@ apply_dep() {
   if patch --dry-run -R -d "$src" -p1 < "$patchfile" >/dev/null 2>&1; then return 0; fi
   patch -d "$src" -p1 < "$patchfile"
 }
-# Retry configuration only when a newly fetched dependency can be patched.
-for attempt in 1 2 3; do
-  if configure; then break; fi
-  apply_dep eigen
-  apply_dep kissfft
-  if [[ "$attempt" == 3 ]]; then exit 1; fi
-done
+# Existing partially downloaded sources are patched before retrying.
+apply_dep eigen
+apply_dep kissfft
+configure
 test -d "$build/_deps/eigen-src"
 test -d "$build/_deps/kissfft-src"
 apply_dep eigen

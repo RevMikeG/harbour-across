@@ -1,0 +1,15 @@
+# Included in download_eigen after population and before add_subdirectory.
+set(_lingua_patch "${CMAKE_CURRENT_LIST_DIR}/eigen.patch")
+file(READ "${eigen_SOURCE_DIR}/CMakeLists.txt" _lingua_eigen)
+if(_lingua_eigen MATCHES "execute_process\\(COMMAND git ls-remote -q")
+  execute_process(COMMAND patch --batch -p1 -i "${_lingua_patch}"
+    WORKING_DIRECTORY "${eigen_SOURCE_DIR}" RESULT_VARIABLE _lingua_rc)
+  if(NOT _lingua_rc EQUAL 0)
+    message(FATAL_ERROR "Lingua Eigen patch failed")
+  endif()
+endif()
+file(READ "${eigen_SOURCE_DIR}/CMakeLists.txt" _lingua_eigen)
+if(NOT _lingua_eigen MATCHES "set\\(EIGEN_GIT_OUTPUT \"\"\\)")
+  message(FATAL_ERROR "Lingua Eigen patch not present")
+endif()
+message(STATUS "Lingua: Eigen SDK patch verified")

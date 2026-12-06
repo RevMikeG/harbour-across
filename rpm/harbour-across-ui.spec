@@ -1,8 +1,8 @@
 Name: harbour-across
 Version: 0.3.0
-Release: 8
+Release: 9
 Summary: Native offline translator for Sailfish OS
-License: MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
+License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-lingua
 Source0: %{name}-%{version}.tar.gz
 ExclusiveArch: aarch64
@@ -12,7 +12,9 @@ Requires: qt5-qtdeclarative-import-multimedia
 %global __provides_exclude_from ^%{_datadir}/%{name}/lib/.*\\.so$
 
 %description
-Native offline text, image and speech translator using Bergamot, CTranslate2, Tesseract, Whisper and Sherpa-ONNX. Models are installed separately.
+Native offline text, image and speech translator for Sailfish OS.
+Uses Bergamot, CTranslate2, Tesseract, Whisper and Sherpa-ONNX.
+Translation and speech models are installed separately.
 
 %prep
 %setup -q
@@ -38,3 +40,10 @@ cp -a qml licenses ocr-sha256.txt tts-voices.json %{buildroot}%{_datadir}/%{name
 %{_datadir}/applications/harbour-across.desktop
 %{_datadir}/icons/hicolor/*/apps/harbour-across.png
 %{_datadir}/%{name}/
+
+%changelog
+* Sun Dec 06 2026 Mike Green - 0.3.0-9
+- Internal Alpha 9 release engineering.
+- Update provisional licensing metadata.
+- Improve third-party licensing documentation.
+- No intended changes to application functionality.

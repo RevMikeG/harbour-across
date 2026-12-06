@@ -2,6 +2,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root="$PWD"
+sherpa_root="${ACROSS_SHERPA_ROOT:-$root}"
+sherpa_root="$(realpath "$sherpa_root")"
+
+test -s "$sherpa_root/.build/sherpa-aarch64/liblingua-tts.so"
+test -s "$sherpa_root/.build/sherpa-onnx/LICENSE"
+
+echo "Sherpa build source: $sherpa_root"
+sha256sum "$sherpa_root/.build/sherpa-aarch64/liblingua-tts.so"
+
 test "$(gcc -dumpmachine)" = aarch64-meego-linux-gnu
 enginebuild="$root/.build/sailfish-aarch64"
 bash scripts/build-harbour-deps.sh
@@ -54,15 +63,15 @@ install -Dm644 assets/tts-voices.json \
 
 # Private neural TTS engine
 install -Dm755 \
-  "$root/.build/sherpa-aarch64/liblingua-tts.so" \
+  "$sherpa_root/.build/sherpa-aarch64/liblingua-tts.so" \
   "$stage/$name/libacross-tts.so"
 
 install -Dm644 \
-  "$root/.build/sherpa-onnx/LICENSE" \
+  "$sherpa_root/.build/sherpa-onnx/LICENSE" \
   "$stage/$name/licenses/sherpa-onnx/LICENSE"
 
 # Preserve notices from fetched speech dependencies, including transitive licences.
-for dep in "$root/.build/sherpa-aarch64/_deps/"*-src; do
+for dep in "$sherpa_root/.build/sherpa-aarch64/_deps/"*-src; do
   test -d "$dep"
   while IFS= read -r -d '' f; do
     rel="${f#"$dep"/}"

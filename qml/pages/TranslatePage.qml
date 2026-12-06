@@ -3,6 +3,7 @@ import Sailfish.Silica 1.0
 Page {
     id: page
 
+    property string speakingSide: ""
     property bool working: translator.busy || speech.busy || tts.busy || voiceModels.busy
 
     function listen(text, code) {
@@ -67,7 +68,7 @@ Page {
             MenuItem { text: qsTr("History and favourites"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"),{restoreEntry:function(entry){page.choose(entry.from,entry.to);source.text=entry.source;translator.restore(entry.target,entry.engine)}}) }
             MenuItem { text: qsTr("About Lingua"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
             MenuItem { text: qsTr("Settings"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml")) }
-            MenuItem { text: qsTr("Manage languages"); onClicked: pageStack.push(Qt.resolvedUrl("ManageLanguagesPage.qml")) }
+            MenuItem { text: qsTr("Manage languages"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("ManageLanguagesPage.qml")) }
             MenuItem { text: qsTr("Translate from image"); enabled: !page.working&&!ocr.busy; onClicked: {translator.unload();pageStack.push(Qt.resolvedUrl("ImageTranslatePage.qml"),{originalLanguage:page.fromCode,useText:function(text,code){page.choose(code,page.toCode);source.text=text}})} }
             MenuItem { text: qsTr("Clear translation"); enabled: !page.working; onClicked: { source.text=""; translator.clear() } }
         }
@@ -110,17 +111,38 @@ Page {
             }
             SectionHeader { text: qsTr("Original text") }
 
-            Button {
+            BusyIndicator {
                 anchors.horizontalCenter: parent.horizontalCenter
+                running: speech.busy && !speech.recording
+                visible: running
+                size: BusyIndicatorSize.Medium
+            }
 
-                text: speech.recording
-                    ? qsTr("Stop recording")
-                    : speech.busy
-                        ? qsTr("Cancel recognition")
-                        : qsTr("Speak")
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.secondaryColor
+                visible: speech.status.length > 0 && (speech.busy || speech.status !== "Ready")
+                text: speech.status
+            }
 
-                enabled: !translator.busy && !ocr.busy && !tts.busy && !voiceModels.busy
-
+            TextArea {
+                id: source
+                width: parent.width
+                placeholderText: qsTr("Enter text to translate")
+                label: qsTr("Original text")
+                enabled: !page.working
+                onTextChanged: page.resetResult()
+            }
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: Theme.paddingSmall
+                IconButton {
+                    icon.source: speech.busy ? "image://theme/icon-m-cancel" : Qt.resolvedUrl("../icons/microphone.svg")
+                    enabled: !translator.busy && !ocr.busy && !tts.busy && !voiceModels.busy
+                    Accessible.name: speech.recording ? qsTr("Stop recording") : speech.busy ? qsTr("Cancel recognition") : qsTr("Record speech")
                 onClicked: {
                     source.focus = false
 
@@ -141,36 +163,17 @@ Page {
                         }
                     }
                 }
-            }
 
-            BusyIndicator {
-                anchors.horizontalCenter: parent.horizontalCenter
-                running: speech.busy && !speech.recording
-                visible: running
-                size: BusyIndicatorSize.Medium
-            }
-
-            Label {
-                x: Theme.horizontalPageMargin
-                width: parent.width - 2*x
-                wrapMode: Text.Wrap
-                font.pixelSize: Theme.fontSizeSmall
-                color: Theme.secondaryColor
-                visible: speech.status.length > 0
-                text: speech.status
-            }
-
-            TextArea {
-                id: source
-                width: parent.width
-                placeholderText: qsTr("Enter text to translate")
-                label: qsTr("Original text")
-                enabled: !page.working
-                onTextChanged: page.resetResult()
-            }
-            Row {
-                anchors.horizontalCenter: parent.horizontalCenter
-                spacing: Theme.paddingMedium
+                }
+                IconButton {
+                    icon.source: tts.busy && page.speakingSide === "source" ? "image://theme/icon-m-cancel" : Qt.resolvedUrl("../icons/speaker.svg")
+                    Accessible.name: qsTr("Listen to original")
+                    enabled: (tts.busy && page.speakingSide === "source") || (!page.working && !ocr.busy && source.text.trim().length > 0)
+                    onClicked: {
+                        if (tts.busy) tts.cancel()
+                        else { page.speakingSide="source"; page.listen(source.text,page.fromCode) }
+                    }
+                }
                 Button { text: qsTr("Paste"); enabled: !page.working; onClicked: source.text=Clipboard.text }
                 Button { text: qsTr("Clear"); enabled: !page.working; onClicked: source.text="" }
             }
@@ -184,13 +187,7 @@ Page {
             ProgressBar { width: parent.width; minimumValue: 0; maximumValue: 1; value: translator.progress; visible: translator.busy && translator.progress>0 }
 
 
-            Button {
-                anchors.horizontalCenter: parent.horizontalCenter
 
-                enabled: !page.working && !ocr.busy && source.text.trim().length > 0
-                text: qsTr("Listen to original")
-                onClicked: page.listen(source.text, page.fromCode)
-            }
 
             SectionHeader { text: qsTr("Translation") }
             Label {
@@ -203,12 +200,24 @@ Page {
             }
 
 
-            Button {
+            Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-
-                enabled: !page.working && !ocr.busy && translator.result.length > 0
-                text: qsTr("Listen to translation")
-                onClicked: page.listen(translator.result, page.toCode)
+                spacing: Theme.paddingMedium
+                IconButton {
+                    icon.source: tts.busy && page.speakingSide === "target" ? "image://theme/icon-m-cancel" : Qt.resolvedUrl("../icons/speaker.svg")
+                    Accessible.name: qsTr("Listen to translation")
+                    enabled: (tts.busy && page.speakingSide === "target") || (!page.working && !ocr.busy && translator.result.length > 0)
+                    onClicked: {
+                        if (tts.busy) tts.cancel()
+                        else { page.speakingSide="target"; page.listen(translator.result,page.toCode) }
+                    }
+                }
+                IconButton {
+                    icon.source: "image://theme/icon-m-clipboard"
+                    Accessible.name: qsTr("Copy translation")
+                    enabled: translator.result.length>0 && !page.working
+                    onClicked: Clipboard.text=translator.result
+                }
             }
 
             BusyIndicator {
@@ -218,38 +227,7 @@ Page {
                 size: BusyIndicatorSize.Medium
             }
 
-            Button {
-                anchors.horizontalCenter: parent.horizontalCenter
 
-                visible: tts.busy
-
-                text: tts.playing
-                    ? qsTr("Stop playback")
-                    : qsTr("Cancel speech synthesis")
-
-                onClicked: tts.cancel()
-            }
-
-            Slider {
-                width: parent.width
-
-                visible: tts.supports(page.fromCode)
-                         || tts.supports(page.toCode)
-
-                enabled: !page.working
-
-                minimumValue: 0.5
-                maximumValue: 2.0
-                stepSize: 0.1
-
-                value: tts.speed
-
-                label: qsTr("Speaking speed")
-
-                valueText: value.toFixed(1) + "×"
-
-                onReleased: tts.speed = value
-            }
 
             Label {
                 x: Theme.horizontalPageMargin
@@ -264,12 +242,7 @@ Page {
                 text: tts.status
             }
 
-            Button {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: qsTr("Copy translation")
-                enabled: translator.result.length>0 && !page.working
-                onClicked: Clipboard.text=translator.result
-            }
+
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: translator.result.length>0

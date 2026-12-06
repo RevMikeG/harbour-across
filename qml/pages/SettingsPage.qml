@@ -13,6 +13,27 @@ Page {
             TextSwitch { text: qsTr("Prefer universal model"); description: qsTr("Use M2M-100 when both languages are supported; otherwise use a dedicated model."); checked: translator.preferUniversal; enabled: !translator.busy && catalogue.universalInstalled; onCheckedChanged: if(checked!==translator.preferUniversal)translator.preferUniversal=checked }
             SectionHeader { text: qsTr("Image translation") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Manage recognition languages"); onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml")) }
+            SectionHeader { text: qsTr("Speech") }
+            Slider {
+                width: parent.width
+
+                enabled: !tts.busy
+
+                minimumValue: 0.5
+                maximumValue: 2.0
+                stepSize: 0.1
+
+                value: tts.speed
+
+                label: qsTr("Speaking speed")
+
+                valueText: value.toFixed(1) + "×"
+
+                onReleased: tts.speed = value
+            }
+
+            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Manage voices"); enabled: !tts.busy; onClicked: pageStack.push(Qt.resolvedUrl("VoiceModelsPage.qml")) }
+            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Recognition models"); enabled: !speech.busy; onClicked: pageStack.push(Qt.resolvedUrl("SpeechModelsPage.qml")) }
             SectionHeader { text: qsTr("Privacy and history") }
             TextSwitch { text: qsTr("Save translation history"); description: qsTr("Keep the last 200 ordinary translations on this device. Off by default."); checked: historyStore.enabled; onCheckedChanged: if(checked!==historyStore.enabled)historyStore.enabled=checked }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Clear history, keep favourites"); onClicked: remorse.execute(qsTr("Clearing history"),function(){historyStore.clearHistory(false)}) }

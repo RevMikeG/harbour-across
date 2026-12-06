@@ -6,13 +6,16 @@ Page {
     property string language: ""
     property string activeVoice: ""
     property string query: ""
+    property bool installedOnly: false
     function filtered() {
+        var revision = voiceModels.revision
         var all = voiceModels.available(language)
         var result = []
         var needle = query.toLowerCase().trim()
         for (var i=0; i<all.length; ++i) {
             var v=all[i]
             var label=voiceModels.localeName(v.locale)
+            if (installedOnly && !voiceModels.installed(v.id)) continue
             if (!needle || (label+" "+v.name+" "+v.quality).toLowerCase().indexOf(needle)>=0)
                 result.push(v)
         }
@@ -41,6 +44,11 @@ Page {
                 enabled: !voiceModels.busy
                 onClicked: page.language=""
             }
+            TextSwitch {
+                text: qsTr("Installed voices only")
+                checked: page.installedOnly
+                onCheckedChanged: page.installedOnly=checked
+            }
             SearchField {
                 width: parent.width
                 placeholderText: qsTr("Search voices")
@@ -60,6 +68,10 @@ Page {
                 visible: page.language !== "" && !voiceModels.supports(page.language)
                 text: qsTr("No neural voices are available for this language.")
             }
+        }
+        ViewPlaceholder {
+            enabled: !voiceModels.busy && page.filtered().length===0
+            text: page.installedOnly ? qsTr("No installed voices match") : qsTr("No matching voices")
         }
         delegate: ListItem {
             id: item

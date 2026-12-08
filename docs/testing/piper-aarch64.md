@@ -46,3 +46,28 @@ generate speech without network connectivity.
 - Portable and reproducible build scripts
 - Dependency licensing and corresponding source
 - Individual voice distribution approval
+
+## Jolla performance benchmarks
+
+All four voices generated valid 22050 Hz audio.
+
+| Voice | Load (s) | Synthesis (s) | Audio (s) | RTF |
+|---|---:|---:|---:|---:|
+| Thorsten Medium | 1.04861 | 0.471461 | 4.72526 | 0.0997745 |
+| Cori High | 2.17669 | 2.82069 | 5.01551 | 0.562393 |
+| Cori Medium | 1.04105 | 0.327904 | 3.2624 | 0.10051 |
+| SIWIS Medium | 1.05876 | 0.526656 | 5.43347 | 0.096928 |
+
+Medium-quality models achieve approximately
+10 times real-time synthesis speed.
+
+High-quality Cori achieves approximately
+1.78 times real-time synthesis speed.
+
+These are standalone cold-start measurements.
+Warm-cache performance, peak memory usage,
+battery consumption and sustained performance
+remain to be measured.
+
+A controlled comparison with Sherpa has not
+yet been conducted.

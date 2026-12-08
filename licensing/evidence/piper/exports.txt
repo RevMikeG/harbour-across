@@ -1,0 +1,7 @@
+00000000000d9ad0 T piper_create
+00000000000d6690 T piper_create_with_options
+00000000000d01d0 T piper_default_synthesize_options
+00000000000cfbe0 T piper_free
+00000000000d2c20 T piper_synthesize_next
+00000000000d3e80 T piper_synthesize_start
+00000000000d0240 T piper_version

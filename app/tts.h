@@ -58,6 +58,21 @@ public:
         connect(&watcher,
                 &QFutureWatcher<QVariantMap>::finished,
                 this,&Tts::finished);
+
+        connect(
+            voiceModels,
+            &VoiceModels::inventoryChanged,
+            this,
+            [this]() {
+                if(generating) {
+                    cacheInvalidationPending=true;
+                    return;
+                }
+
+                if(cacheClearFn)
+                    cacheClearFn();
+            }
+        );
     }
 
     ~Tts() {
@@ -67,6 +82,10 @@ public:
             cancelFn();
 
         watcher.waitForFinished();
+
+        if(cacheClearFn)
+            cacheClearFn();
+
         library.unload();
     }
 
@@ -116,19 +135,24 @@ public:
             return;
         }
 
-        if(!loadEngine())
-            return;
-
         const QString root=voiceModels->activePath(language);
         if(root.isEmpty() || !VoiceInstall::valid(root)) {
             setMessage("No voice installed for this language");
             return;
         }
 
-        const QByteArray model=VoiceInstall::modelPath(root).toUtf8();
+        const QString engine=VoiceInstall::engine(root);
+
+        if(!loadEngine(engine))
+            return;
+
+        const QByteArray model=
+            VoiceInstall::modelPath(root).toUtf8();
 
         const QByteArray tokens=
-            (root+"/tokens.txt").toUtf8();
+            VoiceInstall::engineInputPath(root).toUtf8();
+
+        qInfo() << "Across TTS engine:" << engine;
 
         const QByteArray data=
             VoiceInstall::dataPath(root).toUtf8();
@@ -220,10 +244,40 @@ signals:
     void changed();
 
 private:
-    bool loadEngine() {
-        if(generateFn && freeFn &&
+    bool loadEngine(const QString &engine) {
+        QString path;
+
+        if(engine=="piper-vits") {
+            path="/usr/share/harbour-across/lib/libacross-piper.so";
+        } else if(engine=="sherpa-onnx-vits") {
+            path="/usr/share/harbour-across/lib/libacross-tts.so";
+        } else {
+            setMessage("Unsupported speech engine");
+            return false;
+        }
+
+        if(loadedEngine==engine &&
+           generateFn && freeFn &&
            prepareFn && cancelFn)
             return true;
+
+        if(cacheClearFn)
+            cacheClearFn();
+
+        cacheClearFn=nullptr;
+        generateFn=nullptr;
+        freeFn=nullptr;
+        prepareFn=nullptr;
+        cancelFn=nullptr;
+
+        loadedEngine.clear();
+
+        if(library.isLoaded() && !library.unload()) {
+            setMessage("Cannot unload previous speech engine");
+            return false;
+        }
+
+        library.setFileName(path);
 
         if(!library.load()) {
             setMessage("Cannot load speech engine: "
@@ -261,6 +315,28 @@ private:
             return false;
         }
 
+        if(engine=="piper-vits") {
+            cacheClearFn=reinterpret_cast<ControlFn>(
+                library.resolve("across_piper_clear_cache")
+            );
+
+            if(!cacheClearFn) {
+                generateFn=nullptr;
+                freeFn=nullptr;
+                prepareFn=nullptr;
+                cancelFn=nullptr;
+
+                library.unload();
+
+                setMessage("Piper cache interface is incomplete");
+                return false;
+            }
+        }
+
+        loadedEngine=engine;
+
+        qInfo() << "Across loaded speech engine:" << engine;
+
         return true;
     }
 
@@ -268,6 +344,13 @@ private:
         const QVariantMap result=watcher.result();
 
         generating=false;
+
+        if(cacheInvalidationPending) {
+            cacheInvalidationPending=false;
+
+            if(cacheClearFn)
+                cacheClearFn();
+        }
 
         const int code=result.value("code").toInt();
 
@@ -385,11 +468,15 @@ private:
     FreeFn freeFn=nullptr;
     ControlFn prepareFn=nullptr;
     ControlFn cancelFn=nullptr;
+    ControlFn cacheClearFn=nullptr;
+
+    QString loadedEngine;
 
     QString message;
 
     double rate=1.0;
 
+    bool cacheInvalidationPending=false;
     bool generating=false;
     bool cancelled=false;
 };

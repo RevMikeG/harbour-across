@@ -1558,6 +1558,16 @@
       "name": "Xiao Ya",
       "quality": "medium",
       "size": 60462944
+    },
+    {
+      "language": "en",
+      "region": "GB",
+      "locale": "en_GB",
+      "quality": "medium",
+      "id": "piper-en_GB-cori-medium",
+      "name": "Cori (Native Piper)",
+      "size": 59820387,
+      "engine": "piper-vits"
     }
   ]
 }

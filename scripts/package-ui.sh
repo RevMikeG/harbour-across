@@ -57,6 +57,46 @@ fi
 
 echo "PASS: Shared eSpeak NG data verified"
 
+# Native Piper development engine.
+piper_build="$root/.build/piper-aarch64-local"
+piper_evidence="$root/licensing/evidence/piper"
+piper_data="$piper_build/espeak_ng-install/share/espeak-ng-data"
+
+test -s "$piper_build/libpiper.so"
+test -s "$piper_build/libacross-piper.so"
+test -s "$piper_evidence/libraries.sha256"
+test -s "$piper_evidence/data.sha256"
+test -s "$piper_evidence/notices/piper/COPYING"
+
+(
+    cd "$piper_build"
+    sha256sum --quiet -c "$piper_evidence/libraries.sha256"
+)
+
+if [[ -n "$(find "$piper_data" ! -type f ! -type d -print -quit)" ]]; then
+    echo "Unexpected Piper data file type" >&2
+    exit 1
+fi
+
+(
+    cd "$piper_data"
+
+    sha256sum --quiet -c "$piper_evidence/data.sha256"
+
+    diff -u <(
+        LC_ALL=C sort "$piper_evidence/data.sha256"
+    ) <(
+        find . -type f -print0 |
+        xargs -0 sha256sum |
+        LC_ALL=C sort
+    )
+)
+
+test "$(nm -D --defined-only "$piper_build/libpiper.so" | wc -l)" -eq 7
+
+echo "PASS: Native Piper libraries and data verified"
+
+
 echo "Sherpa build source: $sherpa_root"
 sha256sum "$sherpa_root/.build/sherpa-aarch64/liblingua-tts.so"
 
@@ -143,6 +183,30 @@ install -Dm644 assets/tts-legacy-voices.json \
 
 
 
+
+
+# Native Piper engine and Across adapter.
+install -Dm755 \
+    "$piper_build/libpiper.so" \
+    "$stage/$name/libpiper.so"
+
+install -Dm755 \
+    "$piper_build/libacross-piper.so" \
+    "$stage/$name/libacross-piper.so"
+
+cp -a "$piper_data" \
+    "$stage/$name/piper-espeak-ng-data"
+
+mkdir -p "$stage/$name/licenses/piper"
+
+cp -a "$piper_evidence/notices" \
+    "$stage/$name/licenses/piper/"
+
+for document in libraries.sha256 data.sha256 exports.txt dynamic-dependencies.txt; do
+    install -Dm644 \
+        "$piper_evidence/$document" \
+        "$stage/$name/licenses/piper/$document"
+done
 
 # Private neural TTS engine
 install -Dm755 \

@@ -127,6 +127,144 @@ inline bool validSharedManifest(const QString &root)
             ==sharedDataRevision();
 }
 
+
+inline QString piperDataPath()
+{
+#ifdef ACROSS_TEST_PIPER_DATA_PATH
+    return QString::fromUtf8(
+        ACROSS_TEST_PIPER_DATA_PATH
+    );
+#else
+    return QStringLiteral(
+        "/usr/share/harbour-across/piper-espeak-ng-data"
+    );
+#endif
+}
+
+inline QString piperDataRevision()
+{
+    return QStringLiteral(
+        "212928b394a96e8fd2096616bfd54e17845c48f6"
+    );
+}
+
+inline QString configPath(const QString &root)
+{
+    const QString model=modelPath(root);
+
+    if(model.isEmpty())
+        return QString();
+
+    const QFileInfo config(model+".json");
+
+    if(!config.isFile() || config.isSymLink()
+       || config.size()<=0
+       || config.size()>2097152)
+        return QString();
+
+    return config.absoluteFilePath();
+}
+
+inline bool validPiperConfig(const QString &root)
+{
+    const QString path=configPath(root);
+
+    if(path.isEmpty())
+        return false;
+
+    QFile file(path);
+
+    if(!file.open(QIODevice::ReadOnly))
+        return false;
+
+    QJsonParseError error;
+
+    const auto document=
+        QJsonDocument::fromJson(file.readAll(),&error);
+
+    if(error.error!=QJsonParseError::NoError
+       || !document.isObject())
+        return false;
+
+    const auto config=document.object();
+
+    if(config.value("phoneme_type").toString()
+       !="espeak")
+        return false;
+
+    const auto phonemes=
+        config.value("phoneme_id_map").toObject();
+
+    if(phonemes.isEmpty() || phonemes.size()>4096)
+        return false;
+
+    const auto espeak=
+        config.value("espeak").toObject();
+
+    const QString voice=espeak.value("voice").toString();
+
+    const QRegularExpression safeVoice(
+        "^[A-Za-z0-9_+.-]{1,80}$"
+    );
+
+    if(!safeVoice.match(voice).hasMatch())
+        return false;
+
+    const auto audio=config.value("audio").toObject();
+
+    const int rate=audio.value("sample_rate").toInt();
+
+    if(rate<8000 || rate>192000)
+        return false;
+
+    return true;
+}
+
+inline bool validPiperManifest(const QString &root)
+{
+    const auto manifest=voiceManifest(root);
+
+    const auto phonemization=
+        manifest.value("phonemization").toObject();
+
+    return manifest.value("schema").toInt()==1
+        && manifest.value("id").toString()
+            ==QFileInfo(root).fileName()
+        && manifest.value("engine").toString()
+            =="piper-vits"
+        && phonemization.value("mode").toString()
+            =="piper-shared-espeak-ng"
+        && phonemization.value("source_revision").toString()
+            ==piperDataRevision();
+}
+
+inline QString engine(const QString &root)
+{
+    if(!QFileInfo::exists(root+"/across-voice.json"))
+        return QStringLiteral("sherpa-onnx-vits");
+
+    if(validSharedManifest(root))
+        return QStringLiteral("sherpa-onnx-vits");
+
+    if(validPiperManifest(root))
+        return QStringLiteral("piper-vits");
+
+    return QString();
+}
+
+inline QString engineInputPath(const QString &root)
+{
+    const QString selected=engine(root);
+
+    if(selected=="piper-vits")
+        return configPath(root);
+
+    if(selected=="sherpa-onnx-vits")
+        return root+"/tokens.txt";
+
+    return QString();
+}
+
 inline QString dataPath(const QString &root)
 {
     const QString legacy=root+"/espeak-ng-data";
@@ -137,6 +275,10 @@ inline QString dataPath(const QString &root)
         if(validSharedManifest(root)
            && validEspeakData(shared))
             return shared;
+
+        if(validPiperManifest(root)
+           && validEspeakData(piperDataPath()))
+            return piperDataPath();
 
         return QString();
     }
@@ -157,11 +299,21 @@ inline QString dataPath(const QString &root)
 
 inline bool valid(const QString &root)
 {
-    return QFileInfo(root).isDir()
-        && !modelPath(root).isEmpty()
-        && QFileInfo(modelPath(root)).size()>0
-        && QFileInfo(root+"/tokens.txt").size()>0
-        && !dataPath(root).isEmpty();
+    if(!QFileInfo(root).isDir()
+       || modelPath(root).isEmpty()
+       || QFileInfo(modelPath(root)).size()<=0
+       || dataPath(root).isEmpty())
+        return false;
+
+    const QString selected=engine(root);
+
+    if(selected=="piper-vits")
+        return validPiperConfig(root);
+
+    if(selected=="sherpa-onnx-vits")
+        return QFileInfo(root+"/tokens.txt").size()>0;
+
+    return false;
 }
 
 inline bool verifyManifestFiles(
@@ -171,7 +323,8 @@ inline bool verifyManifestFiles(
     if(!QFileInfo::exists(root+"/across-voice.json"))
         return true; // Legacy voice pack.
 
-    if(!validSharedManifest(root))
+    if(!validSharedManifest(root)
+       && !validPiperManifest(root))
         return false;
 
     const QJsonObject manifest=voiceManifest(root);
@@ -244,11 +397,21 @@ inline bool verifyManifestFiles(
         seen.insert(name);
     }
 
-    if(!seen.contains("tokens.txt")
-       || !seen.contains(QFileInfo(modelPath(root)).fileName())
+    if(!seen.contains(QFileInfo(modelPath(root)).fileName())
        || !seen.contains("MODEL_CARD")
        || !seen.contains("LICENSING.md"))
         return false;
+
+    if(engine(root)=="piper-vits") {
+        if(!validPiperConfig(root)
+           || !seen.contains(
+               QFileInfo(configPath(root)).fileName()
+           ))
+            return false;
+    } else {
+        if(!seen.contains("tokens.txt"))
+            return false;
+    }
 
     QDirIterator iterator(
         root,

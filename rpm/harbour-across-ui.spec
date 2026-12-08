@@ -1,6 +1,6 @@
 Name: harbour-across
 Version: 0.3.0
-Release: 12
+Release: 14
 Summary: Native offline translator for Sailfish OS
 License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-across
@@ -11,9 +11,11 @@ Requires: qt5-qtdeclarative-import-multimedia
 
 %global __provides_exclude_from ^%{_datadir}/%{name}/lib/.*\\.so$
 
+%global __requires_exclude ^libpiper[.]so.*$
+
 %description
 Native offline text, image and speech translator for Sailfish OS.
-Uses Bergamot, CTranslate2, Tesseract, Whisper and Sherpa-ONNX.
+Uses Bergamot, CTranslate2, Tesseract, Whisper, Sherpa-ONNX and Piper.
 Translation and speech models are installed separately.
 
 %prep
@@ -28,12 +30,14 @@ install -Dm755 libacross-ct2.so %{buildroot}%{_datadir}/%{name}/lib/libacross-ct
 install -Dm755 libacross-ocr.so %{buildroot}%{_datadir}/%{name}/lib/libacross-ocr.so
 install -Dm755 libacross-whisper.so %{buildroot}%{_datadir}/%{name}/lib/libacross-whisper.so
 install -Dm755 libacross-tts.so %{buildroot}%{_datadir}/%{name}/lib/libacross-tts.so
+install -Dm755 libpiper.so %{buildroot}%{_datadir}/%{name}/lib/libpiper.so
+install -Dm755 libacross-piper.so %{buildroot}%{_datadir}/%{name}/lib/libacross-piper.so
 install -Dm644 harbour-across.desktop %{buildroot}%{_datadir}/applications/harbour-across.desktop
 for size in 86 108 128 172; do
     install -Dm644 icons/$size.png %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/harbour-across.png
 done
 mkdir -p %{buildroot}%{_datadir}/%{name}
-cp -a qml licenses ocr-sha256.txt tts-voices.json tts-legacy-voices.json espeak-ng-data %{buildroot}%{_datadir}/%{name}/
+cp -a qml licenses ocr-sha256.txt tts-voices.json tts-legacy-voices.json espeak-ng-data piper-espeak-ng-data %{buildroot}%{_datadir}/%{name}/
 
 %files
 %{_bindir}/harbour-across
@@ -42,6 +46,19 @@ cp -a qml licenses ocr-sha256.txt tts-voices.json tts-legacy-voices.json espeak-
 %{_datadir}/%{name}/
 
 %changelog
+* Tue Dec 08 2026 Mike Green - 0.3.0-14
+- Add experimental native Piper 1.9.0 speech synthesis.
+- Add modern Piper voice pack support.
+- Retain legacy Sherpa speech synthesis.
+- Select speech engine from verified voice manifests.
+- Cache active Piper voice for faster synthesis.
+- Restrict native Piper exported symbols.
+- Add separate Piper phonemization data.
+- Retain public distribution safeguards.
+* Tue Dec 08 2026 Mike Green - 0.3.0-13
+- Add shared-data neural voice packs.
+- Verify voice manifest file checksums.
+- Retain installed legacy voice recognition.
 * Tue Dec 08 2026 Mike Green - 0.3.0-12
 - Add independently generated shared eSpeak NG data.
 - Verify shared data checksums during packaging.

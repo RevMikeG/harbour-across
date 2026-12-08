@@ -1,0 +1,21 @@
+{
+  "id": "piper-nl_BE-rdh-x_low",
+  "language": "nl",
+  "training_group": "independent",
+  "dataset_license_reported": "CC0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "nl/nl_BE/rdh/x_low/nl_BE-rdh-x_low.onnx",
+  "expected_model_sha256": "fe43651248219b4e816e47d9708f2812f2a09af99470ed822113f3e913430d52",
+  "expected_model_size": 20628813,
+  "model_card_sha256": "93803121905ddba966ad0ea89fdf26b7e34f1f700c0c3bbbd504fdeaede98009",
+  "config_sha256": "15724b7ef0247d566d9c2bac252c1b0b6ec9ceb7ccbb2c0a0d1ed57bf03b4f5d",
+  "phoneme_type": "espeak",
+  "espeak_voice": "nl",
+  "sample_rate": 16000,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "piper-en_US-kathleen-medium",
+  "language": "en",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "en/en_US/kathleen/medium/en_US-kathleen-medium.onnx",
+  "expected_model_sha256": "173115e17ff8efb7aa895a4957fb0bccf7c6d9048d82f8c5821902a68f959cc3",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "d3b55579642e55fede59e8ba0c5c6463d0ce09841fbffad4f657b77db8f11320",
+  "config_sha256": "9cb87b28715abfe6d73a70df52283fe29849950ecce74d2c36556db91d93c124",
+  "phoneme_type": "espeak",
+  "espeak_voice": "en-us",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

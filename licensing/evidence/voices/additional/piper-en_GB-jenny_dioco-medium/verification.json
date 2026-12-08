@@ -1,0 +1,21 @@
+{
+  "id": "piper-en_GB-jenny_dioco-medium",
+  "language": "en",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "[Custom][jenny]",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium.onnx",
+  "expected_model_sha256": "62ba183a504cfcd8816ec1b50ee856ed318ccc9dd22fd0bedd7d839c95dfa20e",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "851f5b7ffe4b50ff3235192baef96a1943cda6b4bfa1c9badcf6cf78b6ffc292",
+  "config_sha256": "2d28804145e37cf6b277d17417769a2c84f6e4157273678dfe495240cc6e00e9",
+  "phoneme_type": "espeak",
+  "espeak_voice": "en-gb-x-rp",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

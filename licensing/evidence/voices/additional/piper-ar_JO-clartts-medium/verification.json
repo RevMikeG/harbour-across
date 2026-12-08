@@ -1,0 +1,21 @@
+{
+  "id": "piper-ar_JO-clartts-medium",
+  "language": "ar",
+  "training_group": "rdh",
+  "dataset_license_reported": "CC BY 4.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx",
+  "expected_model_sha256": "51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "68b981cddd95b10f36f71ae395d7c6210d844111073fee309381e1ed023ac1f7",
+  "config_sha256": "45a33261eefcb92547bda8a2dd3b3071dc3be1b55a9bdaed266a0dd2deb189bd",
+  "phoneme_type": "espeak",
+  "espeak_voice": "ar",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

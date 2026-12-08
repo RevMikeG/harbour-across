@@ -1,0 +1,21 @@
+{
+  "id": "piper-si_LK-google-medium",
+  "language": "si",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC BY-SA 4.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "si/si_LK/google/medium/si_LK-google-medium.onnx",
+  "expected_model_sha256": "dc957b3851683c0f036490bf4cd5e951faa7bc6cf207a539dd9f54427abdd530",
+  "expected_model_size": 76772275,
+  "model_card_sha256": "a7700ef76e198797b95826600b213e0d84bc9aed3847a6fb23e03a3ed627c40d",
+  "config_sha256": "6f058dca09261ad6619b2724c322c5a5f3aa8f9182e8f7ce0e436baabbfdc33c",
+  "phoneme_type": "espeak",
+  "espeak_voice": "si",
+  "sample_rate": 22050,
+  "num_speakers": 11,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

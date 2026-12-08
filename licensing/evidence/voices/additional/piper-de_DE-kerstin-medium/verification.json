@@ -1,0 +1,21 @@
+{
+  "id": "piper-de_DE-kerstin-medium",
+  "language": "de",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx",
+  "expected_model_sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3",
+  "config_sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081",
+  "phoneme_type": "espeak",
+  "espeak_voice": "de",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

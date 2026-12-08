@@ -1,0 +1,22 @@
+{
+  "id": "piper-sv_SE-nst-medium",
+  "creator": "KBLab, National Library of Sweden",
+  "creator_checkpoint_repository": "KBLab/piper-tts-nst-swedish",
+  "creator_checkpoint_revision": "b24ce95d95681edae23794776514f610aa3116db",
+  "creator_checkpoint_license": "CC0-1.0",
+  "original_onnx_revision": "2f8dbe0bb0dde986411632bf014a13cdbe6596e7",
+  "current_onnx_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model_sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e",
+  "model_size": 63104526,
+  "historical_pointer_identical": true,
+  "local_model_bytes_verified": true,
+  "onnx_path_history": [
+    "2f8dbe0bb0dde986411632bf014a13cdbe6596e7"
+  ],
+  "checkpoint_export_reproduced": false,
+  "distribution_approved": false,
+  "evidence": [
+    "https://huggingface.co/KBLab/piper-tts-nst-swedish",
+    "https://kb-labb.github.io/posts/2023-05-24-swedish-text-to-speech/index.html"
+  ]
+}

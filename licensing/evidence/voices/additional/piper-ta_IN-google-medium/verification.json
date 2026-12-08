@@ -1,0 +1,21 @@
+{
+  "id": "piper-ta_IN-google-medium",
+  "language": "ta",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC BY-SA 4.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "ta/ta_IN/google/medium/ta_IN-google-medium.onnx",
+  "expected_model_sha256": "1a2c7e0e2aa79dc5992dd4c09a49e780d6604faa71b9e2219d0ea863c760f523",
+  "expected_model_size": 76831667,
+  "model_card_sha256": "f6a283093fc81136a968be781361079c4352af6e98629bac4d27825872b233ab",
+  "config_sha256": "f6eea46edf7d9b055b4630baa0f6b1ad86c09d858a981815780c61f906404846",
+  "phoneme_type": "espeak",
+  "espeak_voice": "ta",
+  "sample_rate": 22050,
+  "num_speakers": 40,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

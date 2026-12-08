@@ -1,0 +1,21 @@
+{
+  "id": "piper-et_EE-news-medium",
+  "language": "et",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC BY",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "et/et_EE/news/medium/et_EE-news-medium.onnx",
+  "expected_model_sha256": "e4a55ec42364c5a2d060bf51ef7525b141b24cd56426f61a3702b44f68f5f21f",
+  "expected_model_size": 76757937,
+  "model_card_sha256": "e6e44df0a5e0abc1597690f1ba4eab4507c65e853514a33add760782f8be43ab",
+  "config_sha256": "281235a43df750a5ca3edc0c752a74c3487e63609c53468a7fce1d4b93d161af",
+  "phoneme_type": "espeak",
+  "espeak_voice": "et",
+  "sample_rate": 22050,
+  "num_speakers": 4,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

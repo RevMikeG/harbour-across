@@ -1,0 +1,21 @@
+{
+  "id": "piper-pt_PT-tugão-medium",
+  "language": "pt",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "pt/pt_PT/tugão/medium/pt_PT-tugão-medium.onnx",
+  "expected_model_sha256": "f90d87efaa88ba0d24018f7e74a0ea3feeddeb407bf46332322a3824e9451219",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "81ef346f74b0f33b176435437bc345ab22efde5dccd87acf6f44afc0bc7a034d",
+  "config_sha256": "511b014b3baeeb7dabc0c96b35ebdc1a039e9436f6912ec94cd85e6a7a6a533e",
+  "phoneme_type": "espeak",
+  "espeak_voice": "pt",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

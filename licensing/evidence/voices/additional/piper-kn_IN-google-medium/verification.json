@@ -1,0 +1,21 @@
+{
+  "id": "piper-kn_IN-google-medium",
+  "language": "kn",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC BY-SA 4.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "kn/kn_IN/google/medium/kn_IN-google-medium.onnx",
+  "expected_model_sha256": "f64afb21c0545537f03606f86ea9870235184da53947b4f7c3d4286fb5a9a7b3",
+  "expected_model_size": 76841907,
+  "model_card_sha256": "4e43a5f43a8a21713ce0756520864bc7dcca088b480c2ba7d87751db02e7c666",
+  "config_sha256": "f9f94a32811703e658f19fa0d7cfa3a11301be6d145922fcecc0427b38bfc7b4",
+  "phoneme_type": "espeak",
+  "espeak_voice": "kn",
+  "sample_rate": 22050,
+  "num_speakers": 45,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

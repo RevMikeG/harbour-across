@@ -1,0 +1,21 @@
+{
+  "id": "piper-de_DE-mls-medium",
+  "language": "de",
+  "training_group": "independent",
+  "dataset_license_reported": "CC BY 4.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "de/de_DE/mls/medium/de_DE-mls-medium.onnx",
+  "expected_model_sha256": "69cd1d2aa5a35839a518966fcc4924b5f93e5f8c948ed0752b1a616ad53f65bf",
+  "expected_model_size": 76961079,
+  "model_card_sha256": "ca1bf03a3c287fb6968acfa010e1917f85f0aa59db0f371efc3a2857f4035ffd",
+  "config_sha256": "b0af1c89ddfdc72d32e015729b0e89b99eec13c2c8caa1db7488d98e9e570b40",
+  "phoneme_type": "espeak",
+  "espeak_voice": "de",
+  "sample_rate": 22050,
+  "num_speakers": 236,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

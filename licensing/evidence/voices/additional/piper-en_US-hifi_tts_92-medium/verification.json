@@ -1,0 +1,21 @@
+{
+  "id": "piper-en_US-hifi_tts_92-medium",
+  "language": "en",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC BY 4.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx",
+  "expected_model_sha256": "14d19c09e5b08c9416ef856fd669118f91813b0772714e3d989adbd70f05ff91",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+  "config_sha256": "e593b75cb2795f02e3094831754746d1a9a5abfeb1f05f948c8d1753874e288b",
+  "phoneme_type": "espeak",
+  "espeak_voice": "en-us",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

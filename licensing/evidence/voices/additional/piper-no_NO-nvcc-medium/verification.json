@@ -1,0 +1,21 @@
+{
+  "id": "piper-no_NO-nvcc-medium",
+  "language": "no",
+  "training_group": "independent",
+  "dataset_license_reported": "CC0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "no/no_NO/nvcc/medium/no_NO-nvcc-medium.onnx",
+  "expected_model_sha256": "3f51702946d9544898440a1a66906155661a9d680ee103130ff68f73360b512e",
+  "expected_model_size": 76770227,
+  "model_card_sha256": "309bb60e631d9c826e862bb0f5732eefd9d2fc4a2ca442b8f93fcf69c78cb3bd",
+  "config_sha256": "98410e911e5a9076ac4677a79b08b20f98c54f550c4388e29978f6bafa32b83d",
+  "phoneme_type": "espeak",
+  "espeak_voice": "nb",
+  "sample_rate": 22050,
+  "num_speakers": 10,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

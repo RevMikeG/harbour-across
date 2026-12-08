@@ -1,0 +1,21 @@
+{
+  "id": "piper-bg_BG-dimitar-medium",
+  "language": "bg",
+  "training_group": "rdh",
+  "dataset_license_reported": "CC0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "bg/bg_BG/dimitar/medium/bg_BG-dimitar-medium.onnx",
+  "expected_model_sha256": "2305bc55def71c799fbfc866d15415f57a3465097b7bf9be41a14a26574ad6f3",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "88fd2a9181a24bb4dbd21b76e2f8aad9eafb43fd1d78cd1ef4a5bbd0ac2eb6f8",
+  "config_sha256": "5e604812cfc68864643ae2b76bdfaea24142afb21f1830f099f2362a3280d514",
+  "phoneme_type": "espeak",
+  "espeak_voice": "bg",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

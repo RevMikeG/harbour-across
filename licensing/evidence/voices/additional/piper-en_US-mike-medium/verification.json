@@ -1,0 +1,21 @@
+{
+  "id": "piper-en_US-mike-medium",
+  "language": "en",
+  "training_group": "rdh",
+  "dataset_license_reported": "CC0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "en/en_US/mike/medium/en_US-mike-medium.onnx",
+  "expected_model_sha256": "6876866e3dfadc7f044bc5e4fbac16c47b5a1e79eaec04e3bb0c2c6e9da8a857",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "ea592884aef014bdb262cd40f8dc1bbdfa34872de4c444b3c3a56c4cdaa8dcb2",
+  "config_sha256": "8c6e040667a91624501e4b30c460ef389ad3c995164788c89dd9522151ecbc4c",
+  "phoneme_type": "espeak",
+  "espeak_voice": "en-us",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

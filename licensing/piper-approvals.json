@@ -464,8 +464,8 @@
       },
       "phoneme_type": "espeak",
       "licensing": {
-        "model_license": null,
-        "dataset_license": null,
+        "model_license": "LicenseRef-Public-Domain",
+        "dataset_license": "LicenseRef-US-Public-Domain",
         "base_model_license": null,
         "creator": "Bryce Beattie",
         "evidence_urls": [
@@ -474,7 +474,12 @@
           "https://sfo3.digitaloceanspaces.com/bkmdls/cori-high.onnx",
           "https://sfo3.digitaloceanspaces.com/bkmdls/cori-high.onnx.json"
         ],
-        "attribution": [],
+        "attribution": [
+          "Voice model trained by Bryce Beattie",
+          "https://brycebeattie.com/files/tts/",
+          "LibriVox",
+          "https://librivox.org/pages/public-domain/"
+        ],
         "review_notes": [
           "Creator-distributed ONNX is byte-identical to the pinned upstream ONNX. Creator declares the original model public domain. Configuration differences and applicable upstream rights remain under review."
         ],
@@ -497,7 +502,7 @@
       "verification": {
         "basic_identity_recorded": true,
         "creator_model_identity_verified": true,
-        "model_license_reviewed": false,
+        "model_license_reviewed": true,
         "training_provenance_reviewed": false,
         "base_model_reviewed": false,
         "attribution_reviewed": false,
@@ -538,6 +543,22 @@
         "group": "independent",
         "dataset_license": "Public domain",
         "status": "permissive-training-chain-reported"
+      },
+      "creator_licensing_review": {
+        "status": "creator-model-permission-documented",
+        "commercial_use_permitted_by_creator": true,
+        "redistribution_permitted_by_creator": true,
+        "modification_permitted_by_creator": true,
+        "dataset_evidence": "licensing/evidence/voices/creator-datasets/LIBRIVOX-PUBLIC-DOMAIN.html",
+        "dataset_jurisdiction": "United States",
+        "worldwide_dataset_rights_confirmed": false,
+        "training_base": "trained-from-scratch",
+        "remaining_review": [
+          "Applicable third-party and territorial rights",
+          "Final configuration redistribution review",
+          "Final distribution notices",
+          "Public archive validation"
+        ]
       }
     },
     {
@@ -911,8 +932,8 @@
       },
       "phoneme_type": "espeak",
       "licensing": {
-        "model_license": null,
-        "dataset_license": null,
+        "model_license": "LicenseRef-Public-Domain",
+        "dataset_license": "LicenseRef-US-Public-Domain",
         "base_model_license": null,
         "creator": "Bryce Beattie",
         "evidence_urls": [
@@ -921,7 +942,12 @@
           "https://sfo3.digitaloceanspaces.com/bkmdls/john.onnx",
           "https://sfo3.digitaloceanspaces.com/bkmdls/john.onnx.json"
         ],
-        "attribution": [],
+        "attribution": [
+          "Voice model trained by Bryce Beattie",
+          "https://brycebeattie.com/files/tts/",
+          "LibriVox",
+          "https://librivox.org/pages/public-domain/"
+        ],
         "review_notes": [
           "Creator-distributed ONNX is byte-identical to the pinned upstream ONNX. Creator declares the original model public domain. Configuration differences and applicable upstream rights remain under review."
         ],
@@ -944,7 +970,7 @@
       "verification": {
         "basic_identity_recorded": true,
         "creator_model_identity_verified": true,
-        "model_license_reviewed": false,
+        "model_license_reviewed": true,
         "training_provenance_reviewed": false,
         "base_model_reviewed": false,
         "attribution_reviewed": false,
@@ -985,6 +1011,22 @@
         "group": "independent",
         "dataset_license": "Public domain (fine-tuned from `en_US-kristin-medium`)",
         "status": "permissive-training-chain-reported"
+      },
+      "creator_licensing_review": {
+        "status": "creator-model-permission-documented",
+        "commercial_use_permitted_by_creator": true,
+        "redistribution_permitted_by_creator": true,
+        "modification_permitted_by_creator": true,
+        "dataset_evidence": "licensing/evidence/voices/creator-datasets/LIBRIVOX-PUBLIC-DOMAIN.html",
+        "dataset_jurisdiction": "United States",
+        "worldwide_dataset_rights_confirmed": false,
+        "training_base": "piper-en_US-kristin-medium",
+        "remaining_review": [
+          "Applicable third-party and territorial rights",
+          "Final configuration redistribution review",
+          "Final distribution notices",
+          "Public archive validation"
+        ]
       }
     },
     {
@@ -1009,8 +1051,8 @@
       },
       "phoneme_type": "espeak",
       "licensing": {
-        "model_license": null,
-        "dataset_license": null,
+        "model_license": "LicenseRef-Public-Domain",
+        "dataset_license": "LicenseRef-US-Public-Domain",
         "base_model_license": null,
         "creator": "Bryce Beattie",
         "evidence_urls": [
@@ -1019,7 +1061,12 @@
           "https://sfo3.digitaloceanspaces.com/bkmdls/kristin.onnx",
           "https://sfo3.digitaloceanspaces.com/bkmdls/kristin.onnx.json"
         ],
-        "attribution": [],
+        "attribution": [
+          "Voice model trained by Bryce Beattie",
+          "https://brycebeattie.com/files/tts/",
+          "LibriVox",
+          "https://librivox.org/pages/public-domain/"
+        ],
         "review_notes": [
           "Creator-distributed ONNX is byte-identical to the pinned upstream ONNX. Creator declares the original model public domain. Configuration differences and applicable upstream rights remain under review."
         ],
@@ -1042,7 +1089,7 @@
       "verification": {
         "basic_identity_recorded": true,
         "creator_model_identity_verified": true,
-        "model_license_reviewed": false,
+        "model_license_reviewed": true,
         "training_provenance_reviewed": false,
         "base_model_reviewed": false,
         "attribution_reviewed": false,
@@ -1083,6 +1130,22 @@
         "group": "independent",
         "dataset_license": "Public domain",
         "status": "permissive-training-chain-reported"
+      },
+      "creator_licensing_review": {
+        "status": "creator-model-permission-documented",
+        "commercial_use_permitted_by_creator": true,
+        "redistribution_permitted_by_creator": true,
+        "modification_permitted_by_creator": true,
+        "dataset_evidence": "licensing/evidence/voices/creator-datasets/LIBRIVOX-PUBLIC-DOMAIN.html",
+        "dataset_jurisdiction": "United States",
+        "worldwide_dataset_rights_confirmed": false,
+        "training_base": "trained-from-scratch",
+        "remaining_review": [
+          "Applicable third-party and territorial rights",
+          "Final configuration redistribution review",
+          "Final distribution notices",
+          "Public archive validation"
+        ]
       }
     },
     {
@@ -1164,8 +1227,8 @@
       },
       "phoneme_type": "espeak",
       "licensing": {
-        "model_license": null,
-        "dataset_license": null,
+        "model_license": "LicenseRef-Public-Domain",
+        "dataset_license": "LicenseRef-US-Public-Domain",
         "base_model_license": null,
         "creator": "Bryce Beattie",
         "evidence_urls": [
@@ -1174,7 +1237,12 @@
           "https://sfo3.digitaloceanspaces.com/bkmdls/ljspeech.onnx",
           "https://sfo3.digitaloceanspaces.com/bkmdls/ljspeech.onnx.json"
         ],
-        "attribution": [],
+        "attribution": [
+          "Voice model trained by Bryce Beattie",
+          "https://brycebeattie.com/files/tts/",
+          "The LJ Speech Dataset",
+          "https://keithito.com/LJ-Speech-Dataset/"
+        ],
         "review_notes": [
           "Creator-distributed ONNX is byte-identical to the pinned upstream ONNX. Creator declares the original model public domain. Configuration differences and applicable upstream rights remain under review."
         ],
@@ -1193,7 +1261,7 @@
       "verification": {
         "basic_identity_recorded": true,
         "creator_model_identity_verified": true,
-        "model_license_reviewed": false,
+        "model_license_reviewed": true,
         "training_provenance_reviewed": false,
         "base_model_reviewed": false,
         "attribution_reviewed": false,
@@ -1234,6 +1302,22 @@
         "group": "independent",
         "dataset_license": "Public domain",
         "status": "permissive-training-chain-reported"
+      },
+      "creator_licensing_review": {
+        "status": "creator-model-permission-documented",
+        "commercial_use_permitted_by_creator": true,
+        "redistribution_permitted_by_creator": true,
+        "modification_permitted_by_creator": true,
+        "dataset_evidence": "licensing/evidence/voices/creator-datasets/LJ-SPEECH-DATASET.html",
+        "dataset_jurisdiction": "United States",
+        "worldwide_dataset_rights_confirmed": false,
+        "training_base": "trained-from-scratch",
+        "remaining_review": [
+          "Applicable third-party and territorial rights",
+          "Final configuration redistribution review",
+          "Final distribution notices",
+          "Public archive validation"
+        ]
       }
     },
     {
@@ -1258,8 +1342,8 @@
       },
       "phoneme_type": "espeak",
       "licensing": {
-        "model_license": null,
-        "dataset_license": null,
+        "model_license": "LicenseRef-Public-Domain",
+        "dataset_license": "LicenseRef-US-Public-Domain",
         "base_model_license": null,
         "creator": "Bryce Beattie",
         "evidence_urls": [
@@ -1268,7 +1352,12 @@
           "https://sfo3.digitaloceanspaces.com/bkmdls/lj-med.onnx",
           "https://sfo3.digitaloceanspaces.com/bkmdls/lj-med.onnx.json"
         ],
-        "attribution": [],
+        "attribution": [
+          "Voice model trained by Bryce Beattie",
+          "https://brycebeattie.com/files/tts/",
+          "The LJ Speech Dataset",
+          "https://keithito.com/LJ-Speech-Dataset/"
+        ],
         "review_notes": [
           "Creator-distributed ONNX is byte-identical to the pinned upstream ONNX. Creator declares the original model public domain. Configuration differences and applicable upstream rights remain under review."
         ],
@@ -1292,7 +1381,7 @@
       "verification": {
         "basic_identity_recorded": true,
         "creator_model_identity_verified": true,
-        "model_license_reviewed": false,
+        "model_license_reviewed": true,
         "training_provenance_reviewed": false,
         "base_model_reviewed": false,
         "attribution_reviewed": false,
@@ -1333,6 +1422,22 @@
         "group": "independent",
         "dataset_license": "Public domain",
         "status": "permissive-training-chain-reported"
+      },
+      "creator_licensing_review": {
+        "status": "creator-model-permission-documented",
+        "commercial_use_permitted_by_creator": true,
+        "redistribution_permitted_by_creator": true,
+        "modification_permitted_by_creator": true,
+        "dataset_evidence": "licensing/evidence/voices/creator-datasets/LJ-SPEECH-DATASET.html",
+        "dataset_jurisdiction": "United States",
+        "worldwide_dataset_rights_confirmed": false,
+        "training_base": "trained-from-scratch",
+        "remaining_review": [
+          "Applicable third-party and territorial rights",
+          "Final configuration redistribution review",
+          "Final distribution notices",
+          "Public archive validation"
+        ]
       }
     },
     {
@@ -1357,8 +1462,8 @@
       },
       "phoneme_type": "espeak",
       "licensing": {
-        "model_license": null,
-        "dataset_license": null,
+        "model_license": "LicenseRef-Public-Domain",
+        "dataset_license": "LicenseRef-US-Public-Domain",
         "base_model_license": null,
         "creator": "Bryce Beattie",
         "evidence_urls": [
@@ -1367,7 +1472,12 @@
           "https://sfo3.digitaloceanspaces.com/bkmdls/norman.onnx",
           "https://sfo3.digitaloceanspaces.com/bkmdls/norman.onnx.json"
         ],
-        "attribution": [],
+        "attribution": [
+          "Voice model trained by Bryce Beattie",
+          "https://brycebeattie.com/files/tts/",
+          "LibriVox",
+          "https://librivox.org/pages/public-domain/"
+        ],
         "review_notes": [
           "Creator-distributed ONNX is byte-identical to the pinned upstream ONNX. Creator declares the original model public domain. Configuration differences and applicable upstream rights remain under review."
         ],
@@ -1390,7 +1500,7 @@
       "verification": {
         "basic_identity_recorded": true,
         "creator_model_identity_verified": true,
-        "model_license_reviewed": false,
+        "model_license_reviewed": true,
         "training_provenance_reviewed": false,
         "base_model_reviewed": false,
         "attribution_reviewed": false,
@@ -1431,6 +1541,22 @@
         "group": "independent",
         "dataset_license": "Public domain",
         "status": "permissive-training-chain-reported"
+      },
+      "creator_licensing_review": {
+        "status": "creator-model-permission-documented",
+        "commercial_use_permitted_by_creator": true,
+        "redistribution_permitted_by_creator": true,
+        "modification_permitted_by_creator": true,
+        "dataset_evidence": "licensing/evidence/voices/creator-datasets/LIBRIVOX-PUBLIC-DOMAIN.html",
+        "dataset_jurisdiction": "United States",
+        "worldwide_dataset_rights_confirmed": false,
+        "training_base": "trained-from-scratch",
+        "remaining_review": [
+          "Applicable third-party and territorial rights",
+          "Final configuration redistribution review",
+          "Final distribution notices",
+          "Public archive validation"
+        ]
       }
     },
     {
@@ -3722,7 +3848,8 @@
         "verification": "licensing/evidence/voices/batch/vits-piper-sv_SE-nst-medium/verification.json",
         "model_card": "licensing/evidence/voices/batch/vits-piper-sv_SE-nst-medium/PIPER-MODEL_CARD",
         "configuration": "licensing/evidence/voices/batch/vits-piper-sv_SE-nst-medium/PIPER-CONFIG.json",
-        "host_synthesis": "licensing/evidence/voices/legacy-piper-synthesis.json"
+        "host_synthesis": "licensing/evidence/voices/legacy-piper-synthesis.json",
+        "device_validation": "docs/testing/alpha15b-swedish.md"
       },
       "phoneme_type": "unknown",
       "licensing": {
@@ -3741,7 +3868,7 @@
         "training_provenance_reviewed": false,
         "base_model_reviewed": false,
         "attribution_reviewed": false,
-        "device_tested": false,
+        "device_tested": true,
         "archive_verified": false,
         "legacy_phoneme_default_verified": true,
         "host_synthesis_tested": true
@@ -3761,6 +3888,27 @@
         "group": "independent",
         "dataset_license": "CC0",
         "status": "permissive-training-chain-reported"
+      },
+      "creator_licensing_review": {
+        "status": "strong-creator-provenance-evidence",
+        "creator": "KBLab, National Library of Sweden",
+        "creator_checkpoint_license": "CC0-1.0",
+        "historical_onnx_identity_verified": true,
+        "checkpoint_export_reproduced": false,
+        "evidence": "licensing/evidence/voices/swedish-nst/historical-identity.json",
+        "remaining_review": [
+          "Final ONNX and configuration licence assessment",
+          "Target-device validation",
+          "Distribution archive validation"
+        ]
+      },
+      "development_archive": {
+        "filename": "piper-sv_SE-nst-medium.tar.bz2",
+        "sha256": "47f18b37d82179e6323558172bbae930eaccfbd1d2dcf5d942c2d9920e9ced00",
+        "size": 59854831,
+        "host_installer_tested": true,
+        "device_tested": true,
+        "distribution": "development"
       }
     },
     {
@@ -4022,15 +4170,20 @@
       "licensing": {
         "creator": "Bryce Beattie",
         "creator_declared_license": "LicenseRef-Public-Domain",
-        "model_license": null,
-        "dataset_license": null,
+        "model_license": "LicenseRef-Public-Domain",
+        "dataset_license": "LicenseRef-US-Public-Domain",
         "base_model_license": null,
         "evidence_urls": [
           "https://brycebeattie.com/files/tts/",
           "https://sfo3.digitaloceanspaces.com/bkmdls/cori-med.onnx",
           "https://sfo3.digitaloceanspaces.com/bkmdls/cori-med.onnx.json"
         ],
-        "attribution": [],
+        "attribution": [
+          "Voice model trained by Bryce Beattie",
+          "https://brycebeattie.com/files/tts/",
+          "LibriVox",
+          "https://librivox.org/pages/public-domain/"
+        ],
         "review_notes": [
           "Original model trained from scratch for 640 epochs.",
           "Creator identifies LibriVox as the recording source.",
@@ -4043,7 +4196,7 @@
         "creator_model_identity_verified": true,
         "creator_config_identity_verified": true,
         "host_synthesis_tested": true,
-        "model_license_reviewed": false,
+        "model_license_reviewed": true,
         "training_provenance_reviewed": false,
         "base_model_reviewed": false,
         "attribution_reviewed": false,
@@ -4080,6 +4233,1669 @@
         "model_weight_license_granted": false,
         "status": "creator-direct-review",
         "reason": "Original creator model; distinct from the modern upstream Cori Medium."
+      },
+      "creator_licensing_review": {
+        "status": "creator-model-permission-documented",
+        "commercial_use_permitted_by_creator": true,
+        "redistribution_permitted_by_creator": true,
+        "modification_permitted_by_creator": true,
+        "dataset_evidence": "licensing/evidence/voices/creator-datasets/LIBRIVOX-PUBLIC-DOMAIN.html",
+        "dataset_jurisdiction": "United States",
+        "worldwide_dataset_rights_confirmed": false,
+        "training_base": "trained-from-scratch",
+        "remaining_review": [
+          "Applicable third-party and territorial rights",
+          "Final configuration redistribution review",
+          "Final distribution notices",
+          "Public archive validation"
+        ]
+      }
+    },
+    {
+      "id": "piper-nl_BE-rdh-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "nl/nl_BE/rdh/medium/nl_BE-rdh-medium.onnx",
+        "model_sha256": "59fcf2d6037e1c12386e3d2cf6721c727f286cfeec9db5617407d3bfb4c32559",
+        "model_size": 63221984,
+        "config_sha256": "83a5719c3cf138cc5fd4a9ad7d6752982a7fb5ccf94b6b6d4a9637bcee1b5d46",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-nl_BE-rdh-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-nl_BE-rdh-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-nl_BE-rdh-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-nl_BE-rdh-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-ar_JO-clartts-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx",
+        "model_sha256": "51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09",
+        "model_size": 63221984,
+        "config_sha256": "45a33261eefcb92547bda8a2dd3b3071dc3be1b55a9bdaed266a0dd2deb189bd",
+        "model_card_sha256": "68b981cddd95b10f36f71ae395d7c6210d844111073fee309381e1ed023ac1f7"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-ar_JO-clartts-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-ar_JO-clartts-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-ar_JO-clartts-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-ar_JO-clartts-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "rdh",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-bg_BG-dimitar-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "bg/bg_BG/dimitar/medium/bg_BG-dimitar-medium.onnx",
+        "model_sha256": "2305bc55def71c799fbfc866d15415f57a3465097b7bf9be41a14a26574ad6f3",
+        "model_size": 63221984,
+        "config_sha256": "5e604812cfc68864643ae2b76bdfaea24142afb21f1830f099f2362a3280d514",
+        "model_card_sha256": "88fd2a9181a24bb4dbd21b76e2f8aad9eafb43fd1d78cd1ef4a5bbd0ac2eb6f8"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-bg_BG-dimitar-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-bg_BG-dimitar-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-bg_BG-dimitar-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-bg_BG-dimitar-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-en_US-mike-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "en/en_US/mike/medium/en_US-mike-medium.onnx",
+        "model_sha256": "6876866e3dfadc7f044bc5e4fbac16c47b5a1e79eaec04e3bb0c2c6e9da8a857",
+        "model_size": 63221984,
+        "config_sha256": "8c6e040667a91624501e4b30c460ef389ad3c995164788c89dd9522151ecbc4c",
+        "model_card_sha256": "ea592884aef014bdb262cd40f8dc1bbdfa34872de4c444b3c3a56c4cdaa8dcb2"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-en_US-mike-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-en_US-mike-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-en_US-mike-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-en_US-mike-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-nl_BE-flemishguy-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "nl/nl_BE/flemishguy/medium/nl_BE-flemishguy-medium.onnx",
+        "model_sha256": "09bdb83402af60c587dbb672cbca7d60d5c7911e2105d41d5beb9532c2b5e2c4",
+        "model_size": 63221984,
+        "config_sha256": "a7e68c357477390b63ff4690a66ee8e355bde98edbb91c49332943d89e57db43",
+        "model_card_sha256": "15308ef2d6d84033a0269cab826191f4776ad6208b4ff7fd9bb80a78283b8af5"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-nl_BE-flemishguy-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-nl_BE-flemishguy-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-nl_BE-flemishguy-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-nl_BE-flemishguy-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-en_US-hifi_tts_92-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx",
+        "model_sha256": "14d19c09e5b08c9416ef856fd669118f91813b0772714e3d989adbd70f05ff91",
+        "model_size": 63221984,
+        "config_sha256": "e593b75cb2795f02e3094831754746d1a9a5abfeb1f05f948c8d1753874e288b",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-en_US-hifi_tts_92-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-en_US-hifi_tts_92-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-en_US-hifi_tts_92-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-en_US-hifi_tts_92-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-af_ZA-google-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "af/af_ZA/google/medium/af_ZA-google-medium.onnx",
+        "model_sha256": "ba17e4a57f2f4a9da5947bc0066c461d2684a36d4085faf63c434ae8ce8ff795",
+        "model_size": 76768179,
+        "config_sha256": "afa86761f3c6738bea27e20fa8174df0ce1f021b5a8d3504d9358880b1f53155",
+        "model_card_sha256": "a9823fd99c1326b821e94fe4e0c50e4de3b631e5f07bc5550eee5193cbea492e"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-af_ZA-google-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-af_ZA-google-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-af_ZA-google-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-af_ZA-google-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 9,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-bn_BD-google-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "bn/bn_BD/google/medium/bn_BD-google-medium.onnx",
+        "model_sha256": "825dd8c2315957e0287a14b9744eca1852a688bc369ae33cf8d005b28d9e4ab1",
+        "model_size": 76782515,
+        "config_sha256": "d33f871f293f8351498884ee61b23eba39daf92e760e997d7532d819258788fb",
+        "model_card_sha256": "9f50140a18a684ea06ffe273388b211736d0aa7569d341bf8245acb8b5846ec4"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-bn_BD-google-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-bn_BD-google-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-bn_BD-google-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-bn_BD-google-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 16,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0, plus the [CMU Indic license][cmu] for speaker `rm`",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-de_DE-kerstin-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx",
+        "model_sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d",
+        "model_size": 63221984,
+        "config_sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081",
+        "model_card_sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-de_DE-kerstin-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-de_DE-kerstin-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-de_DE-kerstin-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-de_DE-kerstin-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-en_GB-jenny_dioco-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium.onnx",
+        "model_sha256": "62ba183a504cfcd8816ec1b50ee856ed318ccc9dd22fd0bedd7d839c95dfa20e",
+        "model_size": 63221984,
+        "config_sha256": "2d28804145e37cf6b277d17417769a2c84f6e4157273678dfe495240cc6e00e9",
+        "model_card_sha256": "851f5b7ffe4b50ff3235192baef96a1943cda6b4bfa1c9badcf6cf78b6ffc292"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-en_GB-jenny_dioco-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-en_GB-jenny_dioco-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-en_GB-jenny_dioco-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-en_GB-jenny_dioco-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "[Custom][jenny]",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-en_US-kathleen-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "en/en_US/kathleen/medium/en_US-kathleen-medium.onnx",
+        "model_sha256": "173115e17ff8efb7aa895a4957fb0bccf7c6d9048d82f8c5821902a68f959cc3",
+        "model_size": 63221984,
+        "config_sha256": "9cb87b28715abfe6d73a70df52283fe29849950ecce74d2c36556db91d93c124",
+        "model_card_sha256": "d3b55579642e55fede59e8ba0c5c6463d0ce09841fbffad4f657b77db8f11320"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-en_US-kathleen-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-en_US-kathleen-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-en_US-kathleen-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-en_US-kathleen-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-et_EE-news-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "et/et_EE/news/medium/et_EE-news-medium.onnx",
+        "model_sha256": "e4a55ec42364c5a2d060bf51ef7525b141b24cd56426f61a3702b44f68f5f21f",
+        "model_size": 76757937,
+        "config_sha256": "281235a43df750a5ca3edc0c752a74c3487e63609c53468a7fce1d4b93d161af",
+        "model_card_sha256": "e6e44df0a5e0abc1597690f1ba4eab4507c65e853514a33add760782f8be43ab"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-et_EE-news-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-et_EE-news-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-et_EE-news-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-et_EE-news-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 4,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-gu_IN-google-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "gu/gu_IN/google/medium/gu_IN-google-medium.onnx",
+        "model_sha256": "3286099de6e8850145f4a0fc8e4b294b7f3120af77e756e4fa71b4329bbb04d7",
+        "model_size": 76821427,
+        "config_sha256": "056138f67848530afde5aa781c5a8df655574a1d86710b380cfe62f81ebd3de2",
+        "model_card_sha256": "4ca041ef4ccf53452012617144709dc384b256dfe0a9629efd724d76466ce271"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-gu_IN-google-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-gu_IN-google-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-gu_IN-google-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-gu_IN-google-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 35,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-kn_IN-google-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "kn/kn_IN/google/medium/kn_IN-google-medium.onnx",
+        "model_sha256": "f64afb21c0545537f03606f86ea9870235184da53947b4f7c3d4286fb5a9a7b3",
+        "model_size": 76841907,
+        "config_sha256": "f9f94a32811703e658f19fa0d7cfa3a11301be6d145922fcecc0427b38bfc7b4",
+        "model_card_sha256": "4e43a5f43a8a21713ce0756520864bc7dcca088b480c2ba7d87751db02e7c666"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-kn_IN-google-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-kn_IN-google-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-kn_IN-google-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-kn_IN-google-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 45,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-mr_IN-google-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "mr/mr_IN/google/medium/mr_IN-google-medium.onnx",
+        "model_sha256": "c6a6e32a2e0791e0651a2df6758c46d06f1edf7c7041a0c2671657836343ccf0",
+        "model_size": 76768179,
+        "config_sha256": "69f67397abae6715d0f44366437817d7cbf8b3d72fe293be07d712f5979b05cc",
+        "model_card_sha256": "694ee402eaa48000d6df6e6fdc455aeb24e599c7f1c748606d14b0762b5dd8cf"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-mr_IN-google-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-mr_IN-google-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-mr_IN-google-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-mr_IN-google-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 9,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-pt_PT-tugão-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "pt/pt_PT/tugão/medium/pt_PT-tugão-medium.onnx",
+        "model_sha256": "f90d87efaa88ba0d24018f7e74a0ea3feeddeb407bf46332322a3824e9451219",
+        "model_size": 63221984,
+        "config_sha256": "511b014b3baeeb7dabc0c96b35ebdc1a039e9436f6912ec94cd85e6a7a6a533e",
+        "model_card_sha256": "81ef346f74b0f33b176435437bc345ab22efde5dccd87acf6f44afc0bc7a034d"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-pt_PT-tugão-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-pt_PT-tugão-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-pt_PT-tugão-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-pt_PT-tugão-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-si_LK-google-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "si/si_LK/google/medium/si_LK-google-medium.onnx",
+        "model_sha256": "dc957b3851683c0f036490bf4cd5e951faa7bc6cf207a539dd9f54427abdd530",
+        "model_size": 76772275,
+        "config_sha256": "6f058dca09261ad6619b2724c322c5a5f3aa8f9182e8f7ce0e436baabbfdc33c",
+        "model_card_sha256": "a7700ef76e198797b95826600b213e0d84bc9aed3847a6fb23e03a3ed627c40d"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-si_LK-google-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-si_LK-google-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-si_LK-google-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-si_LK-google-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 11,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-ta_IN-google-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "ta/ta_IN/google/medium/ta_IN-google-medium.onnx",
+        "model_sha256": "1a2c7e0e2aa79dc5992dd4c09a49e780d6604faa71b9e2219d0ea863c760f523",
+        "model_size": 76831667,
+        "config_sha256": "f6eea46edf7d9b055b4630baa0f6b1ad86c09d858a981815780c61f906404846",
+        "model_card_sha256": "f6a283093fc81136a968be781361079c4352af6e98629bac4d27825872b233ab"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-ta_IN-google-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-ta_IN-google-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-ta_IN-google-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-ta_IN-google-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 40,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-uk_UA-lada-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx",
+        "model_sha256": "12a880820fa1088643a46c8d483624ca7df7bdca945c3496f5f9fa4386c75317",
+        "model_size": 63221984,
+        "config_sha256": "75fd595669f0777880f9a0d9d6548151ffe827e799fb67a069ce50af90a1993a",
+        "model_card_sha256": "62a27a3c622e5108f7c8da5d6a73046d16ba162ebcfd4a33bc9848d7a0a499bc"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-uk_UA-lada-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-uk_UA-lada-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-uk_UA-lada-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-uk_UA-lada-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "hifi_tts_92",
+        "dataset_license": "Apache 2.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-de_DE-mls-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "de/de_DE/mls/medium/de_DE-mls-medium.onnx",
+        "model_sha256": "69cd1d2aa5a35839a518966fcc4924b5f93e5f8c948ed0752b1a616ad53f65bf",
+        "model_size": 76961079,
+        "config_sha256": "b0af1c89ddfdc72d32e015729b0e89b99eec13c2c8caa1db7488d98e9e570b40",
+        "model_card_sha256": "ca1bf03a3c287fb6968acfa010e1917f85f0aa59db0f371efc3a2857f4035ffd"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-de_DE-mls-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-de_DE-mls-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-de_DE-mls-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-de_DE-mls-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 236,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-el_GR-rapunzelina-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx",
+        "model_sha256": "3ca9fb3092215ee92edfc019b43feb0115ff4dfe638eb34474833ab1de840952",
+        "model_size": 62950044,
+        "config_sha256": "3a6182ec7c7550e14ef15e5d9badbb18f973a434086ac9658a1b10991fd192f8",
+        "model_card_sha256": "dc69f15382dabed061fa8d31b65c14e5c4b57ba2fe6906012c756478da156b50"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-el_GR-rapunzelina-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-el_GR-rapunzelina-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-el_GR-rapunzelina-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-el_GR-rapunzelina-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "independent",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-fr_FR-mls-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "fr/fr_FR/mls/medium/fr_FR-mls-medium.onnx",
+        "model_sha256": "0ed223f78466917f2bae05ee90096ce69ab1fdeb251f55590d0e7422d234e162",
+        "model_size": 76733750,
+        "config_sha256": "252b0b0a6e4cc4949e23eccb956f9c779986c32f934f2f7e2191e5fdc2edca61",
+        "model_card_sha256": "443ca90f1ed8e57d9fb802da6dc19c302d5d9b51ddbfbf27a17f3fb5c37ad154"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-fr_FR-mls-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-fr_FR-mls-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-fr_FR-mls-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-fr_FR-mls-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 125,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-it_IT-serena-high",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "it/it_IT/serena/high/it_IT-serena-high.onnx",
+        "model_sha256": "7462fbdf03727fb4c0c161286ad538fe6436b7e4b1c3059ef52930032475955f",
+        "model_size": 114204024,
+        "config_sha256": "60597bac737a20766591fe24d1315df9a3811dc3509e69bc394cdee19eccbae7",
+        "model_card_sha256": "5c388e5b6df184359af472b665a4318b8da8948455dcc39eb48de408ad2d693c"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-it_IT-serena-high/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-it_IT-serena-high/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-it_IT-serena-high/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-it_IT-serena-high/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-it_IT-serena-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "it/it_IT/serena/medium/it_IT-serena-medium.onnx",
+        "model_sha256": "fe4e26b2c1236e2a44d2e295cad564d94a0d8b0a9fca1ccdfd70dd4af3116eb5",
+        "model_size": 63516051,
+        "config_sha256": "14cb4995874138b2792ae07753b5540942124761af9ae6609f9b520f28837881",
+        "model_card_sha256": "1d0dbdc0182d19f6510fd3dcd2893587912a65f8cafe6da57754863f168bbe7e"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-it_IT-serena-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-it_IT-serena-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-it_IT-serena-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-it_IT-serena-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-nl_BE-rdh-x_low",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "nl/nl_BE/rdh/x_low/nl_BE-rdh-x_low.onnx",
+        "model_sha256": "fe43651248219b4e816e47d9708f2812f2a09af99470ed822113f3e913430d52",
+        "model_size": 20628813,
+        "config_sha256": "15724b7ef0247d566d9c2bac252c1b0b6ec9ceb7ccbb2c0a0d1ed57bf03b4f5d",
+        "model_card_sha256": "93803121905ddba966ad0ea89fdf26b7e34f1f700c0c3bbbd504fdeaede98009"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-nl_BE-rdh-x_low/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-nl_BE-rdh-x_low/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-nl_BE-rdh-x_low/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-nl_BE-rdh-x_low/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 1,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "independent",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-nl_NL-mls-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "nl/nl_NL/mls/medium/nl_NL-mls-medium.onnx",
+        "model_sha256": "88312e0fbf505b87caf2373d94c1384892e86b1bf2ee482cf65dc8ba179cc7d3",
+        "model_size": 76584246,
+        "config_sha256": "6ddb215d38f1392ab935ad45441b82ada1eeae0452a2d6849ed71ea4f2e0aa63",
+        "model_card_sha256": "73d70ff5a8501a80335498135bd773cd9ae01133cf0ac33916538f4d51e13e6e"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-nl_NL-mls-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-nl_NL-mls-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-nl_NL-mls-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-nl_NL-mls-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 52,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
+      }
+    },
+    {
+      "id": "piper-no_NO-nvcc-medium",
+      "legacy_id": null,
+      "engine": "piper-vits",
+      "upstream": {
+        "repository": "rhasspy/piper-voices",
+        "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model": "no/no_NO/nvcc/medium/no_NO-nvcc-medium.onnx",
+        "model_sha256": "3f51702946d9544898440a1a66906155661a9d680ee103130ff68f73360b512e",
+        "model_size": 76770227,
+        "config_sha256": "98410e911e5a9076ac4677a79b08b20f98c54f550c4388e29978f6bafa32b83d",
+        "model_card_sha256": "309bb60e631d9c826e862bb0f5732eefd9d2fc4a2ca442b8f93fcf69c78cb3bd"
+      },
+      "evidence": {
+        "verification": "licensing/evidence/voices/additional/piper-no_NO-nvcc-medium/verification.json",
+        "model_card": "licensing/evidence/voices/additional/piper-no_NO-nvcc-medium/MODEL_CARD",
+        "configuration": "licensing/evidence/voices/additional/piper-no_NO-nvcc-medium/CONFIG.json",
+        "repository_files": "licensing/evidence/voices/additional/piper-no_NO-nvcc-medium/repository-files.json"
+      },
+      "phoneme_type": "espeak",
+      "num_speakers": 10,
+      "licensing": {
+        "model_license": null,
+        "dataset_license": null,
+        "base_model_license": null,
+        "creator": null,
+        "evidence_urls": [],
+        "attribution": [],
+        "review_notes": [
+          "Additional upstream candidate.",
+          "Expected model SHA256 obtained from LFS metadata.",
+          "Model binary not yet independently verified."
+        ]
+      },
+      "upstream_training_review": {
+        "listed": true,
+        "group": "independent",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "model_weight_license_granted": false
+      },
+      "verification": {
+        "basic_identity_recorded": true,
+        "model_bytes_verified": false,
+        "creator_model_identity_verified": false,
+        "model_license_reviewed": false,
+        "training_provenance_reviewed": false,
+        "base_model_reviewed": false,
+        "attribution_reviewed": false,
+        "host_synthesis_tested": false,
+        "device_tested": false,
+        "archive_verified": false
+      },
+      "distribution": {
+        "approved": false,
+        "archive_sha256": null,
+        "archive_size": null,
+        "url": null
       }
     }
   ]

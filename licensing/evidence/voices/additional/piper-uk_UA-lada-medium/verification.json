@@ -1,0 +1,21 @@
+{
+  "id": "piper-uk_UA-lada-medium",
+  "language": "uk",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "Apache 2.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx",
+  "expected_model_sha256": "12a880820fa1088643a46c8d483624ca7df7bdca945c3496f5f9fa4386c75317",
+  "expected_model_size": 63221984,
+  "model_card_sha256": "62a27a3c622e5108f7c8da5d6a73046d16ba162ebcfd4a33bc9848d7a0a499bc",
+  "config_sha256": "75fd595669f0777880f9a0d9d6548151ffe827e799fb67a069ce50af90a1993a",
+  "phoneme_type": "espeak",
+  "espeak_voice": "uk",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

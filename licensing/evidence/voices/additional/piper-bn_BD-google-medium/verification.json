@@ -1,0 +1,21 @@
+{
+  "id": "piper-bn_BD-google-medium",
+  "language": "bn",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC BY-SA 4.0, plus the [CMU Indic license][cmu] for speaker `rm`",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "bn/bn_BD/google/medium/bn_BD-google-medium.onnx",
+  "expected_model_sha256": "825dd8c2315957e0287a14b9744eca1852a688bc369ae33cf8d005b28d9e4ab1",
+  "expected_model_size": 76782515,
+  "model_card_sha256": "9f50140a18a684ea06ffe273388b211736d0aa7569d341bf8245acb8b5846ec4",
+  "config_sha256": "d33f871f293f8351498884ee61b23eba39daf92e760e997d7532d819258788fb",
+  "phoneme_type": "espeak",
+  "espeak_voice": "bn",
+  "sample_rate": 22050,
+  "num_speakers": 16,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

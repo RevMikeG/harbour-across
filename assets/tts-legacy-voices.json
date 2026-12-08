@@ -1648,6 +1648,16 @@
       "quality": "medium",
       "size": 59983326,
       "engine": "piper-vits"
+    },
+    {
+      "id": "piper-sv_SE-nst-medium",
+      "name": "NST",
+      "language": "sv",
+      "region": "SE",
+      "locale": "sv_SE",
+      "quality": "medium",
+      "engine": "piper-vits",
+      "size": 59854831
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "id": "piper-it_IT-serena-high",
+  "language": "it",
+  "training_group": "independent",
+  "dataset_license_reported": "CC BY 4.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "it/it_IT/serena/high/it_IT-serena-high.onnx",
+  "expected_model_sha256": "7462fbdf03727fb4c0c161286ad538fe6436b7e4b1c3059ef52930032475955f",
+  "expected_model_size": 114204024,
+  "model_card_sha256": "5c388e5b6df184359af472b665a4318b8da8948455dcc39eb48de408ad2d693c",
+  "config_sha256": "60597bac737a20766591fe24d1315df9a3811dc3509e69bc394cdee19eccbae7",
+  "phoneme_type": "espeak",
+  "espeak_voice": "it",
+  "sample_rate": 22050,
+  "num_speakers": 1,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

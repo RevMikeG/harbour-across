@@ -1,0 +1,21 @@
+{
+  "id": "piper-gu_IN-google-medium",
+  "language": "gu",
+  "training_group": "hifi_tts_92",
+  "dataset_license_reported": "CC BY-SA 4.0",
+  "distribution_approved": false,
+  "repository": "rhasspy/piper-voices",
+  "revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "model": "gu/gu_IN/google/medium/gu_IN-google-medium.onnx",
+  "expected_model_sha256": "3286099de6e8850145f4a0fc8e4b294b7f3120af77e756e4fa71b4329bbb04d7",
+  "expected_model_size": 76821427,
+  "model_card_sha256": "4ca041ef4ccf53452012617144709dc384b256dfe0a9629efd724d76466ce271",
+  "config_sha256": "056138f67848530afde5aa781c5a8df655574a1d86710b380cfe62f81ebd3de2",
+  "phoneme_type": "espeak",
+  "espeak_voice": "gu",
+  "sample_rate": 22050,
+  "num_speakers": 35,
+  "model_bytes_verified": false,
+  "host_tested": false,
+  "device_tested": false
+}

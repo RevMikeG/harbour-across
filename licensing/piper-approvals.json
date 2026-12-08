@@ -55,6 +55,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 3.0 ES",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -103,7 +122,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC BY-SA 3.0 ES",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-ca_ES-upc_pau-x_low",
@@ -151,7 +179,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC BY-SA 3.0 ES",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-cs_CZ-jirka-medium",
@@ -195,6 +232,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -239,6 +295,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -283,6 +358,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -327,6 +421,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -416,6 +529,15 @@
         "host_installer_tested": true,
         "device_tested": true,
         "distribution": "development"
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "Public domain",
+        "status": "permissive-training-chain-reported"
       }
     },
     {
@@ -460,6 +582,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -504,6 +645,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -548,6 +708,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -637,6 +816,14 @@
         "host_installer_tested": true,
         "device_tested": true,
         "distribution": "development"
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": false,
+        "model_weight_license_granted": false,
+        "status": "hold",
+        "reason": "Unreleased base model ancestry unresolved."
       }
     },
     {
@@ -681,6 +868,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -770,6 +976,15 @@
         "host_installer_tested": true,
         "device_tested": true,
         "distribution": "development"
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "Public domain (fine-tuned from `en_US-kristin-medium`)",
+        "status": "permissive-training-chain-reported"
       }
     },
     {
@@ -859,6 +1074,15 @@
         "host_installer_tested": true,
         "device_tested": true,
         "distribution": "development"
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "Public domain",
+        "status": "permissive-training-chain-reported"
       }
     },
     {
@@ -907,7 +1131,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-en_US-ljspeech-high",
@@ -992,6 +1225,15 @@
         "host_installer_tested": true,
         "device_tested": true,
         "distribution": "development"
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "Public domain",
+        "status": "permissive-training-chain-reported"
       }
     },
     {
@@ -1082,6 +1324,15 @@
         "host_installer_tested": true,
         "device_tested": true,
         "distribution": "development"
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "Public domain",
+        "status": "permissive-training-chain-reported"
       }
     },
     {
@@ -1171,6 +1422,15 @@
         "host_installer_tested": true,
         "device_tested": true,
         "distribution": "development"
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "Public domain",
+        "status": "permissive-training-chain-reported"
       }
     },
     {
@@ -1215,6 +1475,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "Apache 2.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1263,7 +1542,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "Public domain",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-es_ES-davefx-medium",
@@ -1307,6 +1595,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1351,6 +1658,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 3.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1395,6 +1721,14 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": false,
+        "model_weight_license_granted": false,
+        "status": "hold",
+        "reason": "Source recording rights unresolved."
       }
     },
     {
@@ -1439,6 +1773,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC BY 4.0, synthetic recordings ([see below](#synthetic-recordings))",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1483,6 +1836,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1527,6 +1899,14 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": false,
+        "model_weight_license_granted": false,
+        "status": "hold",
+        "reason": "Podcast and speaker permissions unresolved."
       }
     },
     {
@@ -1571,6 +1951,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1615,6 +2014,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1659,6 +2077,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1703,6 +2140,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1747,6 +2203,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1791,6 +2266,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1835,6 +2329,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -1883,7 +2396,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-kk_KZ-issai-high",
@@ -1931,7 +2453,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-kk_KZ-raya-x_low",
@@ -1979,7 +2510,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-ne_NP-chitwan-medium",
@@ -2023,6 +2563,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2067,6 +2626,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2115,7 +2693,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC BY-SA 4.0",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-nl_BE-nathalie-medium",
@@ -2159,6 +2746,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2207,7 +2813,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-nl_NL-alex-medium",
@@ -2251,6 +2866,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2295,6 +2929,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2339,6 +2992,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2383,6 +3055,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2427,6 +3118,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2471,6 +3181,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2515,6 +3244,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2559,6 +3307,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2603,6 +3370,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2647,6 +3433,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2691,6 +3496,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2735,6 +3559,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "rdh",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "nl_BE-rdh-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+        "model_card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+        "dataset_license": "CC0-1.0",
+        "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2779,6 +3622,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2823,6 +3685,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -2871,7 +3752,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-uk_UA-lada-x_low",
@@ -2919,7 +3809,16 @@
         "archive_size": null,
         "url": null
       },
-      "effective_phoneme_type": "espeak"
+      "effective_phoneme_type": "espeak",
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "Apache 2.0",
+        "status": "permissive-training-chain-reported"
+      }
     },
     {
       "id": "piper-uk_UA-ukrainian_tts-medium",
@@ -2963,6 +3862,15 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "independent",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
       }
     },
     {
@@ -3007,6 +3915,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC BY 4.0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -3051,6 +3978,25 @@
         "archive_sha256": null,
         "archive_size": null,
         "url": null
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": true,
+        "model_weight_license_granted": false,
+        "group": "hifi_tts_92",
+        "dataset_license": "CC0",
+        "status": "permissive-training-chain-reported"
+      },
+      "base_model_evidence": {
+        "id": "en_US-hifi_tts_92-medium",
+        "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+        "model_card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+        "model_card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+        "dataset_license": "CC-BY-4.0",
+        "dataset_url": "https://www.openslr.org/109/",
+        "training_from_scratch_reported": true,
+        "model_weight_license_resolved": false
       }
     },
     {
@@ -3126,6 +4072,14 @@
         "host_installer_tested": true,
         "device_tested": true,
         "distribution": "development"
+      },
+      "upstream_training_review": {
+        "source_revision": "71d01e8d40ca78e66723047d4464b445fa47e1ff",
+        "source": "licensing/evidence/voices/piper-upstream/COMMERCIAL_USE.md",
+        "listed": false,
+        "model_weight_license_granted": false,
+        "status": "creator-direct-review",
+        "reason": "Original creator model; distinct from the modern upstream Cori Medium."
       }
     }
   ]

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "piper-nl_BE-rdh-medium",
+    "language": "nl",
+    "training_group": "rdh",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-ar_JO-clartts-medium",
+    "language": "ar",
+    "training_group": "rdh",
+    "dataset_license_reported": "CC BY 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-bg_BG-dimitar-medium",
+    "language": "bg",
+    "training_group": "rdh",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-en_US-mike-medium",
+    "language": "en",
+    "training_group": "rdh",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-nl_BE-flemishguy-medium",
+    "language": "nl",
+    "training_group": "rdh",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-en_US-hifi_tts_92-medium",
+    "language": "en",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-af_ZA-google-medium",
+    "language": "af",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY-SA 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-bn_BD-google-medium",
+    "language": "bn",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY-SA 4.0, plus the [CMU Indic license][cmu] for speaker `rm`",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-de_DE-kerstin-medium",
+    "language": "de",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-en_GB-jenny_dioco-medium",
+    "language": "en",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "[Custom][jenny]",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-en_US-kathleen-medium",
+    "language": "en",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-et_EE-news-medium",
+    "language": "et",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-gu_IN-google-medium",
+    "language": "gu",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY-SA 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-kn_IN-google-medium",
+    "language": "kn",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY-SA 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-mr_IN-google-medium",
+    "language": "mr",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY-SA 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-pt_PT-tugão-medium",
+    "language": "pt",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-si_LK-google-medium",
+    "language": "si",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY-SA 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-ta_IN-google-medium",
+    "language": "ta",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "CC BY-SA 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-uk_UA-lada-medium",
+    "language": "uk",
+    "training_group": "hifi_tts_92",
+    "dataset_license_reported": "Apache 2.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-de_DE-mls-medium",
+    "language": "de",
+    "training_group": "independent",
+    "dataset_license_reported": "CC BY 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-el_GR-rapunzelina-medium",
+    "language": "el",
+    "training_group": "independent",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-fr_FR-mls-medium",
+    "language": "fr",
+    "training_group": "independent",
+    "dataset_license_reported": "CC BY 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-it_IT-serena-high",
+    "language": "it",
+    "training_group": "independent",
+    "dataset_license_reported": "CC BY 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-it_IT-serena-medium",
+    "language": "it",
+    "training_group": "independent",
+    "dataset_license_reported": "CC BY 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-nl_BE-rdh-x_low",
+    "language": "nl",
+    "training_group": "independent",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-nl_NL-mls-medium",
+    "language": "nl",
+    "training_group": "independent",
+    "dataset_license_reported": "CC BY 4.0",
+    "distribution_approved": false
+  },
+  {
+    "id": "piper-no_NO-nvcc-medium",
+    "language": "no",
+    "training_group": "independent",
+    "dataset_license_reported": "CC0",
+    "distribution_approved": false
+  }
+]

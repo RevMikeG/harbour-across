@@ -1,0 +1,42 @@
+{
+  "rdh": {
+    "id": "nl_BE-rdh-medium",
+    "card": "licensing/evidence/voices/base-models/RDH-MODEL_CARD",
+    "dataset": "Dutch Flemish TTS",
+    "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+    "dataset_license": "CC0-1.0",
+    "attribution": [
+      "RDH Dutch Flemish TTS dataset",
+      "https://github.com/r-dh/dutch-vl-tts"
+    ],
+    "card_sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+    "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+    "trained_from_scratch_reported": true,
+    "lessac_ancestry_reported": false,
+    "model_weight_license": null,
+    "redistribution_approved": false
+  },
+  "hifi_tts_92": {
+    "id": "en_US-hifi_tts_92-medium",
+    "card": "licensing/evidence/voices/base-models/HIFI-TTS-92-MODEL_CARD",
+    "dataset": "Hi-Fi Multi-Speaker English TTS Dataset",
+    "dataset_url": "https://www.openslr.org/109/",
+    "dataset_license": "CC-BY-4.0",
+    "attribution": [
+      "Hi-Fi Multi-Speaker English TTS Dataset",
+      "NVIDIA Corporation",
+      "Bakhturina, Lavrukhin, Ginsburg and Zhang",
+      "Interspeech 2021",
+      "https://arxiv.org/abs/2104.01497",
+      "https://www.openslr.org/109/",
+      "Cori Samuel, reader 92",
+      "https://librivox.org"
+    ],
+    "card_sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700",
+    "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+    "trained_from_scratch_reported": true,
+    "lessac_ancestry_reported": false,
+    "model_weight_license": null,
+    "redistribution_approved": false
+  }
+}

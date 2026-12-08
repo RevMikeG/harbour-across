@@ -1,9 +1,9 @@
 Name: harbour-across
 Version: 0.3.0
-Release: 9
+Release: 10
 Summary: Native offline translator for Sailfish OS
 License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
-URL: https://github.com/RevMikeG/harbour-lingua
+URL: https://github.com/RevMikeG/harbour-across
 Source0: %{name}-%{version}.tar.gz
 ExclusiveArch: aarch64
 Requires: sailfishsilica-qt5
@@ -42,6 +42,12 @@ cp -a qml licenses ocr-sha256.txt tts-voices.json %{buildroot}%{_datadir}/%{name
 %{_datadir}/%{name}/
 
 %changelog
+* Sun Dec 06 2026 Mike Green - 0.3.0-10
+- Add individual neural voice licensing information.
+- Add voice attribution and archive checksum details.
+- Expand application licensing acknowledgements.
+- Update repository references following rename to Across.
+- Retain all existing offline translation functionality.
 * Sun Dec 06 2026 Mike Green - 0.3.0-9
 - Internal Alpha 9 release engineering.
 - Update provisional licensing metadata.

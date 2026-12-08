@@ -81,6 +81,13 @@ Page {
             contentHeight: details.height + 2*Theme.paddingMedium
             menu: ContextMenu {
                 MenuItem {
+                    text: qsTr("Licence and attribution")
+                    onClicked: pageStack.push(
+                        Qt.resolvedUrl("VoiceLicencePage.qml"),
+                        { voice: item.voice }
+                    )
+                }
+                MenuItem {
                     text: qsTr("Remove voice")
                     visible: item.installed
                     enabled: !voiceModels.busy && !tts.busy
@@ -102,6 +109,15 @@ Page {
                     wrapMode: Text.Wrap
                     text: voiceModels.localeName(item.voice.locale)+" — "+item.voice.name
                     color: item.highlighted ? Theme.highlightColor : Theme.primaryColor
+                }
+                Label {
+                    width: parent.width
+                    wrapMode: Text.Wrap
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: Theme.secondaryColor
+                    text: item.voice.license
+                          ? qsTr("Licence: %1").arg(item.voice.license)
+                          : qsTr("Licence review pending")
                 }
                 Label {
                     width: parent.width

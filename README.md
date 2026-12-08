@@ -7,18 +7,18 @@
 <p align="center"><strong>Native, private, offline translation for Sailfish OS.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/RevMikeG/harbour-lingua/releases">Releases</a> ·
+  <a href="https://github.com/RevMikeG/harbour-across/releases">Releases</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#roadmap">Roadmap</a> ·
-  <a href="https://github.com/RevMikeG/harbour-lingua/issues">Feedback</a>
+  <a href="https://github.com/RevMikeG/harbour-across/issues">Feedback</a>
 </p>
 
 Across is a native Sailfish OS translation app that runs neural translation and image text recognition directly on your phone. Download the languages you need, then translate without an internet connection — at home, while travelling, or wherever connectivity is limited.
 
 No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
 
-> **0.2.0 Beta (published as Lingua):** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
+> **0.2.0 Beta (published as Lingua):** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-across/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
 
 > **0.3.0 development branch:** Offline speech recognition and neural speech synthesis are under testing. The voice catalogue currently lists 173 archives across 42 languages and 47 locales. Availability and compatibility vary by voice. Public binary distribution is pending licence and corresponding-source review.
 
@@ -70,7 +70,7 @@ The 0.3.0 development version is renamed Across. It uses a distinct package and 
 
 Across currently targets 64-bit ARM (AArch64) Sailfish OS devices. Development uses the SailfishOS-5.1.0.11-aarch64 SDK target.
 
-For the earlier Lingua beta, download the AArch64 RPM from the [0.2.0 Beta release](https://github.com/RevMikeG/harbour-lingua/releases/tag/v0.2.0-beta). The release also includes the corresponding source archive and SHA-256 checksums.
+For the earlier Lingua beta, download the AArch64 RPM from the [0.2.0 Beta release](https://github.com/RevMikeG/harbour-across/releases/tag/v0.2.0-beta). The release also includes the corresponding source archive and SHA-256 checksums.
 
 Transfer the RPM to your phone and install it using Sailfish OS's local package installation facilities, or use `pkcon install-local` from the terminal with appropriate privileges. Launch Across normally from the application grid.
 
@@ -165,7 +165,7 @@ The roadmap describes planned development, not guaranteed release dates.
 
 Across is developed by Mike Green. Feedback from the Sailfish community is especially welcome, including language model availability, translation quality, OCR accuracy, device compatibility and usability.
 
-Please use [GitHub Issues](https://github.com/RevMikeG/harbour-lingua/issues) to report problems or suggest improvements. Include your Across version, Sailfish OS version, device model and steps to reproduce the problem. Avoid sharing private translation text or photographs in public reports.
+Please use [GitHub Issues](https://github.com/RevMikeG/harbour-across/issues) to report problems or suggest improvements. Include your Across version, Sailfish OS version, device model and steps to reproduce the problem. Avoid sharing private translation text or photographs in public reports.
 
 ## Building from source
 
@@ -176,7 +176,7 @@ The current build targets Sailfish OS AArch64 using the Sailfish SDK (developmen
 On the development host:
 
 ```sh
-git clone https://github.com/RevMikeG/harbour-lingua.git
+git clone https://github.com/RevMikeG/harbour-across.git
 cd harbour-lingua
 
 # Debian host dependency for generating launcher icons:

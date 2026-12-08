@@ -24,7 +24,7 @@ cat > "$tmp/notes.md" <<EOF
 M2M-100 418M, converted to CTranslate2 4.6.0 INT8 for Lingua.
 
 Upstream: https://huggingface.co/facebook/m2m100_418M/tree/$rev
-Conversion: https://github.com/RevMikeG/harbour-lingua/blob/main/scripts/prepare-m2m100.py
+Conversion: https://github.com/RevMikeG/harbour-across/blob/main/scripts/prepare-m2m100.py
 The upstream model card declares MIT; the Fairseq MIT notice and conversion manifest are attached.
 100 languages; quality varies by direction. Experimental native Sailfish pack.
 EOF

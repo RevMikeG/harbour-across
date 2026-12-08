@@ -24,6 +24,6 @@ Original Lingua code is licensed under MPL-2.0. Third-party components and langu
 
 ## Feedback
 
-Please report reproducible issues at https://github.com/RevMikeG/harbour-lingua/issues, including device model, Sailfish OS version and language pair. Do not include private text or images.
+Please report reproducible issues at https://github.com/RevMikeG/harbour-across/issues, including device model, Sailfish OS version and language pair. Do not include private text or images.
 
 Lingua — your words, your device.

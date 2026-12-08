@@ -3,7 +3,7 @@ Version: 0.0.1
 Release: 0.1.alpha1
 Summary: Lingua offline translation engine preview
 License: MPL-2.0 AND MIT
-URL: https://github.com/RevMikeG/harbour-lingua
+URL: https://github.com/RevMikeG/harbour-across
 Source0: %{name}-%{version}.tar.gz
 ExclusiveArch: aarch64
 

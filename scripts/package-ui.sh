@@ -138,6 +138,10 @@ done
 install -Dm644 assets/tts-voices.json \
   "$stage/$name/tts-voices.json"
 
+install -Dm644 assets/tts-legacy-voices.json \
+  "$stage/$name/tts-legacy-voices.json"
+
+
 
 
 # Private neural TTS engine

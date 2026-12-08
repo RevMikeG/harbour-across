@@ -78,6 +78,34 @@ public:
             }
         }
 
+        QFile legacyFile(
+            "/usr/share/harbour-across/tts-legacy-voices.json"
+        );
+
+        if(legacyFile.open(QIODevice::ReadOnly)) {
+            const QJsonArray array=
+                QJsonDocument::fromJson(legacyFile.readAll())
+                .object().value("voices").toArray();
+
+            for(const auto &entry:array) {
+                QVariantMap voice=
+                    entry.toObject().toVariantMap();
+
+                const QString id=voice.value("id").toString();
+
+                if(!QRegularExpression(
+                    "^[A-Za-z0-9_-]{1,160}$"
+                ).match(id).hasMatch())
+                    continue;
+
+                voice.remove("url");
+                voice.remove("sha256");
+                voice["legacyOnly"]=true;
+
+                legacyVoices.append(voice);
+            }
+        }
+
         timeout.setSingleShot(true);
 
         connect(&timeout,&QTimer::timeout,this,[this](){
@@ -126,6 +154,22 @@ public:
 
         for(const QVariant &entry:voices) {
             const QVariantMap voice=entry.toMap();
+
+            if(language.isEmpty()
+                || voice.value("language").toString()
+                    ==language)
+                result.append(voice);
+        }
+
+        for(const QVariant &entry:legacyVoices) {
+            const QVariantMap voice=entry.toMap();
+            const QString id=voice.value("id").toString();
+
+            if(!downloadInfo(id).isEmpty())
+                continue;
+
+            if(!installed(id))
+                continue;
 
             if(language.isEmpty()
                 || voice.value("language").toString()
@@ -237,7 +281,7 @@ public:
         if(busy() || playbackBusy || installed(id))
             return;
 
-        const QVariantMap voice=info(id);
+        const QVariantMap voice=downloadInfo(id);
 
         if(voice.isEmpty())
             return;
@@ -278,8 +322,24 @@ signals:
     void inventoryChanged();
 
 private:
-    QVariantMap info(const QString &id) const {
+    QVariantMap downloadInfo(const QString &id) const {
         for(const QVariant &entry:voices) {
+            const QVariantMap voice=entry.toMap();
+
+            if(voice.value("id").toString()==id)
+                return voice;
+        }
+
+        return QVariantMap();
+    }
+
+    QVariantMap info(const QString &id) const {
+        const QVariantMap currentInfo=downloadInfo(id);
+
+        if(!currentInfo.isEmpty())
+            return currentInfo;
+
+        for(const QVariant &entry:legacyVoices) {
             const QVariantMap voice=entry.toMap();
 
             if(voice.value("id").toString()==id)
@@ -517,6 +577,7 @@ private:
     }
 
     QVariantList voices;
+    QVariantList legacyVoices;
 
     QNetworkAccessManager network;
     QNetworkReply *reply=nullptr;

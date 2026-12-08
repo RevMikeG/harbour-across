@@ -10,6 +10,13 @@
 
 #include <QString>
 #include <QtGlobal>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QCryptographicHash>
+#include <QSet>
+#include <QDirIterator>
+
 #include <QStringList>
 #include <QDir>
 #include <QFile>
@@ -42,9 +49,15 @@ inline QString modelPath(const QString &root)
 
 inline QString sharedDataPath()
 {
+#ifdef ACROSS_TEST_ESPEAK_DATA_PATH
+    return QString::fromUtf8(
+        ACROSS_TEST_ESPEAK_DATA_PATH
+    );
+#else
     return QStringLiteral(
         "/usr/share/harbour-across/espeak-ng-data"
     );
+#endif
 }
 
 inline bool validEspeakData(const QString &path)
@@ -69,10 +82,64 @@ inline bool validEspeakData(const QString &path)
     return true;
 }
 
+inline QString sharedDataRevision()
+{
+    return QStringLiteral(
+        "ed530aa113046142eb5115cf2fc9157854d0ffe1"
+    );
+}
+
+inline QJsonObject voiceManifest(const QString &root)
+{
+    QFile file(root+"/across-voice.json");
+
+    if(!file.open(QIODevice::ReadOnly)
+       || file.size()>262144)
+        return QJsonObject();
+
+    QJsonParseError error;
+
+    const QJsonDocument document=
+        QJsonDocument::fromJson(file.readAll(),&error);
+
+    if(error.error!=QJsonParseError::NoError
+       || !document.isObject())
+        return QJsonObject();
+
+    return document.object();
+}
+
+inline bool validSharedManifest(const QString &root)
+{
+    const QJsonObject manifest=voiceManifest(root);
+
+    const QJsonObject phonemization=
+        manifest.value("phonemization").toObject();
+
+    return manifest.value("schema").toInt()==1
+        && manifest.value("id").toString()
+            ==QFileInfo(root).fileName()
+        && manifest.value("engine").toString()
+            =="sherpa-onnx-vits"
+        && phonemization.value("mode").toString()
+            =="shared-espeak-ng"
+        && phonemization.value("source_revision").toString()
+            ==sharedDataRevision();
+}
+
 inline QString dataPath(const QString &root)
 {
     const QString legacy=root+"/espeak-ng-data";
     const QString shared=sharedDataPath();
+
+    // Explicit Across-format voice packs require shared data.
+    if(QFileInfo::exists(root+"/across-voice.json")) {
+        if(validSharedManifest(root)
+           && validEspeakData(shared))
+            return shared;
+
+        return QString();
+    }
 
     // Controlled Alpha 12 shared data experiment.
     if(qgetenv("ACROSS_TEST_SHARED_ESPEAK")=="1"
@@ -95,6 +162,119 @@ inline bool valid(const QString &root)
         && QFileInfo(modelPath(root)).size()>0
         && QFileInfo(root+"/tokens.txt").size()>0
         && !dataPath(root).isEmpty();
+}
+
+inline bool verifyManifestFiles(
+    const QString &root,
+    const std::atomic<bool> *cancelled=nullptr
+) {
+    if(!QFileInfo::exists(root+"/across-voice.json"))
+        return true; // Legacy voice pack.
+
+    if(!validSharedManifest(root))
+        return false;
+
+    const QJsonObject manifest=voiceManifest(root);
+    const QJsonArray files=manifest.value("files").toArray();
+
+    if(files.isEmpty() || files.size()>100)
+        return false;
+
+    const QRegularExpression safeName(
+        "^[A-Za-z0-9_.-]{1,200}$"
+    );
+
+    const QRegularExpression safeHash(
+        "^[0-9a-f]{64}$"
+    );
+
+    QSet<QString> seen;
+
+    for(const auto &entry:files) {
+        if(cancelled && cancelled->load())
+            return false;
+
+        const QJsonObject item=entry.toObject();
+
+        const QString name=item.value("name").toString();
+        const QString expected=item.value("sha256").toString();
+
+        if(!safeName.match(name).hasMatch()
+           || name=="."
+           || name==".."
+           || name=="across-voice.json"
+           || seen.contains(name)
+           || !safeHash.match(expected).hasMatch())
+            return false;
+
+        const QFileInfo info(root+"/"+name);
+
+        if(!info.isFile() || info.isSymLink())
+            return false;
+
+        const double size=item.value("size").toDouble(-1);
+
+        if(size<=0 || size!=double(info.size()))
+            return false;
+
+        QFile file(info.absoluteFilePath());
+
+        if(!file.open(QIODevice::ReadOnly))
+            return false;
+
+        QCryptographicHash hash(
+            QCryptographicHash::Sha256
+        );
+
+        while(!file.atEnd()) {
+            if(cancelled && cancelled->load())
+                return false;
+
+            const QByteArray chunk=file.read(65536);
+
+            if(chunk.isEmpty())
+                return false;
+
+            hash.addData(chunk);
+        }
+
+        if(hash.result().toHex()!=expected.toLatin1())
+            return false;
+
+        seen.insert(name);
+    }
+
+    if(!seen.contains("tokens.txt")
+       || !seen.contains(QFileInfo(modelPath(root)).fileName())
+       || !seen.contains("MODEL_CARD")
+       || !seen.contains("LICENSING.md"))
+        return false;
+
+    QDirIterator iterator(
+        root,
+        QDir::AllEntries | QDir::NoDotAndDotDot |
+        QDir::Hidden | QDir::System,
+        QDirIterator::Subdirectories
+    );
+
+    while(iterator.hasNext()) {
+        iterator.next();
+
+        const QFileInfo file=iterator.fileInfo();
+
+        if(!file.isFile() || file.isSymLink())
+            return false;
+
+        const QString name=QDir(root).relativeFilePath(
+            file.absoluteFilePath()
+        );
+
+        if(name!="across-voice.json"
+           && !seen.contains(name))
+            return false;
+    }
+
+    return true;
 }
 
 inline QString extract(
@@ -276,6 +456,13 @@ inline QString extract(
 
     if(!valid(installed))
         return "Voice model files are incomplete";
+
+    if(!verifyManifestFiles(installed,cancelled)) {
+        if(cancelled && cancelled->load())
+            return "Installation cancelled";
+
+        return "Voice manifest verification failed";
+    }
 
     if(cancelled && cancelled->load())
         return "Installation cancelled";

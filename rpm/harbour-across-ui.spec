@@ -33,7 +33,7 @@ for size in 86 108 128 172; do
     install -Dm644 icons/$size.png %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/harbour-across.png
 done
 mkdir -p %{buildroot}%{_datadir}/%{name}
-cp -a qml licenses ocr-sha256.txt tts-voices.json espeak-ng-data %{buildroot}%{_datadir}/%{name}/
+cp -a qml licenses ocr-sha256.txt tts-voices.json tts-legacy-voices.json espeak-ng-data %{buildroot}%{_datadir}/%{name}/
 
 %files
 %{_bindir}/harbour-across

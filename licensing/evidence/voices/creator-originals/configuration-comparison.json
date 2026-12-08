@@ -1,0 +1,564 @@
+[
+  {
+    "id": "piper-en_GB-cori-high",
+    "changes": [
+      {
+        "field": "audio.quality",
+        "change": "modified",
+        "creator": "cori",
+        "upstream": "high"
+      },
+      {
+        "field": "dataset",
+        "change": "modified",
+        "creator": "training",
+        "upstream": "cori"
+      },
+      {
+        "field": "language.code",
+        "change": "modified",
+        "creator": "en",
+        "upstream": "en_GB"
+      },
+      {
+        "field": "language.country_english",
+        "change": "added_upstream",
+        "upstream": "Great Britain"
+      },
+      {
+        "field": "language.family",
+        "change": "added_upstream",
+        "upstream": "en"
+      },
+      {
+        "field": "language.name_english",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.name_native",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.region",
+        "change": "added_upstream",
+        "upstream": "GB"
+      }
+    ]
+  },
+  {
+    "id": "piper-en_GB-cori-medium",
+    "changes": [
+      {
+        "field": "audio.quality",
+        "change": "modified",
+        "creator": "cori-med",
+        "upstream": "medium"
+      },
+      {
+        "field": "dataset",
+        "change": "modified",
+        "creator": "training",
+        "upstream": "cori"
+      },
+      {
+        "field": "default_speaker_id",
+        "change": "added_upstream",
+        "upstream": 0
+      },
+      {
+        "field": "espeak.voice",
+        "change": "modified",
+        "creator": "en",
+        "upstream": "en-gb-x-rp"
+      },
+      {
+        "field": "hop_length",
+        "change": "added_upstream",
+        "upstream": 256
+      },
+      {
+        "field": "inference.noise_scale",
+        "change": "modified",
+        "creator": 0.667,
+        "upstream": 0.5
+      },
+      {
+        "field": "inference.noise_w",
+        "change": "modified",
+        "creator": 0.8,
+        "upstream": 0.333
+      },
+      {
+        "field": "language.code",
+        "change": "modified",
+        "creator": "en",
+        "upstream": "en_GB"
+      },
+      {
+        "field": "language.country_english",
+        "change": "added_upstream",
+        "upstream": "Great Britain"
+      },
+      {
+        "field": "language.family",
+        "change": "added_upstream",
+        "upstream": "en"
+      },
+      {
+        "field": "language.name_english",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.name_native",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.region",
+        "change": "added_upstream",
+        "upstream": "GB"
+      },
+      {
+        "field": "phoneme_counts",
+        "change": "added_upstream",
+        "upstream": {
+          " ": 263321,
+          "!": 959,
+          ",": 20830,
+          ".": 11965,
+          ":": 634,
+          ";": 1713,
+          "?": 998,
+          "b": 18493,
+          "d": 55657,
+          "e": 4067,
+          "f": 20929,
+          "h": 22754,
+          "i": 22066,
+          "j": 7071,
+          "k": 29027,
+          "l": 45427,
+          "m": 32575,
+          "n": 77626,
+          "p": 21349,
+          "r": 2,
+          "s": 54734,
+          "t": 83008,
+          "u": 10814,
+          "v": 24554,
+          "w": 23269,
+          "z": 29689,
+          "æ": 31370,
+          "ð": 34474,
+          "ŋ": 12067,
+          "ɐ": 26558,
+          "ɑ": 7301,
+          "ɒ": 30277,
+          "ɔ": 14093,
+          "ə": 87399,
+          "ɛ": 26278,
+          "ɜ": 9071,
+          "ɡ": 8562,
+          "ɪ": 97635,
+          "ɹ": 36566,
+          "ʃ": 16045,
+          "ʊ": 19681,
+          "ʌ": 16551,
+          "ʒ": 5240,
+          "ʲ": 8756,
+          "ˈ": 149058,
+          "ˌ": 29282,
+          "ː": 59690,
+          "θ": 4570,
+          "̩": 17,
+          "aɪ": 17776,
+          "aʊ": 6417,
+          "ɔɪ": 998,
+          "eɪ": 15793
+        }
+      },
+      {
+        "field": "phoneme_id_map.aɪ",
+        "change": "added_upstream",
+        "upstream": [
+          161
+        ]
+      },
+      {
+        "field": "phoneme_id_map.aʊ",
+        "change": "added_upstream",
+        "upstream": [
+          162
+        ]
+      },
+      {
+        "field": "phoneme_id_map.eɪ",
+        "change": "added_upstream",
+        "upstream": [
+          164
+        ]
+      },
+      {
+        "field": "phoneme_id_map.oʊ",
+        "change": "added_upstream",
+        "upstream": [
+          165
+        ]
+      },
+      {
+        "field": "phoneme_id_map.ɔɪ",
+        "change": "added_upstream",
+        "upstream": [
+          163
+        ]
+      },
+      {
+        "field": "phoneme_id_map.ɝ",
+        "change": "added_upstream",
+        "upstream": [
+          159
+        ]
+      },
+      {
+        "field": "phoneme_id_map.ʷ",
+        "change": "added_upstream",
+        "upstream": [
+          160
+        ]
+      },
+      {
+        "field": "phoneme_id_map.̊",
+        "change": "added_upstream",
+        "upstream": [
+          158
+        ]
+      },
+      {
+        "field": "phoneme_id_map.̝",
+        "change": "added_upstream",
+        "upstream": [
+          157
+        ]
+      },
+      {
+        "field": "phoneme_map",
+        "change": "removed_upstream",
+        "creator": {}
+      },
+      {
+        "field": "piper_version",
+        "change": "modified",
+        "creator": "1.0.0",
+        "upstream": "1.5.0"
+      },
+      {
+        "field": "vowel_clusters",
+        "change": "added_upstream",
+        "upstream": [
+          [
+            "a",
+            "ɪ"
+          ],
+          [
+            "a",
+            "ʊ"
+          ],
+          [
+            "e",
+            "ɪ"
+          ],
+          [
+            "o",
+            "ʊ"
+          ],
+          [
+            "ɔ",
+            "ɪ"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "piper-en_US-kristin-medium",
+    "changes": [
+      {
+        "field": "audio.quality",
+        "change": "modified",
+        "creator": "kristin",
+        "upstream": "medium"
+      },
+      {
+        "field": "dataset",
+        "change": "modified",
+        "creator": "training",
+        "upstream": "kristin"
+      },
+      {
+        "field": "language.code",
+        "change": "modified",
+        "creator": "en",
+        "upstream": "en_US"
+      },
+      {
+        "field": "language.country_english",
+        "change": "added_upstream",
+        "upstream": "United States"
+      },
+      {
+        "field": "language.family",
+        "change": "added_upstream",
+        "upstream": "en"
+      },
+      {
+        "field": "language.name_english",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.name_native",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.region",
+        "change": "added_upstream",
+        "upstream": "US"
+      }
+    ]
+  },
+  {
+    "id": "piper-en_US-norman-medium",
+    "changes": [
+      {
+        "field": "audio.quality",
+        "change": "modified",
+        "creator": "norman",
+        "upstream": "medium"
+      },
+      {
+        "field": "dataset",
+        "change": "modified",
+        "creator": "training",
+        "upstream": "norman"
+      },
+      {
+        "field": "language.code",
+        "change": "modified",
+        "creator": "en",
+        "upstream": "en_US"
+      },
+      {
+        "field": "language.country_english",
+        "change": "added_upstream",
+        "upstream": "United States"
+      },
+      {
+        "field": "language.family",
+        "change": "added_upstream",
+        "upstream": "en"
+      },
+      {
+        "field": "language.name_english",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.name_native",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.region",
+        "change": "added_upstream",
+        "upstream": "US"
+      }
+    ]
+  },
+  {
+    "id": "piper-en_US-ljspeech-medium",
+    "changes": [
+      {
+        "field": "audio.quality",
+        "change": "modified",
+        "creator": "lj-med",
+        "upstream": "medium"
+      },
+      {
+        "field": "dataset",
+        "change": "modified",
+        "creator": "training",
+        "upstream": "ljspeech"
+      },
+      {
+        "field": "inference.noise_w",
+        "change": "modified",
+        "creator": 0.8,
+        "upstream": 0.333
+      },
+      {
+        "field": "language.code",
+        "change": "modified",
+        "creator": "en",
+        "upstream": "en_US"
+      },
+      {
+        "field": "language.country_english",
+        "change": "added_upstream",
+        "upstream": "United States"
+      },
+      {
+        "field": "language.family",
+        "change": "added_upstream",
+        "upstream": "en"
+      },
+      {
+        "field": "language.name_english",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.name_native",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.region",
+        "change": "added_upstream",
+        "upstream": "US"
+      }
+    ]
+  },
+  {
+    "id": "piper-en_US-ljspeech-high",
+    "changes": [
+      {
+        "field": "audio.quality",
+        "change": "added_upstream",
+        "upstream": "high"
+      },
+      {
+        "field": "dataset",
+        "change": "added_upstream",
+        "upstream": "ljspeech"
+      },
+      {
+        "field": "inference.noise_w",
+        "change": "modified",
+        "creator": 0.8,
+        "upstream": 0.333
+      },
+      {
+        "field": "language",
+        "change": "added_upstream",
+        "upstream": {
+          "code": "en_US",
+          "family": "en",
+          "region": "US",
+          "name_native": "English",
+          "name_english": "English",
+          "country_english": "United States"
+        }
+      }
+    ]
+  },
+  {
+    "id": "piper-en_US-bryce-medium",
+    "changes": [
+      {
+        "field": "audio.quality",
+        "change": "modified",
+        "creator": "bryce",
+        "upstream": "medium"
+      },
+      {
+        "field": "dataset",
+        "change": "modified",
+        "creator": "training",
+        "upstream": "bryce"
+      },
+      {
+        "field": "language.code",
+        "change": "modified",
+        "creator": "en",
+        "upstream": "en_US"
+      },
+      {
+        "field": "language.country_english",
+        "change": "added_upstream",
+        "upstream": "United States"
+      },
+      {
+        "field": "language.family",
+        "change": "added_upstream",
+        "upstream": "en"
+      },
+      {
+        "field": "language.name_english",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.name_native",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.region",
+        "change": "added_upstream",
+        "upstream": "US"
+      }
+    ]
+  },
+  {
+    "id": "piper-en_US-john-medium",
+    "changes": [
+      {
+        "field": "audio.quality",
+        "change": "modified",
+        "creator": "john",
+        "upstream": "medium"
+      },
+      {
+        "field": "dataset",
+        "change": "modified",
+        "creator": "training",
+        "upstream": "john"
+      },
+      {
+        "field": "language.code",
+        "change": "modified",
+        "creator": "en",
+        "upstream": "en_US"
+      },
+      {
+        "field": "language.country_english",
+        "change": "added_upstream",
+        "upstream": "United States"
+      },
+      {
+        "field": "language.family",
+        "change": "added_upstream",
+        "upstream": "en"
+      },
+      {
+        "field": "language.name_english",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.name_native",
+        "change": "added_upstream",
+        "upstream": "English"
+      },
+      {
+        "field": "language.region",
+        "change": "added_upstream",
+        "upstream": "US"
+      }
+    ]
+  }
+]

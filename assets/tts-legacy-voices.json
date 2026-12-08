@@ -1568,6 +1568,86 @@
       "name": "Cori (Native Piper)",
       "size": 59820387,
       "engine": "piper-vits"
+    },
+    {
+      "id": "piper-en_GB-cori-high",
+      "name": "Cori",
+      "language": "en",
+      "region": "GB",
+      "locale": "en_GB",
+      "quality": "high",
+      "size": 108311434,
+      "engine": "piper-vits"
+    },
+    {
+      "id": "piper-en_GB-cori-original-medium",
+      "name": "Cori (Original)",
+      "language": "en",
+      "region": "GB",
+      "locale": "en_GB",
+      "quality": "medium",
+      "size": 59967806,
+      "engine": "piper-vits"
+    },
+    {
+      "id": "piper-en_US-kristin-medium",
+      "name": "Kristin",
+      "language": "en",
+      "region": "US",
+      "locale": "en_US",
+      "quality": "medium",
+      "size": 59970655,
+      "engine": "piper-vits"
+    },
+    {
+      "id": "piper-en_US-norman-medium",
+      "name": "Norman",
+      "language": "en",
+      "region": "US",
+      "locale": "en_US",
+      "quality": "medium",
+      "size": 59919123,
+      "engine": "piper-vits"
+    },
+    {
+      "id": "piper-en_US-ljspeech-medium",
+      "name": "LJSpeech",
+      "language": "en",
+      "region": "US",
+      "locale": "en_US",
+      "quality": "medium",
+      "size": 59903144,
+      "engine": "piper-vits"
+    },
+    {
+      "id": "piper-en_US-ljspeech-high",
+      "name": "LJSpeech",
+      "language": "en",
+      "region": "US",
+      "locale": "en_US",
+      "quality": "high",
+      "size": 108529663,
+      "engine": "piper-vits"
+    },
+    {
+      "id": "piper-en_US-bryce-medium",
+      "name": "Bryce",
+      "language": "en",
+      "region": "US",
+      "locale": "en_US",
+      "quality": "medium",
+      "size": 59980936,
+      "engine": "piper-vits"
+    },
+    {
+      "id": "piper-en_US-john-medium",
+      "name": "John",
+      "language": "en",
+      "region": "US",
+      "locale": "en_US",
+      "quality": "medium",
+      "size": 59983326,
+      "engine": "piper-vits"
     }
   ]
 }

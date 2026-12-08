@@ -1,0 +1,17 @@
+{
+  "id": "piper-en_US-bryce-medium",
+  "creator": "Bryce Beattie",
+  "retrieved_at": "2026-12-08T21:32:40.442090+00:00",
+  "creator_model_url": "https://sfo3.digitaloceanspaces.com/bkmdls/bryce.onnx",
+  "creator_config_url": "https://sfo3.digitaloceanspaces.com/bkmdls/bryce.onnx.json",
+  "creator_model_sha256": "dc9caa6c313199ffb5ac698b6e542fa6cba388aeaf2731e25262e33b9810aef1",
+  "creator_config_sha256": "7609b52cb210d56a0eaaf6aaeb3e5b2d230fd6f5a48659bdf1c073a7de7ee78a",
+  "creator_model_size": 63531379,
+  "pinned_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "pinned_model_sha256": "dc9caa6c313199ffb5ac698b6e542fa6cba388aeaf2731e25262e33b9810aef1",
+  "pinned_config_sha256": "7ceb1bc4af6d4e41b6d1edbb86c67e91e01eaa71f66db4cd0ae92ac704d415be",
+  "model_exact_match": true,
+  "config_exact_match": false,
+  "config_semantic_match": false,
+  "distribution_approved": false
+}

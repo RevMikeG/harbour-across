@@ -1,0 +1,17 @@
+{
+  "id": "piper-en_US-ljspeech-high",
+  "creator": "Bryce Beattie",
+  "retrieved_at": "2026-12-08T21:32:32.634139+00:00",
+  "creator_model_url": "https://sfo3.digitaloceanspaces.com/bkmdls/ljspeech.onnx",
+  "creator_config_url": "https://sfo3.digitaloceanspaces.com/bkmdls/ljspeech.onnx.json",
+  "creator_model_sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+  "creator_config_sha256": "c277566ff3eb715a97fb99b56d9b7de53d9b3b0dab6420f87a32cc214253811f",
+  "creator_model_size": 114199011,
+  "pinned_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "pinned_model_sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+  "pinned_config_sha256": "7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14",
+  "model_exact_match": true,
+  "config_exact_match": false,
+  "config_semantic_match": false,
+  "distribution_approved": false
+}

@@ -188,9 +188,16 @@ inline bool validPiperConfig(const QString &root)
 
     const auto config=document.object();
 
-    if(config.value("phoneme_type").toString()
-       !="espeak")
-        return false;
+    // Piper defaults to eSpeak when phoneme_type
+    // is absent. Explicit unsupported values are
+    // still rejected.
+    if(config.contains("phoneme_type")) {
+        const auto type=config.value("phoneme_type");
+
+        if(!type.isString()
+           || type.toString()!="espeak")
+            return false;
+    }
 
     const auto phonemes=
         config.value("phoneme_id_map").toObject();

@@ -1,0 +1,17 @@
+{
+  "id": "piper-en_US-norman-medium",
+  "creator": "Bryce Beattie",
+  "retrieved_at": "2026-12-08T21:32:12.714743+00:00",
+  "creator_model_url": "https://sfo3.digitaloceanspaces.com/bkmdls/norman.onnx",
+  "creator_config_url": "https://sfo3.digitaloceanspaces.com/bkmdls/norman.onnx.json",
+  "creator_model_sha256": "b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71",
+  "creator_config_sha256": "cbb2cac181ae3a1fd09f7a8835b57c545f79df06a3db6212bd643202085afe5c",
+  "creator_model_size": 63531379,
+  "pinned_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "pinned_model_sha256": "b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71",
+  "pinned_config_sha256": "6c2db7f558a4a8deb9fe822583c1c5105f6c4e834dd0f9de8ad17a888ee9fe1d",
+  "model_exact_match": true,
+  "config_exact_match": false,
+  "config_semantic_match": false,
+  "distribution_approved": false
+}

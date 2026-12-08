@@ -1,0 +1,70 @@
+{
+  "distribution": "development",
+  "schema": 1,
+  "voices": [
+    {
+      "approved": false,
+      "archive": "piper-en_GB-cori-high.tar.bz2",
+      "distribution": "development",
+      "id": "piper-en_GB-cori-high",
+      "sha256": "06b0dd0ac1bf0d78e039f089e20f503055955d443df0d9c228d46c81a1c32365",
+      "size": 108311434
+    },
+    {
+      "approved": false,
+      "archive": "piper-en_GB-cori-original-medium.tar.bz2",
+      "distribution": "development",
+      "id": "piper-en_GB-cori-original-medium",
+      "sha256": "30e9da78f58149c8514f4fec142b5a8ee9af544faf494d674bfc82295e860dbf",
+      "size": 59967806
+    },
+    {
+      "approved": false,
+      "archive": "piper-en_US-kristin-medium.tar.bz2",
+      "distribution": "development",
+      "id": "piper-en_US-kristin-medium",
+      "sha256": "051452ca88b5ee54ecc5302c12a6fdb22ee727f4086341a5fcd101fdce35203d",
+      "size": 59970655
+    },
+    {
+      "approved": false,
+      "archive": "piper-en_US-norman-medium.tar.bz2",
+      "distribution": "development",
+      "id": "piper-en_US-norman-medium",
+      "sha256": "287192996847aada95aac647cd85a1983c40cbb3661c71f989d353184074248b",
+      "size": 59919123
+    },
+    {
+      "approved": false,
+      "archive": "piper-en_US-ljspeech-medium.tar.bz2",
+      "distribution": "development",
+      "id": "piper-en_US-ljspeech-medium",
+      "sha256": "7759474d6b36d21969eaa4db2c2ec546eb4839488b4d3af800a1baa652d0219a",
+      "size": 59903144
+    },
+    {
+      "approved": false,
+      "archive": "piper-en_US-ljspeech-high.tar.bz2",
+      "distribution": "development",
+      "id": "piper-en_US-ljspeech-high",
+      "sha256": "c72d69025b6581903ce8ff3321f6e2337ab5187bd0a607317c40d0a07a816c66",
+      "size": 108529663
+    },
+    {
+      "approved": false,
+      "archive": "piper-en_US-bryce-medium.tar.bz2",
+      "distribution": "development",
+      "id": "piper-en_US-bryce-medium",
+      "sha256": "dd3f6d2faa627fd137ca4cd925c4625329a607f5fcd8cf697f124eea246cc2d2",
+      "size": 59980936
+    },
+    {
+      "approved": false,
+      "archive": "piper-en_US-john-medium.tar.bz2",
+      "distribution": "development",
+      "id": "piper-en_US-john-medium",
+      "sha256": "4bec8e2de518d50af766647fe945e0ace6008d09eac8babd7f2483df2dc1b09f",
+      "size": 59983326
+    }
+  ]
+}

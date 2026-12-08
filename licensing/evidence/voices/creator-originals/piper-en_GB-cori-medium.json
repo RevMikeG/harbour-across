@@ -1,0 +1,17 @@
+{
+  "id": "piper-en_GB-cori-medium",
+  "creator": "Bryce Beattie",
+  "retrieved_at": "2026-12-08T21:31:57.130033+00:00",
+  "creator_model_url": "https://sfo3.digitaloceanspaces.com/bkmdls/cori-med.onnx",
+  "creator_config_url": "https://sfo3.digitaloceanspaces.com/bkmdls/cori-med.onnx.json",
+  "creator_model_sha256": "1899f98e5fb8310154f3c2973f4b8a929ba7245e722b3d3a85680b833d95f10d",
+  "creator_config_sha256": "4e4e862c06be95e268cb2edeb18eed39b4fc51c515d808ed3c51404f20e96fea",
+  "creator_model_size": 63531379,
+  "pinned_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "pinned_model_sha256": "2e0a55e140de672aa19b182602b407607bd2e6c35fc6020c0b1516053c02e995",
+  "pinned_config_sha256": "7204f5ead17759278419129290e51ebb414f09f7ac6cd0e567532592956bbbac",
+  "model_exact_match": false,
+  "config_exact_match": false,
+  "config_semantic_match": false,
+  "distribution_approved": false
+}

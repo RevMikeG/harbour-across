@@ -1,0 +1,122 @@
+[
+  {
+    "id": "piper-en_GB-cori-high",
+    "model_sha256": "470b4dd634c98f8a4850d7626ffc3dfc90774628eeef6605a6dd8f88f30a5903",
+    "config_sha256": "abba7e8eefc7a4c6837284a5b0a4f484cc415fba253d1b546c8a3c461f208d96",
+    "platform": "Linux development host",
+    "passed": true,
+    "measurements": [
+      "Model load seconds: 1.21952",
+      "Synthesis seconds: 1.96222",
+      "Audio duration: 5.25932",
+      "Real-time factor: 0.373095",
+      "Peak amplitude: 0.336293",
+      "Sample rate: 22050"
+    ]
+  },
+  {
+    "id": "piper-en_GB-cori-original-medium",
+    "model_sha256": "1899f98e5fb8310154f3c2973f4b8a929ba7245e722b3d3a85680b833d95f10d",
+    "config_sha256": "4e4e862c06be95e268cb2edeb18eed39b4fc51c515d808ed3c51404f20e96fea",
+    "platform": "Linux development host",
+    "passed": true,
+    "measurements": [
+      "Model load seconds: 1.00177",
+      "Synthesis seconds: 0.429694",
+      "Audio duration: 5.42186",
+      "Real-time factor: 0.0792522",
+      "Peak amplitude: 0.44748",
+      "Sample rate: 22050"
+    ]
+  },
+  {
+    "id": "piper-en_US-kristin-medium",
+    "model_sha256": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+    "config_sha256": "d34362d5b723e2031d6b0ebb5d7c1254cd59d11691e2979147fd518cba5663b2",
+    "platform": "Linux development host",
+    "passed": true,
+    "measurements": [
+      "Model load seconds: 0.987759",
+      "Synthesis seconds: 0.410138",
+      "Audio duration: 5.09678",
+      "Real-time factor: 0.0804701",
+      "Peak amplitude: 0.454791",
+      "Sample rate: 22050"
+    ]
+  },
+  {
+    "id": "piper-en_US-norman-medium",
+    "model_sha256": "b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71",
+    "config_sha256": "cbb2cac181ae3a1fd09f7a8835b57c545f79df06a3db6212bd643202085afe5c",
+    "platform": "Linux development host",
+    "passed": true,
+    "measurements": [
+      "Model load seconds: 1.00195",
+      "Synthesis seconds: 0.391726",
+      "Audio duration: 4.86458",
+      "Real-time factor: 0.0805262",
+      "Peak amplitude: 0.423566",
+      "Sample rate: 22050"
+    ]
+  },
+  {
+    "id": "piper-en_US-ljspeech-medium",
+    "model_sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+    "config_sha256": "01699b1f64aec09d359efd73aed94453d83a3fe6031de1f570bbb1df46d995d2",
+    "platform": "Linux development host",
+    "passed": true,
+    "measurements": [
+      "Model load seconds: 0.989892",
+      "Synthesis seconds: 0.438477",
+      "Audio duration: 5.53796",
+      "Real-time factor: 0.0791767",
+      "Peak amplitude: 0.408215",
+      "Sample rate: 22050"
+    ]
+  },
+  {
+    "id": "piper-en_US-ljspeech-high",
+    "model_sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+    "config_sha256": "c277566ff3eb715a97fb99b56d9b7de53d9b3b0dab6420f87a32cc214253811f",
+    "platform": "Linux development host",
+    "passed": true,
+    "measurements": [
+      "Model load seconds: 1.19735",
+      "Synthesis seconds: 2.12159",
+      "Audio duration: 4.87619",
+      "Real-time factor: 0.435092",
+      "Peak amplitude: 0.490993",
+      "Sample rate: 22050"
+    ]
+  },
+  {
+    "id": "piper-en_US-bryce-medium",
+    "model_sha256": "dc9caa6c313199ffb5ac698b6e542fa6cba388aeaf2731e25262e33b9810aef1",
+    "config_sha256": "7609b52cb210d56a0eaaf6aaeb3e5b2d230fd6f5a48659bdf1c073a7de7ee78a",
+    "platform": "Linux development host",
+    "passed": true,
+    "measurements": [
+      "Model load seconds: 1.00507",
+      "Synthesis seconds: 0.574636",
+      "Audio duration: 7.48844",
+      "Real-time factor: 0.0767365",
+      "Peak amplitude: 0.503503",
+      "Sample rate: 22050"
+    ]
+  },
+  {
+    "id": "piper-en_US-john-medium",
+    "model_sha256": "789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988",
+    "config_sha256": "1d0433ba8a5182d0295dfcb6c036e9fd27b722f4d379a61fb84472d29b08529f",
+    "platform": "Linux development host",
+    "passed": true,
+    "measurements": [
+      "Model load seconds: 0.990745",
+      "Synthesis seconds: 0.489758",
+      "Audio duration: 6.06041",
+      "Real-time factor: 0.0808126",
+      "Peak amplitude: 0.32229",
+      "Sample rate: 22050"
+    ]
+  }
+]

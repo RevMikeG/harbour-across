@@ -26,6 +26,37 @@ test -s "$root/licenses/leptonica/LICENSE"
 
 
 
+# Independently generated shared eSpeak NG data.
+espeak_data="$root/.build/espeak-data-audit/build-native/espeak-ng-data"
+espeak_evidence="$root/licensing/evidence/espeak-data"
+
+test -d "$espeak_data"
+test -s "$espeak_evidence/sha256.txt"
+
+for notice in COPYING COPYING.APACHE COPYING.BSD2 COPYING.UCD; do
+    test -s "$espeak_evidence/$notice"
+done
+
+if [[ -n "$(find "$espeak_data" ! -type f ! -type d -print -quit)" ]]; then
+    echo "Unexpected shared eSpeak data file type" >&2
+    exit 1
+fi
+
+(
+    cd "$espeak_data"
+    sha256sum --quiet -c "$espeak_evidence/sha256.txt"
+
+    diff -u <(
+        LC_ALL=C sort "$espeak_evidence/sha256.txt"
+    ) <(
+        find . -type f -print0 |
+        xargs -0 sha256sum |
+        LC_ALL=C sort
+    )
+)
+
+echo "PASS: Shared eSpeak NG data verified"
+
 echo "Sherpa build source: $sherpa_root"
 sha256sum "$sherpa_root/.build/sherpa-aarch64/liblingua-tts.so"
 
@@ -89,6 +120,20 @@ done
 # zlib's licence is also embedded in the public header.
 install -Dm644 "$root/.build/harbour-src/zlib/zlib.h" "$stage/$name/licenses/harbour-src/zlib/zlib.h"
 cp -a qml icons harbour-across.desktop "$stage/$name/"
+
+# Package one verified shared phonemization data installation.
+cp -a "$espeak_data" "$stage/$name/espeak-ng-data"
+
+for notice in COPYING COPYING.APACHE COPYING.BSD2 COPYING.UCD; do
+    install -Dm644 "$espeak_evidence/$notice" \
+        "$stage/$name/licenses/espeak-data/$notice"
+done
+
+for document in source-revision.txt sha256.txt; do
+    install -Dm644 "$espeak_evidence/$document" \
+        "$stage/$name/licenses/espeak-data/$document"
+done
+
 
 install -Dm644 assets/tts-voices.json \
   "$stage/$name/tts-voices.json"

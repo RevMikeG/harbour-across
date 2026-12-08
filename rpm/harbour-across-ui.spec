@@ -1,6 +1,6 @@
 Name: harbour-across
 Version: 0.3.0
-Release: 11
+Release: 12
 Summary: Native offline translator for Sailfish OS
 License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-across
@@ -33,7 +33,7 @@ for size in 86 108 128 172; do
     install -Dm644 icons/$size.png %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/harbour-across.png
 done
 mkdir -p %{buildroot}%{_datadir}/%{name}
-cp -a qml licenses ocr-sha256.txt tts-voices.json %{buildroot}%{_datadir}/%{name}/
+cp -a qml licenses ocr-sha256.txt tts-voices.json espeak-ng-data %{buildroot}%{_datadir}/%{name}/
 
 %files
 %{_bindir}/harbour-across
@@ -42,6 +42,14 @@ cp -a qml licenses ocr-sha256.txt tts-voices.json %{buildroot}%{_datadir}/%{name
 %{_datadir}/%{name}/
 
 %changelog
+* Tue Dec 08 2026 Mike Green - 0.3.0-12
+- Add independently generated shared eSpeak NG data.
+- Verify shared data checksums during packaging.
+- Preserve upstream data licence notices.
+- Add controlled shared phonemization data testing.
+- Pin Whisper and Tesseract model download revisions.
+- Retain existing neural voice installations.
+- Retain public distribution safeguards.
 * Tue Dec 08 2026 Mike Green - 0.3.0-11
 - Preserve ONNX Runtime upstream licences and third-party notices.
 - Record original ONNX Runtime build and source provenance.

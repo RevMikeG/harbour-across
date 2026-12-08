@@ -21,6 +21,7 @@
 #include <QFileInfo>
 #include <QSettings>
 #include <QtGlobal>
+#include <QDebug>
 #include <cstdint>
 #include "voicemodels.h"
 
@@ -130,7 +131,10 @@ public:
             (root+"/tokens.txt").toUtf8();
 
         const QByteArray data=
-            (root+"/espeak-ng-data").toUtf8();
+            VoiceInstall::dataPath(root).toUtf8();
+
+        qInfo() << "Across TTS data directory:"
+                << QString::fromUtf8(data);
 
         if(!QFileInfo::exists(QString::fromUtf8(model)) ||
            !QFileInfo::exists(QString::fromUtf8(tokens)) ||

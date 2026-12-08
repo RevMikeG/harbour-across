@@ -9,6 +9,7 @@
 #pragma once
 
 #include <QString>
+#include <QtGlobal>
 #include <QStringList>
 #include <QDir>
 #include <QFile>
@@ -39,14 +40,61 @@ inline QString modelPath(const QString &root)
     return dir.absoluteFilePath(files.first());
 }
 
+inline QString sharedDataPath()
+{
+    return QStringLiteral(
+        "/usr/share/harbour-across/espeak-ng-data"
+    );
+}
+
+inline bool validEspeakData(const QString &path)
+{
+    if(!QFileInfo(path).isDir())
+        return false;
+
+    const QStringList required={
+        "phondata",
+        "phonindex",
+        "phontab",
+        "intonations"
+    };
+
+    for(const QString &name:required) {
+        const QFileInfo file(path+"/"+name);
+
+        if(!file.isFile() || file.size()<=0)
+            return false;
+    }
+
+    return true;
+}
+
+inline QString dataPath(const QString &root)
+{
+    const QString legacy=root+"/espeak-ng-data";
+    const QString shared=sharedDataPath();
+
+    // Controlled Alpha 12 shared data experiment.
+    if(qgetenv("ACROSS_TEST_SHARED_ESPEAK")=="1"
+       && QFileInfo(root).fileName()
+           =="vits-piper-en_GB-cori-high"
+       && validEspeakData(shared)) {
+        return shared;
+    }
+
+    if(validEspeakData(legacy))
+        return legacy;
+
+    return QString();
+}
+
 inline bool valid(const QString &root)
 {
     return QFileInfo(root).isDir()
         && !modelPath(root).isEmpty()
         && QFileInfo(modelPath(root)).size()>0
         && QFileInfo(root+"/tokens.txt").size()>0
-        && QFileInfo(root+"/espeak-ng-data").isDir()
-        && QFileInfo(root+"/espeak-ng-data/phondata").isFile();
+        && !dataPath(root).isEmpty();
 }
 
 inline QString extract(

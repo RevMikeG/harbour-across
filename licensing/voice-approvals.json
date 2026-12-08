@@ -509,11 +509,28 @@
       "priority_candidate": true,
       "approved": false,
       "model_license": null,
-      "source_revision": null,
-      "verified_archive_sha256": null,
+      "source_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+      "verified_archive_sha256": "42922f07738fcde2e49eed4e959635692f73b933de35a6b7c1010162ff566292",
       "attribution": [],
-      "review_notes": [],
-      "attribution_reviewed": false
+      "review_notes": [
+        "Trained from scratch using LibriVox recordings.",
+        "Dataset declared public domain.",
+        "Piper repository declares MIT.",
+        "All 6553 computational nodes and 460 initializers match.",
+        "Sherpa adds inference metadata.",
+        "Bundled eSpeak NG data has no embedded licence notice.",
+        "Final model licence and bundled data review pending."
+      ],
+      "attribution_reviewed": false,
+      "verification": {
+        "model_card_verified": true,
+        "computational_graph_verified": true,
+        "all_initializers_verified": true,
+        "archive_identity_verified": true,
+        "model_weights_license_verified": false,
+        "bundled_data_review_complete": false,
+        "attribution_complete": false
+      }
     },
     {
       "id": "vits-piper-en_GB-cori-medium",

@@ -1,0 +1,210 @@
+[
+  {
+    "language": "en-gb",
+    "text": "The train leaves tomorrow at eight.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "ðə tɹˈeɪn lˈiːvz təmˈɒɹəʊ at ˈeɪt",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "ðə tɹˈeɪn lˈiːvz təmˈɒɹəʊ at ˈeɪt",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "de",
+    "text": "Der Zug fährt morgen um acht Uhr ab.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "dɛɾ tsˈuːk fˈɛːɾt mˈɔɾɡən ʊm ˈaxt ˈuːɾ ˈap",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "dɛɾ tsˈuːk fˈɛːɾt mˈɔɾɡən ʊm ˈaxt ˈuːɾ ˈap",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "fr",
+    "text": "Le train part demain à huit heures.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "lə- tʁˈɛ̃ pˈaʁ dəmˈɛ̃ a yˈit ˈœʁ",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "lə- tʁˈɛ̃ pˈaʁ dəmˈɛ̃ a yˈit ˈœʁ",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "es",
+    "text": "El tren sale mañana a las ocho.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "el tɾˈen sˈale maɲˈana a las ˈotʃo",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "el tɾˈen sˈale maɲˈana a las ˈotʃo",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "nl",
+    "text": "De trein vertrekt morgen om acht uur.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "də trˈɛɪn vərtrˈɛkt mˈɔrɣən ɔm ˈɑxt ˈyr",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "də trˈɛɪn vərtrˈɛkt mˈɔrɣən ɔm ˈɑxt ˈyr",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "da",
+    "text": "Toget kører i morgen klokken otte.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "tˈɒwəð kˈœʔʌ i mˈɒɒən klˈʔʌkən ˈʔotə",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "tˈɒwəð kˈœʔʌ i mˈɒɒən klˈʔʌkən ˈʔotə",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "vi",
+    "text": "Chuyến tàu khởi hành lúc tám giờ sáng mai.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "tʃwˈiɛɜn t̪ˈa2w xˈəː4j hˈe-2ɲ lˌuɜc t̪ˈaːɜm zˈəː2 sˈaːɜŋ mˈaː7j",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "tʃwˈiɛɜn t̪ˈa2w xˈəː4j hˈe-2ɲ lˌuɜc t̪ˈaːɜm zˈəː2 sˈaːɜŋ mˈaː7j",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "ja",
+    "text": "明日の朝八時に電車が出発します。",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "(en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə nˈo̞ (en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə nˈi (en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə kˈä (en)dʒˈapəniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə ɕˈi mˈä sˈɯᵝ",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "(en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə nˈo̞ (en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə nˈi (en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə kˈä (en)dʒˈapəniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə (en)tʃˈaɪniːz(ja)lˈe̞tə ɕˈi mˈä sˈɯᵝ",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "ko",
+    "text": "기차는 내일 아침 여덟 시에 출발합니다.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "ɡˈitʃhɐnˌɯnnɛˈiɫ ˈɐtʃhim jʌdˈʌp sˈie tʃhˈuɫbɐɫhˌɐpnidˌɐ",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "ɡˈitʃhɐnˌɯnnɛˈiɫ ˈɐtʃhim jʌdˈʌp sˈie tʃhˈuɫbɐɫhˌɐpnidˌɐ",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "bn",
+    "text": "ট্রেনটি আগামীকাল সকাল আটটায় ছাড়বে।",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "ʈɾˈenɔʈˌi ˈaɡamˌikal ʃˈɔkal ˈaʈɔʈˌaj tʃʰˈar.ɔbˌe",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "ʈɾˈenɔʈˌi ˈaɡamˌikal ʃˈɔkal ˈaʈɔʈˌaj tʃʰˈar.ɔbˌe",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "th",
+    "text": "รถไฟออกพรุ่งนี้เวลาแปดโมงเช้า",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "ɹˌa5thai2fˌaʔaʔˌaɜka2phˈa2ɹu nɡˈa2ns ˌe2wa2lˌasaˌeɜpaɜdo2mˈa2nɡe2ch s",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "ɹˌa5thai2fˌaʔaʔˌaɜka2phˈa2ɹu nɡˈa2ns ˌe2wa2lˌasaˌeɜpaɜdo2mˈa2nɡe2ch s",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "cmn",
+    "text": "火车明天早上八点出发。",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "χˈuo2 ts.hˈo-5 mˈiɜŋ thˈiɛ5n tsɑu2s.ɑ4ŋ pˈɑ5 tˈiɛ2n ts.hˈu5 fˈɑ5",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "χˈuo2 ts.hˈo-5 mˈiɜŋ thˈiɛ5n tsɑu2s.ɑ4ŋ pˈɑ5 tˈiɛ2n ts.hˈu5 fˈɑ5",
+      "stderr": ""
+    }
+  },
+  {
+    "language": "ru",
+    "text": "Поезд отправляется завтра в восемь часов.",
+    "valid": true,
+    "identical": true,
+    "original": {
+      "returncode": 0,
+      "output": "pˈojist ʌtpravɭʲˈɑjitsʌ zˈɑftra v vˈosʲimʲ tʃʲasˈof",
+      "stderr": ""
+    },
+    "generated": {
+      "returncode": 0,
+      "output": "pˈojist ʌtpravɭʲˈɑjitsʌ zˈɑftra v vˈosʲimʲ tʃʲasˈof",
+      "stderr": ""
+    }
+  }
+]

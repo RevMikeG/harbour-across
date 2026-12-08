@@ -117,7 +117,7 @@ public:
         if(!QDir().mkpath(root())){message=tr("Cannot create recognition storage");emit changed();return;}
         active=true;fraction=0;message=tr("Downloading recognition language");emit changed();
         // Official tagged upstream model, no user text or images sent.
-        QNetworkRequest req(QUrl("https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/"+code+".traineddata"));
+        QNetworkRequest req(QUrl("https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/"+code+".traineddata"));
         auto reply=network.get(req);
         reply->setReadBufferSize(1024*1024);
         auto file=new QSaveFile(root()+"/"+code+".traineddata",this);

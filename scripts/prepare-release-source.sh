@@ -91,6 +91,64 @@ do
     capture_source "$dep" "sherpa-deps/$base"
 done
 
+
+# Preserve ONNX Runtime corresponding source and build evidence.
+ort_audit="$(realpath "${ACROSS_ORT_AUDIT_ROOT:-$root/../across-upstream-audit}")"
+ort_source="$ort_audit/onnxruntime-1.28.2"
+
+test -d "$ort_source"
+test -s "$ort_source/LICENSE"
+test -s "$ort_source/ThirdPartyNotices.txt"
+test -s "$ort_audit/onnxruntime-dependencies/manifest.json"
+test -s "$ort_audit/evidence/build-recipe-revision.txt"
+
+test "$(git -C "$ort_source" rev-parse HEAD)" = \
+    "33ca9628233dc8f002435e868d4c2e9f82766ca1"
+
+# Verify the selected dependency source archives before packaging.
+python3 - "$ort_audit/onnxruntime-dependencies" <<'VERIFY'
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+items = json.loads((root / "manifest.json").read_text())
+
+assert len(items) == 23
+assert len({item["name"] for item in items}) == 23
+
+for item in items:
+    assert item["verified"], item["name"]
+    filename = root / item["file"]
+
+    sha1 = hashlib.sha1()
+    sha256 = hashlib.sha256()
+
+    with filename.open("rb") as f:
+        while chunk := f.read(1024 * 1024):
+            sha1.update(chunk)
+            sha256.update(chunk)
+
+    assert sha1.hexdigest() == item["expected_sha1"], filename
+    assert sha256.hexdigest() == item["sha256"], filename
+
+    print("Verified:", filename.name)
+
+print("PASS: 23 ONNX Runtime dependency source archives")
+VERIFY
+
+capture_source "$ort_source" onnxruntime
+
+mkdir -p "$dest/upstream/onnxruntime-dependencies"
+cp -a "$ort_audit/onnxruntime-dependencies/." \
+    "$dest/upstream/onnxruntime-dependencies/"
+
+mkdir -p "$dest/provenance/onnxruntime"
+cp -a "$ort_audit/evidence/." \
+    "$dest/provenance/onnxruntime/"
+
+
 echo "Capturing build provenance"
 
 git -C "$sherpa_root" rev-parse HEAD \
@@ -132,8 +190,8 @@ upstream source snapshots and available build provenance.
 
 Outstanding requirements include:
 
-- ONNX Runtime 1.28.2 corresponding source.
-- ONNX Runtime third-party notices and build provenance.
+- Final verification of ONNX Runtime dependency source coverage.
+- Verification of ONNX Runtime source reconstruction.
 - Complete combined-work licence compatibility review.
 - Verification of source reconstruction and build instructions.
 - Final model licensing and attribution review.

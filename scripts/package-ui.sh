@@ -19,6 +19,11 @@ sherpa_root="$(realpath "$sherpa_root")"
 test -s "$sherpa_root/.build/sherpa-aarch64/liblingua-tts.so"
 test -s "$sherpa_root/.build/sherpa-onnx/LICENSE"
 
+# ONNX Runtime licence and third-party notices are mandatory.
+test -s "$root/licenses/onnxruntime/LICENSE"
+test -s "$root/licenses/onnxruntime/ThirdPartyNotices.txt"
+
+
 echo "Sherpa build source: $sherpa_root"
 sha256sum "$sherpa_root/.build/sherpa-aarch64/liblingua-tts.so"
 
@@ -53,6 +58,16 @@ rm -rf "$stage/$name"
 mkdir -p "$stage/$name/licenses" "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 install -Dm644 LICENSE "$stage/$name/licenses/Across/LICENSE"
 install -Dm644 COPYRIGHT "$stage/$name/licenses/Across/COPYRIGHT"
+
+# Preserve notices from the statically linked ONNX Runtime.
+install -Dm644 \
+  "$root/licenses/onnxruntime/LICENSE" \
+  "$stage/$name/licenses/onnxruntime/LICENSE"
+
+install -Dm644 \
+  "$root/licenses/onnxruntime/ThirdPartyNotices.txt" \
+  "$stage/$name/licenses/onnxruntime/ThirdPartyNotices.txt"
+
 install -m755 .build/ui/harbour-across "$stage/$name/harbour-across"
 install -m755 "$enginebuild/app/liblingua-engine.so" "$stage/$name/libacross-engine.so"
 install -m755 "$root/.build/ct2-aarch64/liblingua-ct2.so" "$stage/$name/libacross-ct2.so"

@@ -1,0 +1,43 @@
+diff --git a/libpiper/CMakeLists.txt b/libpiper/CMakeLists.txt
+index 6c2865f..79d568f 100644
+--- a/libpiper/CMakeLists.txt
++++ b/libpiper/CMakeLists.txt
+@@ -78,11 +78,14 @@ file(WRITE "${path}" "${content}")
+ ]=])
+ 
+ ExternalProject_Add(espeak_ng_external
+-    GIT_REPOSITORY https://github.com/espeak-ng/espeak-ng.git
+-    GIT_TAG 212928b394a96e8fd2096616bfd54e17845c48f6  # 2025-Mar-22
++    SOURCE_DIR "/home/mike/sailfish-dev/harbour-across/.build/piper-aarch64-deps/espeak-ng"
++    DOWNLOAD_COMMAND ""
++    UPDATE_COMMAND ""
+     PREFIX ${ESPEAKNG_BUILD_DIR}
+     PATCH_COMMAND ${CMAKE_COMMAND} -DESPEAKNG_SOURCE_DIR=<SOURCE_DIR> -P ${ESPEAKNG_PATCH_SCRIPT}
+     CMAKE_ARGS
++        -DFETCHCONTENT_FULLY_DISCONNECTED=ON
++        "-DFETCHCONTENT_SOURCE_DIR_SONIC-GIT=/home/mike/sailfish-dev/harbour-across/.build/piper-aarch64-deps/fetchcontent/sonic-git-src"
+         -DCMAKE_INSTALL_PREFIX=${ESPEAKNG_INSTALL_DIR}
+         -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
+         -DBUILD_SHARED_LIBS:BOOL=OFF
+@@ -126,7 +129,7 @@ include_directories(
+ # - Its configure_file() writes mecab/src/config.h into the *source* tree, so
+ #   multi-ABI builds (e.g. Android) must build ABIs serially, not in parallel.
+ set(OPENJTALK_BUILD_DIR ${CMAKE_BINARY_DIR}/open_jtalk)
+-set(OPENJTALK_SRC_DIR ${OPENJTALK_BUILD_DIR}/src/openjtalk_external/src)
++set(OPENJTALK_SRC_DIR "/home/mike/sailfish-dev/harbour-across/.build/piper-aarch64-deps/openjtalk/src")
+ set(OPENJTALK_LIB_DIR
+     ${OPENJTALK_BUILD_DIR}/src/openjtalk_external-build)
+ 
+@@ -150,9 +153,9 @@ else()
+ endif()
+ 
+ ExternalProject_Add(openjtalk_external
+-    GIT_REPOSITORY https://github.com/tsukumijima/open_jtalk.git
+-    # master as of 2026-09-12; re-pin deliberately on update
+-    GIT_TAG 4a1ef70897689d2ee6b8f9be35454a3a4b15b289
++    SOURCE_DIR "/home/mike/sailfish-dev/harbour-across/.build/piper-aarch64-deps/openjtalk"
++    DOWNLOAD_COMMAND ""
++    UPDATE_COMMAND ""
+     PREFIX ${OPENJTALK_BUILD_DIR}
+     SOURCE_SUBDIR src
+     CMAKE_ARGS

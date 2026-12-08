@@ -22,6 +22,8 @@ test -s "$sherpa_root/.build/sherpa-onnx/LICENSE"
 # ONNX Runtime licence and third-party notices are mandatory.
 test -s "$root/licenses/onnxruntime/LICENSE"
 test -s "$root/licenses/onnxruntime/ThirdPartyNotices.txt"
+test -s "$root/licenses/leptonica/LICENSE"
+
 
 
 echo "Sherpa build source: $sherpa_root"
@@ -58,6 +60,12 @@ rm -rf "$stage/$name"
 mkdir -p "$stage/$name/licenses" "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 install -Dm644 LICENSE "$stage/$name/licenses/Across/LICENSE"
 install -Dm644 COPYRIGHT "$stage/$name/licenses/Across/COPYRIGHT"
+
+# Preserve Leptonica's upstream redistribution notice.
+install -Dm644 \
+  "$root/licenses/leptonica/LICENSE" \
+  "$stage/$name/licenses/leptonica/LICENSE"
+
 
 # Preserve notices from the statically linked ONNX Runtime.
 install -Dm644 \

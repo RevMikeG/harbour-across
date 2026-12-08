@@ -5,3 +5,19 @@ Original Across source code and original application assets are licensed under t
 This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 Third-party notices accompany the binary under /usr/share/harbour-across/licenses/. Corresponding source and build scripts for the release are available from https://github.com/RevMikeG/harbour-across/releases and the tagged repository source.
+
+
+Combined-work distribution:
+
+The GPL-covered combined work incorporating eSpeak NG is
+intended for distribution under GPL-3.0-or-later, subject
+to completion of the distribution compliance review.
+
+Eligible MPL-2.0 source may additionally be distributed
+under GPL terms in accordance with MPL-2.0 section 3.3.
+
+Original upstream licences and copyright notices remain
+applicable to their respective components.
+
+Internal development builds are not cleared for public
+binary distribution.

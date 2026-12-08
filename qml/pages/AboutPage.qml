@@ -1,3 +1,11 @@
+// SPDX-License-Identifier: MPL-2.0
+//
+// Copyright (c) 2026 Mike Green and contributors.
+//
+// This Source Code Form is subject to the terms of the Mozilla
+// Public License, v. 2.0. If a copy of the MPL was not distributed
+// with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 Page {
@@ -17,7 +25,7 @@ Page {
                 fillMode: Image.PreserveAspectFit
             }
             Label { anchors.horizontalCenter: parent.horizontalCenter; text: "Across"; font.pixelSize: Theme.fontSizeExtraLarge }
-            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.3.0 · Alpha 10"; color: Theme.secondaryColor }
+            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.3.0 · Alpha 11"; color: Theme.secondaryColor }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; text: qsTr("Native, private, offline translation for Sailfish OS.") }
             SectionHeader { text: qsTr("Translation") }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Download dedicated language packs or the optional universal pack supporting 100 languages. Translate directly between supported languages using Bergamot / Marian and CTranslate2 / M2M-100.") }
@@ -37,7 +45,7 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: parent.width-2*x
                 wrapMode: Text.Wrap
-                text: qsTr("Original Across source code is licensed under the Mozilla Public License 2.0. Third-party components retain their respective licences, including GPL-licensed software used by the speech synthesis engine.")
+                text: qsTr("Original Across source code is licensed under MPL-2.0. The neural speech engine incorporates eSpeak NG under GPL-3.0-or-later. The GPL-covered combined distribution is intended to comply with GPLv3 requirements. Third-party components retain their respective licences. This internal development release is not yet cleared for public distribution.")
             }
 
             Label {

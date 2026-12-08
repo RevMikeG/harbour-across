@@ -1,6 +1,6 @@
 Name: harbour-across
 Version: 0.3.0
-Release: 10
+Release: 11
 Summary: Native offline translator for Sailfish OS
 License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-across
@@ -42,6 +42,15 @@ cp -a qml licenses ocr-sha256.txt tts-voices.json %{buildroot}%{_datadir}/%{name
 %{_datadir}/%{name}/
 
 %changelog
+* Tue Dec 08 2026 Mike Green - 0.3.0-11
+- Preserve ONNX Runtime upstream licences and third-party notices.
+- Record original ONNX Runtime build and source provenance.
+- Extend corresponding source collection.
+- Preserve Leptonica redistribution notices.
+- Add original application source licence headers.
+- Document intended MPL and GPL combined-work distribution.
+- Retain public distribution safeguards.
+- No intended changes to translation or speech functionality.
 * Sun Dec 06 2026 Mike Green - 0.3.0-10
 - Add individual neural voice licensing information.
 - Add voice attribution and archive checksum details.

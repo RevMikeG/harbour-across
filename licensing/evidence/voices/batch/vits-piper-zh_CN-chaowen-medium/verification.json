@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-zh_CN-chaowen-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx",
+  "archive_sha256": "1b69bdcf10bb6331c7f8a7591940febeb175c6bb86caa3802d96531f8e4ad211",
+  "piper_sha256": "83a5268616ad0aa2d3e2b67158824b5e23b24e0973473ce28859c059457b824e",
+  "sherpa_sha256": "1cb646ea826a6ee73e329ea06319fb8d459da8a35be6c1ba30210387deb3bc55",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 55,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

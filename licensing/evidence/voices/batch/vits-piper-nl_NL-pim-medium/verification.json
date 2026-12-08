@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-nl_NL-pim-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "nl/nl_NL/pim/medium/nl_NL-pim-medium.onnx",
+  "archive_sha256": "e78ed301bf6fc66561a04c110754cd6928d772630a3b80b09a83f89410130171",
+  "piper_sha256": "1e1ed370c3b60ca734e525bdcd1f05f71b42bfb0a15693f1e89c012d72052d2a",
+  "sherpa_sha256": "369448594e2e3ace75688aaa551a79ef6e09f5d0f0946d6b115cc6b8daf7a95d",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-de_DE-thorsten-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx",
+  "archive_sha256": "50487d9c95fdf2191f31d2588569381063ba1591dcd4c7d4bdd30f12b2191714",
+  "piper_sha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f",
+  "sherpa_sha256": "2d98b40baac55e4206f64114110a3474807e26440b80d465cd202af1e95be5e0",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 27,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

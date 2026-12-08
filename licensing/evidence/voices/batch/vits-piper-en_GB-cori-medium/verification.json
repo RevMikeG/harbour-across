@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_GB-cori-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_GB/cori/medium/en_GB-cori-medium.onnx",
+  "archive_sha256": "49c9a5361bbdd95d7ca9687c4de11e5908481f65e7c7c368960df79949fdac2b",
+  "piper_sha256": "2e0a55e140de672aa19b182602b407607bd2e6c35fc6020c0b1516053c02e995",
+  "sherpa_sha256": "8b0d3cdd77f2878e0aa2048103eabb4d01b334783f99629f042bcf703aeba487",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

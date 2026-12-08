@@ -1,0 +1,28 @@
+{
+  "piper_sha256": "7d005d2d9b3db4326fc4a1ac86b61ab40252ccf97b76d527f4ffd76d4e3f7dbe",
+  "sherpa_sha256": "1f3db13306cf7125a8d85ac57e6b69b85af98377aa41cd6a1a458f47c3225c39",
+  "graph_identical": true,
+  "opsets_identical": true,
+  "ir_version_identical": true,
+  "piper_nodes": 2755,
+  "sherpa_nodes": 2755,
+  "piper_initializers": 401,
+  "sherpa_initializers": 401,
+  "matching_initializers": 401,
+  "changed_initializers": [],
+  "piper_only_initializers": [],
+  "sherpa_only_initializers": [],
+  "all_initializers_identical": true,
+  "piper_metadata": {},
+  "sherpa_metadata": {
+    "model_type": "vits",
+    "comment": "piper",
+    "language": "Dutch",
+    "voice": "nl",
+    "version": "1",
+    "has_espeak": "1",
+    "has_g2pw": "0",
+    "n_speakers": "1",
+    "sample_rate": "16000"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-ne_NP-google-x_low",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "ne/ne_NP/google/x_low/ne_NP-google-x_low.onnx",
+  "archive_sha256": "135690fa3b6d43fe8c5f270c7bbb3fa927eed0a98d6ac07494a7ec70e7607ede",
+  "piper_sha256": "283431c1f89be9b13a40f885da818b23ac13f6ca536e2a0a414c970d3b13f0f2",
+  "sherpa_sha256": "68554310c0e83c52d31426389404748547ca2bac33c82dc02d8429a9156fdebd",
+  "weights_verified": true,
+  "model_cards_identical": false,
+  "configurations_identical": true,
+  "matching_initializers": 418,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

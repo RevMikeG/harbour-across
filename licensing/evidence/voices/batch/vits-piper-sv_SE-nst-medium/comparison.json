@@ -1,0 +1,28 @@
+{
+  "piper_sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e",
+  "sherpa_sha256": "5de1daa67ae8e52af806bdf2ea027fa03a3a5407ec0d0c744d61aae10a7123b3",
+  "graph_identical": true,
+  "opsets_identical": true,
+  "ir_version_identical": true,
+  "piper_nodes": 2755,
+  "sherpa_nodes": 2755,
+  "piper_initializers": 401,
+  "sherpa_initializers": 401,
+  "matching_initializers": 401,
+  "changed_initializers": [],
+  "piper_only_initializers": [],
+  "sherpa_only_initializers": [],
+  "all_initializers_identical": true,
+  "piper_metadata": {},
+  "sherpa_metadata": {
+    "model_type": "vits",
+    "comment": "piper",
+    "language": "Swedish",
+    "voice": "sv",
+    "version": "1",
+    "has_espeak": "1",
+    "has_g2pw": "0",
+    "n_speakers": "1",
+    "sample_rate": "22050"
+  }
+}

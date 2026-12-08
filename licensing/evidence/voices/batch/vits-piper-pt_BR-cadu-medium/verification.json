@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-pt_BR-cadu-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx",
+  "archive_sha256": "aba78157d4b89acc17ddef15a70f4b2474f4c189d4de6035002ac7fec9d5d303",
+  "piper_sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+  "sherpa_sha256": "b6318f52e2c7ed8a9ac90caec529180aad581958b31e90f99cf3690a830a8ed7",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

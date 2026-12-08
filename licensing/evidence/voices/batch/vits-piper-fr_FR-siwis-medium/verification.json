@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-fr_FR-siwis-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx",
+  "archive_sha256": "375909aa30842b3a4efa10b1beb1d761af792960ae6873b4d53889f96c66195b",
+  "piper_sha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+  "sherpa_sha256": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 27,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

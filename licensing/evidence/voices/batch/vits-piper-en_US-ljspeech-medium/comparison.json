@@ -1,0 +1,26 @@
+{
+  "piper_sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+  "sherpa_sha256": "8ceba58a4b540d4e7e7e24ad079cf0d92762a4fd334e059f12940787c6c37b3d",
+  "graph_identical": true,
+  "opsets_identical": true,
+  "ir_version_identical": true,
+  "piper_nodes": 6423,
+  "sherpa_nodes": 6423,
+  "piper_initializers": 350,
+  "sherpa_initializers": 350,
+  "matching_initializers": 350,
+  "changed_initializers": [],
+  "piper_only_initializers": [],
+  "sherpa_only_initializers": [],
+  "all_initializers_identical": true,
+  "piper_metadata": {},
+  "sherpa_metadata": {
+    "model_type": "vits",
+    "comment": "piper",
+    "language": "English",
+    "voice": "en",
+    "has_espeak": "1",
+    "n_speakers": "1",
+    "sample_rate": "22050"
+  }
+}

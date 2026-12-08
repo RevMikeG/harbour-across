@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-pl_PL-mc_speech-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "pl/pl_PL/mc_speech/medium/pl_PL-mc_speech-medium.onnx",
+  "archive_sha256": "6252744660fb9d2e4c93589b88d8d738df5003b0c651e52ed1202539aed77649",
+  "piper_sha256": "4c926111b26753c1b0804bebc239ab490e9d5a16d1b1f5b6aed291cd884e370a",
+  "sherpa_sha256": "8d838d8a1616f906eb47ca11fc8e2edc595d6f99c5de48cd31fa7a202cba535b",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 30,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

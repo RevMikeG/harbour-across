@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-nl_NL-alex-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "nl/nl_NL/alex/medium/nl_NL-alex-medium.onnx",
+  "archive_sha256": "52be645a8617eda0e592c604eb67f419fcb09376310c3ec7fc781beeb8e84bb6",
+  "piper_sha256": "758fa64ec461545972fc3e509511b48849c6f3f5c821ad55c71d9741d4352bdc",
+  "sherpa_sha256": "2ccee9348ec812cb4b37488332390b3ab1a98e37e56cae56270d6b26e207f269",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

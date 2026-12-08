@@ -3,3 +3,6 @@ build*/
 models/
 *.rpm
 *.log
+
+__pycache__/
+*.pyc

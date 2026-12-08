@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-hu_HU-anna-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "hu/hu_HU/anna/medium/hu_HU-anna-medium.onnx",
+  "archive_sha256": "c67b13e57b71eca19098fe499afc35ebce8f63a0b524017c786af2025821216a",
+  "piper_sha256": "134086669d0c0565672a4d9db812d8a8578d8dfc8f675a3f730456cf535bd1f2",
+  "sherpa_sha256": "d369ccfeafdaafd1098b34eb47784566a313bd72fa9dac2028f81587d6463598",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 27,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

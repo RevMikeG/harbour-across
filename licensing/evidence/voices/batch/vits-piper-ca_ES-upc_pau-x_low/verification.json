@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-ca_ES-upc_pau-x_low",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "ca/ca_ES/upc_pau/x_low/ca_ES-upc_pau-x_low.onnx",
+  "archive_sha256": "9c06bc1c2fa9f132df02f413d5b3a93b37682edcb6d41be97b725775bf5e28ba",
+  "piper_sha256": "c936a1a78b0a795af3c2422a0f2edb26303c389ff961616902ba12e26b489071",
+  "sherpa_sha256": "97e378a61b71b6753a5f9a3e6784b33342dc79e1ac7d7d69e85c1befd46bee77",
+  "weights_verified": false,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 395,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

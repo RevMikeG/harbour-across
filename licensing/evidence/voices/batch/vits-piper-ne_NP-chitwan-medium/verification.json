@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-ne_NP-chitwan-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx",
+  "archive_sha256": "65fa157c090844bbe5b38c1c3e4321535f569fdbb526c08aaa2ad22c09d51279",
+  "piper_sha256": "093c497b0cbe9385bb3af2f2cf3fbc400fe1e07803b2ab43e369c49991ba7e82",
+  "sherpa_sha256": "4c0220bc13a665add2bef76bd6d40fedcc2273731c933c4cdf3bf3c1440ae1e9",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

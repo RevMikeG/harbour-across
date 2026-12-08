@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-sk_SK-lili-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "sk/sk_SK/lili/medium/sk_SK-lili-medium.onnx",
+  "archive_sha256": "a00dfbca5d34733862a59d9e309f4e94a92fccc9337c2b124de9a241b604fc0d",
+  "piper_sha256": "5e157712483b66d99289e663ca5728bceb4b4e48d84d837c58796b2f9690de16",
+  "sherpa_sha256": "4184b6990b4cd832ed7889abbeaff217d96cb1eb168c29231168b0d8c4848993",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 30,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-kk_KZ-iseke-x_low",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "kk/kk_KZ/iseke/x_low/kk_KZ-iseke-x_low.onnx",
+  "archive_sha256": "1a995dd9a0e0760942af5c7a3d84a688344ddb17dc51e95942848f855c9347eb",
+  "piper_sha256": "dcf526e1c089823c9f896f8f7fddd9b05d538752e139c8a2b4cf4fba41c9715c",
+  "sherpa_sha256": "35af0c47fec0360a90bd8f21c991a60604d6a2164d191f7fd2ad9256f9eba974",
+  "weights_verified": true,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 401,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

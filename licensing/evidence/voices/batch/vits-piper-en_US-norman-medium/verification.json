@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_US-norman-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_US/norman/medium/en_US-norman-medium.onnx",
+  "archive_sha256": "1f32065d480abe9abc7c7f91442125d0b34c1cc065d1e600466cac408eabf3b8",
+  "piper_sha256": "b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71",
+  "sherpa_sha256": "fa06b6b8b280e176b17f8424e05ca12d0223eeac9a31c87230937fe7120fbe2a",
+  "weights_verified": true,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 350,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

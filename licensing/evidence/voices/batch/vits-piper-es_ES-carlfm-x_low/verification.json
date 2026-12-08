@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-es_ES-carlfm-x_low",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx",
+  "archive_sha256": "15585c5add2ab1915ce69e8c966c7c9fb0b6afb21f9b92f18110fda5a4787f99",
+  "piper_sha256": "d69677323a907cd4963f42b29c20a98b5d6bfa7f3e64df339915e4650c00d125",
+  "sherpa_sha256": "f6f79d7d8e6c03ee976dd9a2b4519fe366cffb1cffbd87e75929142179ee5937",
+  "weights_verified": false,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 395,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

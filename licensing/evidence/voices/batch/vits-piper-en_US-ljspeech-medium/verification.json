@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_US-ljspeech-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx",
+  "archive_sha256": "3dfb4b759d8be032a4903a9538d128b0fda2a06ab1de6cbc2d93a97e2dd83dba",
+  "piper_sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+  "sherpa_sha256": "8ceba58a4b540d4e7e7e24ad079cf0d92762a4fd334e059f12940787c6c37b3d",
+  "weights_verified": true,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 350,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

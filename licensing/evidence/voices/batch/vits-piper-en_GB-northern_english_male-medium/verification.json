@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_GB-northern_english_male-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx",
+  "archive_sha256": "2bb2c1e709f58c11f17c693b3b38f500e110e7f54f2651774ec48b8d41f12c55",
+  "piper_sha256": "41199d55776c142c151e018cf77bea80ca5f01b7b834f81cd781df5b751bf2fb",
+  "sherpa_sha256": "d23e7891af7062eb188283dba94866e25ffd5b01a0d9fb9a23c71a39b75b2308",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 30,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

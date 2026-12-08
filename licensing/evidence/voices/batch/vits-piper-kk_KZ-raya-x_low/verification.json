@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-kk_KZ-raya-x_low",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.onnx",
+  "archive_sha256": "fce067c8c078d96586fba3a429b1acbf7911a1248b04eebfebab2cf110966ce0",
+  "piper_sha256": "75552af00254baee9f85b976877e039f9530ea86ddb83d70262b72925785a0aa",
+  "sherpa_sha256": "98d1717f6ea66c69d3f926116fc2df1dcff462fff0842df0b6ff7abbf82f1064",
+  "weights_verified": false,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 395,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

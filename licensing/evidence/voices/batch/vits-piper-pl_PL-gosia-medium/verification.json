@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-pl_PL-gosia-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "pl/pl_PL/gosia/medium/pl_PL-gosia-medium.onnx",
+  "archive_sha256": "75bd34dcbdc4dd98d763954756b4b34b4208100497c836381542e4d73dcefa9c",
+  "piper_sha256": "d322ded1f1daffeab41bbacd43d6f62ac83a4a5d4d63a297aa39f345f506b358",
+  "sherpa_sha256": "f22aeb41672b3fb71ff1003863c890e5d2a3632c123b7bc1cac9907119d6cb56",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 30,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

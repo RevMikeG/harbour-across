@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-ca_ES-upc_ona-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "ca/ca_ES/upc_ona/medium/ca_ES-upc_ona-medium.onnx",
+  "archive_sha256": "b6c50f22e13cfc72ce51c496d22b987adf6704047f6d342968197b4b0b3127a5",
+  "piper_sha256": "d210b23fe4752d116136c34c47fe4777ddb78d79dd5076a50a483034d5df0e1d",
+  "sherpa_sha256": "b64de8ad74b5960c00d405f21121f44010eaece98bfd86eb585704539f06ad83",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 27,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

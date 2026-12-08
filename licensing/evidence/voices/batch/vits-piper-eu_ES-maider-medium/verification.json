@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-eu_ES-maider-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "eu/eu_ES/maider/medium/eu_ES-maider-medium.onnx",
+  "archive_sha256": "60493b81a7f117ea96b6efc841d7465c1d4107ea72ef553ff91f92f72fbd95c1",
+  "piper_sha256": "29afdb42cad95c8785384fb5bdc666f5c5915da9a7a80ec5a314835893745dec",
+  "sherpa_sha256": "7a71f6eb556ea5893b7c5e8b447bac8b61d3aa6471efe1ecdea87a7dcf7cd222",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

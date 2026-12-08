@@ -1,0 +1,32 @@
+{
+  "piper_sha256": "f8d015d3fc19ea6bd8ac3ca1fd0c0fbac5054c609599ee73799235fd2cf5c786",
+  "sherpa_sha256": "eb3d4b60e41b8af92ae6e208d66a55e564a8eb1e0f4eca0f00bea85ccc8eeb65",
+  "graph_identical": false,
+  "opsets_identical": false,
+  "ir_version_identical": false,
+  "piper_nodes": 2755,
+  "sherpa_nodes": 2294,
+  "piper_initializers": 401,
+  "sherpa_initializers": 396,
+  "matching_initializers": 396,
+  "changed_initializers": [],
+  "piper_only_initializers": [
+    "/dp/convs/Constant_2_output_0",
+    "/dp/convs/Constant_output_0",
+    "/dp/flows.7/Constant_51_output_0",
+    "/enc_p/encoder/ffn_layers.0/Cast_output_0",
+    "/enc_p/encoder/norm_layers_1.0/Constant_1_output_0"
+  ],
+  "sherpa_only_initializers": [],
+  "all_initializers_identical": false,
+  "piper_metadata": {},
+  "sherpa_metadata": {
+    "model_type": "vits",
+    "comment": "piper",
+    "language": "Ukrainian",
+    "voice": "uk",
+    "has_espeak": "1",
+    "n_speakers": "1",
+    "sample_rate": "16000"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-eu_ES-antton-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "eu/eu_ES/antton/medium/eu_ES-antton-medium.onnx",
+  "archive_sha256": "94ea0b459cc883913961f164f49a63d4d419394897ca6f9755f68eeeb1b06747",
+  "piper_sha256": "74b6685ac2f99414c69f7bee2578993e683943d98ceab61b77c16ba6a4406db3",
+  "sherpa_sha256": "a7264bb829cbcd5fb4538133ac203f57624fd72087f08d896a5a9d713954ae00",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

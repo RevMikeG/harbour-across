@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-pt_BR-jeff-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx",
+  "archive_sha256": "da4c870fc7b20600c74261b3e1dd1c816da2ce063e18c46e1f2cd86dea88f3f0",
+  "piper_sha256": "82ddcdb01a0342f078bd89ce2815eda27185818d15e15f06fb9a72ac3bce94e1",
+  "sherpa_sha256": "e5a8c799ee3782114eb788999a97f58fac5994f5444777d807d8930cb4c1cad7",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

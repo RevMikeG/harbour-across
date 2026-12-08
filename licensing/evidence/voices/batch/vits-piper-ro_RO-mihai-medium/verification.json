@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-ro_RO-mihai-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "ro/ro_RO/mihai/medium/ro_RO-mihai-medium.onnx",
+  "archive_sha256": "cfbee3cdc25cf063339f69e189f4d93cc3be6610d267567537323ced3cf87f4d",
+  "piper_sha256": "ac9e1be65c059279c53500f11e8c276657c7e48a2d33b733add35dbe75748e29",
+  "sherpa_sha256": "83c35f4d5bdd286f0143e876bfdc964c94ed95dc33b36a1d80a7214e24871432",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 27,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_US-john-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_US/john/medium/en_US-john-medium.onnx",
+  "archive_sha256": "d90362cfa48e429d3096f644785184446145b6e38216f2eaf4c0601b8aad5a36",
+  "piper_sha256": "789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988",
+  "sherpa_sha256": "4fb0dd1c34ec1add55e71a1ea84166f798922867bd4609e0a094ce4a285f940e",
+  "weights_verified": false,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 349,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

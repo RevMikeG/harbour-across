@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_US-libritts-high",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_US/libritts/high/en_US-libritts-high.onnx",
+  "archive_sha256": "d9d35056703fd38ed38e95c202a50f603fefdc8a92a7b6332c4f1a41616eac72",
+  "piper_sha256": "9127a559e11603f10b366d1a20ac7426826081dbc521de4c2420c57728d73f0f",
+  "sherpa_sha256": "1a6fa5ce4de0aa7e2a91baa13c683c5f13985196e0f12c4c757c05e4d2dd008b",
+  "weights_verified": false,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 523,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

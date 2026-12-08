@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-pl_PL-darkman-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "pl/pl_PL/darkman/medium/pl_PL-darkman-medium.onnx",
+  "archive_sha256": "444727aa46eb6db645a2bc88fe73868e4bd7596b7f56ca39fad5ef53c41210d4",
+  "piper_sha256": "cf757ee307e3a7c23d5d8f69934deab51683d01c1c6be376d3e13146020f1530",
+  "sherpa_sha256": "fd148128231cb6a9fb14b6191d3c9f113c3ef05f603758a5fe0fa68085af536e",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 30,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

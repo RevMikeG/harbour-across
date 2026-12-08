@@ -1,0 +1,26 @@
+{
+  "piper_sha256": "4dee767c893e8535da821447d12cb030e3569e11254c14030a1da5d8b2222c16",
+  "sherpa_sha256": "2a2e21c96f21dae5e160c55f0ab969e9fb71f355b33d81ffd2d6c3927b1c9aef",
+  "graph_identical": true,
+  "opsets_identical": true,
+  "ir_version_identical": true,
+  "piper_nodes": 2878,
+  "sherpa_nodes": 2878,
+  "piper_initializers": 528,
+  "sherpa_initializers": 528,
+  "matching_initializers": 528,
+  "changed_initializers": [],
+  "piper_only_initializers": [],
+  "sherpa_only_initializers": [],
+  "all_initializers_identical": true,
+  "piper_metadata": {},
+  "sherpa_metadata": {
+    "model_type": "vits",
+    "comment": "piper",
+    "language": "Kazakh",
+    "voice": "kk",
+    "has_espeak": "1",
+    "n_speakers": "6",
+    "sample_rate": "22050"
+  }
+}

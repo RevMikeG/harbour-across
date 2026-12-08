@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-nl_NL-ronnie-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "nl/nl_NL/ronnie/medium/nl_NL-ronnie-medium.onnx",
+  "archive_sha256": "d2cc688abf46054eba1d47b3b1406c742ccf66732cd47998a3ee727c1b96c09f",
+  "piper_sha256": "c6b69203247c9ff9aaadf59ec51147fffb16bb2c2892eb92d5b75d2f9d096622",
+  "sherpa_sha256": "36052fe7979ad9a15a3e40ca374307f393fb73694ffd573bfe08a95bd794c11a",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

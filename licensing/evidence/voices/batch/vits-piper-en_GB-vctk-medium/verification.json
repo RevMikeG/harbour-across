@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_GB-vctk-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx",
+  "archive_sha256": "abafd35bdab0a72a3c6b947228ae3cccdf3624db83313c77d1abb5cbc75e1f64",
+  "piper_sha256": "fc3d92d266b1a6c03af2a38215e0eee430ca7fb360f641d7c3dcb17c7670c0f3",
+  "sherpa_sha256": "589b35f4acb05410179f0e46f34c2749634dde801b1e2883717782b100b6e9d5",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 34,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

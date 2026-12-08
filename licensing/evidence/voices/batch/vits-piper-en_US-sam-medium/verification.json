@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_US-sam-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_US/sam/medium/en_US-sam-medium.onnx",
+  "archive_sha256": "7bcfcf73d7eb3dc7d2cba41ef4b1474d08819b581bafa9e9200821d607b74639",
+  "piper_sha256": "c89f55564302e0d0e7e5baa0f45ab21d932018a334cfe6622abe46cc5713ac00",
+  "sherpa_sha256": "b05989124ab7ca0ce38c147ea10a67575a887b1e49d3b485650b210c1d4ab14e",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 0,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

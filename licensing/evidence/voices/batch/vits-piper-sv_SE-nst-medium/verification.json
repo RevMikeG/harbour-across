@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-sv_SE-nst-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "sv/sv_SE/nst/medium/sv_SE-nst-medium.onnx",
+  "archive_sha256": "5aed0f5ab75135fc3ba6a4f3567e171d72df753305b08a01ca42f79411587f67",
+  "piper_sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e",
+  "sherpa_sha256": "5de1daa67ae8e52af806bdf2ea027fa03a3a5407ec0d0c744d61aae10a7123b3",
+  "weights_verified": true,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 401,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

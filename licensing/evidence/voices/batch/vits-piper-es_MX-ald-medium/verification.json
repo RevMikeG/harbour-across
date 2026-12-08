@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-es_MX-ald-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "es/es_MX/ald/medium/es_MX-ald-medium.onnx",
+  "archive_sha256": "c60cf7bc853eb01a875fba0756523fecf9d9f46c763b19785d223fc981fb4fb6",
+  "piper_sha256": "6ca4b9bc22b3fa19792c212822186fa0f34cb73c1bdced6be83e4038aa946e10",
+  "sherpa_sha256": "b8198f4e0495029a686db2f7a7cb70bd4b3d6fe4300e3ee743d8a82602194389",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 27,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

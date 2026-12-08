@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-hu_HU-berta-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "hu/hu_HU/berta/medium/hu_HU-berta-medium.onnx",
+  "archive_sha256": "a00ba073fa7f8e1b2be58f881b24892e2dca16c3c5979ee4ea4bc6ccdd89dbc0",
+  "piper_sha256": "dfab34c778ca19b3c8aa9a87dc1f542def96810419920f51330567093068478b",
+  "sherpa_sha256": "fbb95cdd0d7c061005431f32b562f6a7f809959d1b3f65fc8a3001632b1557be",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 27,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-nl_BE-nathalie-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "nl/nl_BE/nathalie/medium/nl_BE-nathalie-medium.onnx",
+  "archive_sha256": "c7484313abea395243e872196bc75181c07aad8120b8a61e0f6f4b3863b6a7c8",
+  "piper_sha256": "2f12aea027806c24a0e9fb00080d2ee4cb0954604cc74e2fcdfe40b5d1015a09",
+  "sherpa_sha256": "6fe81f0e69c94a90c7a7a7a9a0d17ee3d81709ff3cc268f7280502c153f92b2b",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 30,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

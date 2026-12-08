@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-uk_UA-lada-x_low",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "uk/uk_UA/lada/x_low/uk_UA-lada-x_low.onnx",
+  "archive_sha256": "7a2228f249299d19016cd6ca170bf6916f8664231bcbd9e61f447b861a039cf5",
+  "piper_sha256": "f8d015d3fc19ea6bd8ac3ca1fd0c0fbac5054c609599ee73799235fd2cf5c786",
+  "sherpa_sha256": "eb3d4b60e41b8af92ae6e208d66a55e564a8eb1e0f4eca0f00bea85ccc8eeb65",
+  "weights_verified": false,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 396,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

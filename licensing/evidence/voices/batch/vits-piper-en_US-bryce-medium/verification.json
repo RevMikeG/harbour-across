@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_US-bryce-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_US/bryce/medium/en_US-bryce-medium.onnx",
+  "archive_sha256": "f35bb77ddecdf229798e850d1c77ded839d4179879be8b90da5f82e7beb538f2",
+  "piper_sha256": "dc9caa6c313199ffb5ac698b6e542fa6cba388aeaf2731e25262e33b9810aef1",
+  "sherpa_sha256": "d67d47f0ca0cb5983238b6266eaa5519ce1c57614ac29be26211455135b4c0c2",
+  "weights_verified": false,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 349,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

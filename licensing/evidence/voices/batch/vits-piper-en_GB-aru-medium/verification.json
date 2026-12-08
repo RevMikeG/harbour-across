@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-en_GB-aru-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "en/en_GB/aru/medium/en_GB-aru-medium.onnx",
+  "archive_sha256": "15b6e7a545d899167a688a054b95730ec8cdfd35d27d00bab1dc5234c4a451a0",
+  "piper_sha256": "cbdeeec713222dc17fb8f52212b62b30b8ddbaa521a6781022ed86a4a136e5bc",
+  "sherpa_sha256": "809f360a8248600dafb53867c63008f51acaf7dd36009fcec65ec19c47188c25",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 34,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

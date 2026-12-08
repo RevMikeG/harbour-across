@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-it_IT-paola-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "it/it_IT/paola/medium/it_IT-paola-medium.onnx",
+  "archive_sha256": "7541f75778afa164e44e34baaef63befad7698595df26a95ca944b63ef1a16b4",
+  "piper_sha256": "f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20",
+  "sherpa_sha256": "477ab68d8021543decc9e067d12c5fddbc777d81b7b221e233d3c14719a1a6b9",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 25,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

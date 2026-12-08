@@ -1,0 +1,28 @@
+{
+  "piper_sha256": "283431c1f89be9b13a40f885da818b23ac13f6ca536e2a0a414c970d3b13f0f2",
+  "sherpa_sha256": "68554310c0e83c52d31426389404748547ca2bac33c82dc02d8429a9156fdebd",
+  "graph_identical": true,
+  "opsets_identical": true,
+  "ir_version_identical": true,
+  "piper_nodes": 2749,
+  "sherpa_nodes": 2749,
+  "piper_initializers": 418,
+  "sherpa_initializers": 418,
+  "matching_initializers": 418,
+  "changed_initializers": [],
+  "piper_only_initializers": [],
+  "sherpa_only_initializers": [],
+  "all_initializers_identical": true,
+  "piper_metadata": {},
+  "sherpa_metadata": {
+    "model_type": "vits",
+    "comment": "piper",
+    "language": "Nepali (macrolanguage)",
+    "voice": "ne",
+    "version": "1",
+    "has_espeak": "1",
+    "has_g2pw": "0",
+    "n_speakers": "18",
+    "sample_rate": "16000"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-kk_KZ-issai-high",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "kk/kk_KZ/issai/high/kk_KZ-issai-high.onnx",
+  "archive_sha256": "6c59955f7f5e3fc50b130ced59a430eb4ef62d69155af4ce836db0dde4a42682",
+  "piper_sha256": "4dee767c893e8535da821447d12cb030e3569e11254c14030a1da5d8b2222c16",
+  "sherpa_sha256": "2a2e21c96f21dae5e160c55f0ab969e9fb71f355b33d81ffd2d6c3927b1c9aef",
+  "weights_verified": true,
+  "model_cards_identical": true,
+  "configurations_identical": true,
+  "matching_initializers": 528,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

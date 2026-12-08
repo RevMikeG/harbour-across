@@ -1,0 +1,33 @@
+{
+  "piper_sha256": "c936a1a78b0a795af3c2422a0f2edb26303c389ff961616902ba12e26b489071",
+  "sherpa_sha256": "97e378a61b71b6753a5f9a3e6784b33342dc79e1ac7d7d69e85c1befd46bee77",
+  "graph_identical": false,
+  "opsets_identical": false,
+  "ir_version_identical": false,
+  "piper_nodes": 3087,
+  "sherpa_nodes": 2288,
+  "piper_initializers": 401,
+  "sherpa_initializers": 395,
+  "matching_initializers": 395,
+  "changed_initializers": [],
+  "piper_only_initializers": [
+    "/dp/convs/Constant_2_output_0",
+    "/dp/convs/Constant_output_0",
+    "/dp/flows.7/Constant_51_output_0",
+    "/enc_p/encoder/attn_layers.0/ConstantOfShape_output_0",
+    "/enc_p/encoder/ffn_layers.0/Cast_output_0",
+    "/enc_p/encoder/norm_layers_1.0/Constant_1_output_0"
+  ],
+  "sherpa_only_initializers": [],
+  "all_initializers_identical": false,
+  "piper_metadata": {},
+  "sherpa_metadata": {
+    "model_type": "vits",
+    "comment": "piper",
+    "language": "Catalan",
+    "voice": "ca",
+    "has_espeak": "1",
+    "n_speakers": "1",
+    "sample_rate": "16000"
+  }
+}

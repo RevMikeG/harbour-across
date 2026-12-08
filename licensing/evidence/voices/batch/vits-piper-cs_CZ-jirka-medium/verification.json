@@ -1,0 +1,14 @@
+{
+  "id": "vits-piper-cs_CZ-jirka-medium",
+  "upstream_revision": "7e394cbe8861b97c4b4bccbae60f2ce57dcd916f",
+  "upstream_model": "cs/cs_CZ/jirka/medium/cs_CZ-jirka-medium.onnx",
+  "archive_sha256": "321aafd83dd89b3d5b2c36c5898e0710d4f472f3c191cb7f73901a89b7f8539f",
+  "piper_sha256": "9bc0b76bb8f26e1d542bf7ed2ce8a6c764605a5f6edcc7663bd637d0b684c5d9",
+  "sherpa_sha256": "e22a799812a7088b533dc363845ddc56bca78e8c89c44ba0b9fcad7567ea38c3",
+  "weights_verified": false,
+  "model_cards_identical": false,
+  "configurations_identical": false,
+  "matching_initializers": 27,
+  "model_license_approved": false,
+  "distribution_approved": false
+}

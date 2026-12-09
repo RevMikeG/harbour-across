@@ -67,7 +67,7 @@ s=s[:start]+'''        const QString root=voiceModels->activePath(language);
 '''+s[end:]
 s=change(s,'        setMessage("Generating speech offline...");','        setMessage(neural ? "Generating speech offline..." : "Generating basic speech offline...");')
 s=change(s,'    bool loadEngine(const QString &engine) {','''    static QString fallbackData() {
-        return QStringLiteral("/usr/share/harbour-across/piper-espeak-ng-data");
+        return QStringLiteral("/usr/share/harbour-across/espeak-fallback");
     }
 
     QString fallbackLanguage(QString code) const {
@@ -120,6 +120,8 @@ r,n=re.subn(r'^Release:.*$', 'Release: 15.7',r,count=1,flags=re.M)
 if n!=1: raise RuntimeError("Missing RPM release")
 anchor='install -Dm755 libacross-piper.so %{buildroot}%{_datadir}/%{name}/lib/libacross-piper.so'
 r=change(r,anchor,anchor+'\ninstall -Dm755 libacross-espeak.so %{buildroot}%{_datadir}/%{name}/lib/libacross-espeak.so')
+anchor='cp -a qml licenses ocr-sha256.txt tts-voices.json tts-legacy-voices.json espeak-ng-data piper-espeak-ng-data %{buildroot}%{_datadir}/%{name}/'
+r=change(r,anchor,anchor+'\nmkdir -p %{buildroot}%{_datadir}/%{name}/espeak-fallback\nln -s ../piper-espeak-ng-data %{buildroot}%{_datadir}/%{name}/espeak-fallback/espeak-ng-data')
 changes={tts:s,package:p,spec:r}
 # Speech controls should use the playback engine's capability, not only neural
 # installation status. Leave the neural download manager itself unchanged.

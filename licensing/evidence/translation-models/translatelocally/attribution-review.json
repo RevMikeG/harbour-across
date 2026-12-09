@@ -1,0 +1,506 @@
+{
+  "schema": 1,
+  "provider": "TranslateLocally",
+  "models": [
+    {
+      "id": "translatelocally-cs-en-base",
+      "source": "cs",
+      "target": "en",
+      "archive_sha256": "cd5418ba6a412fc7e06288e3b879e5ac9155508f6ddab75c175039e0277486fa",
+      "catalogue_sha256": "55ce879a40ba258d24b3d856e2b64bbab8782867f5fb1cfe33f8a45f6d41dfad",
+      "upstream_model_name": "bergamot/csen.student.base",
+      "upstream_description": "Czech-English Basic Transformer Student Model",
+      "curators": [
+        "Radina Dobreva",
+        "Ulrich Germann"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/csen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-cs-en-tiny",
+      "source": "cs",
+      "target": "en",
+      "archive_sha256": "8f603aded58f0a3c97d4498550dd070a356465109229f3c98cc61f2571bb1089",
+      "catalogue_sha256": "a6b6ad37bb1ba2ae275b2f4a8ed5fa81ed43eccfddee63ed0b105d0c6ef55aae",
+      "upstream_model_name": "bergamot/csen.student.base",
+      "upstream_description": "Czech-English Tiny Transformer Student Model",
+      "curators": [
+        "Radina Dobreva",
+        "Ulrich Germann"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/csen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-cs-base",
+      "source": "en",
+      "target": "cs",
+      "archive_sha256": "db770d87e491b0dc26d34e96a63188232f39198db157048fed5d111391a63cd0",
+      "catalogue_sha256": "e375e445942fa06ae9a601d8c41cf98feff438e29c149132599dd15c5969076e",
+      "upstream_model_name": "bergamot/encs.student.base",
+      "upstream_description": "English-Czech Basic Transformer Student Model",
+      "curators": [
+        "Radina Dobreva",
+        "Ulrich Germann"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/csen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-cs-tiny",
+      "source": "en",
+      "target": "cs",
+      "archive_sha256": "b5c1ff605296b0e5a55ae6876db434fded62ae0c947e153f758d7b8a58c2c3dd",
+      "catalogue_sha256": "041c10d7f62538917c5df244ebd59fd54cdc49117d6589c364a43b58c693e96b",
+      "upstream_model_name": "bergamot/encs.student.base",
+      "upstream_description": "English-Czech Tiny Transformer Student Model",
+      "curators": [
+        "Radina Dobreva",
+        "Ulrich Germann"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/csen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-de-en-base",
+      "source": "de",
+      "target": "en",
+      "archive_sha256": "caa7c0ce3c8eaf05d333dc9458683f4b0375e5eeb604f6fb2c8585f7b70d398b",
+      "catalogue_sha256": "2b9fb791911a891af8162f363d2d2b7302be909c0d520b6d56bd46d9a8598617",
+      "upstream_model_name": "bergamot/deen.student.base",
+      "upstream_description": "German-English Basic Transformer Student Model",
+      "curators": [
+        "Maximiliana Behnke"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/ende/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-de-en-tiny",
+      "source": "de",
+      "target": "en",
+      "archive_sha256": "9f70fcb17bf9572d969aee69ed34c5d8b54c896c60dfe057da37f2e51d46895f",
+      "catalogue_sha256": "9fb9f3e339f4863a06cc6baac2e409dcb79b7eea14bb719410befdb3ccc076cc",
+      "upstream_model_name": "bergamot/deen.student.base",
+      "upstream_description": "German-English Tiny Transformer Student Model",
+      "curators": [
+        "Maximiliana Behnke"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/ende/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-de-base",
+      "source": "en",
+      "target": "de",
+      "archive_sha256": "37b172bc9b594f9b60460f6d5c4ac1eb6af723ecccbdfa2c213308223a8a420f",
+      "catalogue_sha256": "4a8fcf400054c19386412994751e65db20db66a7cb3d7afa0174eb72319c2aee",
+      "upstream_model_name": "bergamot/ende.student.base",
+      "upstream_description": "English-German Basic Transformer Student Model",
+      "curators": [
+        "Roman Grundkiewicz"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/ende/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-de-tiny",
+      "source": "en",
+      "target": "de",
+      "archive_sha256": "93821e13b3c511b5390f9fb79f476f738d66e3656889bf076e906897e614fed2",
+      "catalogue_sha256": "efbb62e84bbccb673243a62b7822a7447671e84a3df24f63ba20b8a57cc3e113",
+      "upstream_model_name": "bergamot/ende.student.tiny11",
+      "upstream_description": "English-German Tiny Transformer Student Model",
+      "curators": [
+        "Roman Grundkiewicz"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/ende/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-es-en-tiny",
+      "source": "es",
+      "target": "en",
+      "archive_sha256": "09576f06d0ad805e6851defdd63434840729c3bcc5cf19db732f00298dcdb5d9",
+      "catalogue_sha256": "00c04505d51ba3b5bb22cd7abc0b76eea05748b608fa85a0d386fe605d0b3b8b",
+      "upstream_model_name": "bergamot/esen.student.tiny11",
+      "upstream_description": "Spanish-English Tiny Transformer Student Model",
+      "curators": [
+        "Roman Grundkiewicz"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/enes/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-es-tiny",
+      "source": "en",
+      "target": "es",
+      "archive_sha256": "a7203a8f8e9daea85698d5912f25cca6fecae3e4097b188a0c31ed2d58e13c61",
+      "catalogue_sha256": "c973e33b178b2fa7168e6966e12977ad473a65286441fa621b18adb3e344c1f1",
+      "upstream_model_name": "bergamot/enes.student.tiny11",
+      "upstream_description": "English-Spanish Tiny Transformer Student Model",
+      "curators": [
+        "Roman Grundkiewicz"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/enes/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-et-en-tiny",
+      "source": "et",
+      "target": "en",
+      "archive_sha256": "38de61c668e42f36a6b8acd564f3044b283d0cd61ebdb3947c490a99e297a2d5",
+      "catalogue_sha256": "be859acd1e279d5191951b2a4c7e401b83510a672ddda3e134884537cd70ac91",
+      "upstream_model_name": "bergamot/eten.student.tiny11",
+      "upstream_description": "Estonian-English Tiny Transformer Student Model",
+      "curators": [
+        "Roman Grundkiewicz"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/enet/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-et-tiny",
+      "source": "en",
+      "target": "et",
+      "archive_sha256": "0b8f835b0c154aaa01f612bfcf1bdcd41f86f1088f1226f2d3d6fa8155cb80a0",
+      "catalogue_sha256": "ece2959ed5f519cec22b14c95db3f25adf298922e2feec0475eedc09e9495f06",
+      "upstream_model_name": "bergamot/enet.student.tiny11",
+      "upstream_description": "English-Estonian Tiny Transformer Student Model",
+      "curators": [
+        "Roman Grundkiewicz"
+      ],
+      "upstream_webpage": "http://statmt.org/bergamot/models/scripts/enet/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-is-en-base",
+      "source": "is",
+      "target": "en",
+      "archive_sha256": "536d6b8808a5c0765e058a8dc98f0ed667d6e14747708ca885aacbd21a99e795",
+      "catalogue_sha256": "1b0ddfbabb10119ddeaf3dd89117ca6e92c0ec5b51b6c5c2daa8789fa03ed434",
+      "upstream_model_name": "bergamot/isen.student.base",
+      "upstream_description": "Icelandic-English Base Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/isen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-is-en-tiny",
+      "source": "is",
+      "target": "en",
+      "archive_sha256": "829203cf37b7bdc4ac0cbee206d40eb48bb8d8f6d73fba0c0e6dec8cd25a3448",
+      "catalogue_sha256": "fa4aa8248326aff896f868ec55a6a6a259cd6d05b482a8401100e9783e79fc49",
+      "upstream_model_name": "bergamot/isen.student.tiny11",
+      "upstream_description": "Icelandic-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/isen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-nb-en-tiny",
+      "source": "nb",
+      "target": "en",
+      "archive_sha256": "e410ce34f8337aabe2e105af14f44669f29cfae40f92f90b107323cf8f4188a9",
+      "catalogue_sha256": "fbd164c938f5031c547dfc70afc3003b05bda8add8f2c9f9c69486b8094a7502",
+      "upstream_model_name": "bergamot/nben.student.tiny11",
+      "upstream_description": "Norwegian (Bokmal)-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/nben/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-nn-en-tiny",
+      "source": "nn",
+      "target": "en",
+      "archive_sha256": "0efa37c16887eea4ccd579e5de52bf09708893d93c7b0d4656d5a13e0bc9a07f",
+      "catalogue_sha256": "dae3e1e59ef1ff8cbabfd49128faba2af117f070b631243652d0e35d45894a8d",
+      "upstream_model_name": "bergamot/nben.student.tiny11",
+      "upstream_description": "Norwegian (Nynorsk)-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/nben/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-bg-en-tiny",
+      "source": "bg",
+      "target": "en",
+      "archive_sha256": "f9c89a3a25ff8dca84413b28c1afe722ebc969f4aa84e7ecd14ea03ba77c8ae5",
+      "catalogue_sha256": "698b15b61108497fb4df5d351a805655b93ffadf54180fd025eac12c9beda0bc",
+      "upstream_model_name": "bergamot/bgen.student.tiny",
+      "upstream_description": "Bulgarian-English Tiny Transformer Student Model",
+      "curators": [
+        "Nikolay Bogoychev"
+      ],
+      "upstream_webpage": "https://github.com/browsermt/students/tree/master/bgen",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-bg-tiny",
+      "source": "en",
+      "target": "bg",
+      "archive_sha256": "3ea060c1b76470a7769dc1f32010a99fcc9a2e868a58c429cd8e8251fa1330c8",
+      "catalogue_sha256": "3ec23058fc20307efa0d3ccad580af9538f10974be0fe306f533701d2c52c958",
+      "upstream_model_name": "bergamot/enbg.student.tiny",
+      "upstream_description": "English-Bulgarian Tiny Transformer Student Model",
+      "curators": [
+        "Nikolay Bogoychev"
+      ],
+      "upstream_webpage": "https://github.com/browsermt/students/tree/master/bgen",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-pl-en-tiny",
+      "source": "pl",
+      "target": "en",
+      "archive_sha256": "87148203cbda28421d76fffbd7d3cd6c1fc0d6dae2843c248870274d6512a388",
+      "catalogue_sha256": "adb1785fcca714793ed75c62d2b6365462ab15fa35826dd0487e3f3477aff7d2",
+      "upstream_model_name": "bergamot/plen.student.base",
+      "upstream_description": "Polish-English Tiny Transformer Student Model",
+      "curators": [
+        "Ulrich Germann"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-pl-tiny",
+      "source": "en",
+      "target": "pl",
+      "archive_sha256": "c33219daa12e7872cf7ac8a1b86a2f3e0592ebadd7e756bf11d16d9a7725cf9b",
+      "catalogue_sha256": "17d84338c6b538bb68c791d2c4069a215aa8876b9af7d1dc6adfda6f0741788c",
+      "upstream_model_name": "bergamot/enpl.student.tiny11",
+      "upstream_description": "English-Polish Tiny Transformer Student Model",
+      "curators": [
+        "Ulrich Germann"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-fr-en-tiny",
+      "source": "fr",
+      "target": "en",
+      "archive_sha256": "dccea16d03c0a3897b4ce085db676ae4bb2777f7e2b1755c04c0f92efa894b01",
+      "catalogue_sha256": "af4f288a9d16daa3ed4f787527b62f351a635e8210215cd45a1a454ef3c6d5ea",
+      "upstream_model_name": "bergamot/enfr.student.tiny",
+      "upstream_description": "English-French Tiny Transformer Student Model",
+      "curators": [
+        "Nikolay Bogoychev"
+      ],
+      "upstream_webpage": "https://github.com/browsermt/students/tree/master/bgen",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-en-fr-tiny",
+      "source": "en",
+      "target": "fr",
+      "archive_sha256": "805d112122af03d0fe2769eacaaaf5a9eac2c4b97e862a5b2cf0eb95862a7efb",
+      "catalogue_sha256": "76ce3b998d079364a5c29a8b571f6825c456acf1c2ae4a8deea20d5f3ce0690b",
+      "upstream_model_name": "bergamot/fren.student.tiny",
+      "upstream_description": "French-English Tiny Transformer Student Model",
+      "curators": [
+        "Nikolay Bogoychev"
+      ],
+      "upstream_webpage": "https://github.com/browsermt/students/tree/master/bgen",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-hbs-eng-tiny",
+      "source": "hbs",
+      "target": "en",
+      "archive_sha256": "fa8a29e01a5332ba78801ae269b0d1e33b2777e19cc1c23aa0c487b884236858",
+      "catalogue_sha256": "1962b113ea7e5e23495b04e3cf19d65883fbd4f66427b21cd73bdbb2643976c9",
+      "upstream_model_name": "bergamot/hbseng.student.tiny11",
+      "upstream_description": "SerboCroatian-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/hbseng/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-sl-en-tiny",
+      "source": "sl",
+      "target": "en",
+      "archive_sha256": "d029034e49c3bb0843cb540d60a3f2d8e5c2fda70e6856427a3d41f383e8bda9",
+      "catalogue_sha256": "8643b9339738c5020bb4c0a3f829a54f5877bf614d0fde045580408c190a6e6b",
+      "upstream_model_name": "bergamot/slen.student.tiny11",
+      "upstream_description": "Slovene-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/slen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-mk-en-tiny",
+      "source": "mk",
+      "target": "en",
+      "archive_sha256": "dd03ef56f4695c7bf967072df97cdfa3884c9a816b2da8515779da2b2879145b",
+      "catalogue_sha256": "c1d05c379a68c730c5da97ecc91fa263ad017f7791f8b1acab8dc0d2f130beda",
+      "upstream_model_name": "bergamot/mken.student.tiny11",
+      "upstream_description": "Macedonian-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/mken/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "source": "mt",
+      "target": "en",
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e",
+      "catalogue_sha256": "a99ad9438a54bdf75bb37c618f4abc4f592bfe21ecea6cc8aca4cd17d726d3e9",
+      "upstream_model_name": "bergamot/mten.student.tiny11",
+      "upstream_description": "Maltese-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/mten/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-tr-en-tiny",
+      "source": "tr",
+      "target": "en",
+      "archive_sha256": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30",
+      "catalogue_sha256": "5bb27aba034dccaa59100cd92c0097d60556aebddec1f27215f5f5d03397b0c0",
+      "upstream_model_name": "bergamot/tren.student.tiny11",
+      "upstream_description": "Turkish-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/tren/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-sq-en-tiny",
+      "source": "sq",
+      "target": "en",
+      "archive_sha256": "6ead0c9b236f942bd2b059996730f349861b9e99ed462618fef1c0aefccb289c",
+      "catalogue_sha256": "86a06c8f52ecb14be749f18adaec365f605c0fb81b7f62a7bf6a0802dff0863c",
+      "upstream_model_name": "bergamot/sqen.student.tiny11",
+      "upstream_description": "Albanian-English Tiny Transformer Student Model",
+      "curators": [
+        "Jaume Zaragoza"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/sqen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-ca-en-tiny",
+      "source": "ca",
+      "target": "en",
+      "archive_sha256": "edaf67d1938e80d3ad082056c08be8c19d8cd178375de1211b17c8d0cd06aec7",
+      "catalogue_sha256": "fd0d1e5b6fc9d4700c65aa47842987706569c4e90119265a8f22ec941b1e6a48",
+      "upstream_model_name": "bergamot/caen.student.tiny11",
+      "upstream_description": "Catalan-English Tiny Transformer Student Model",
+      "curators": [
+        "Alicia Núñez"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/caen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-el-en-tiny",
+      "source": "el",
+      "target": "en",
+      "archive_sha256": "000644283159637882bf8901a57bb39dce29319717e86274720c44676a158d71",
+      "catalogue_sha256": "f60f69a64fb841d673c30d14c44c7c4e43855b6ae944c53ba4b11d976bb8c3dc",
+      "upstream_model_name": "bergamot/elen.student.tiny11",
+      "upstream_description": "Greek-English Tiny Transformer Student Model",
+      "curators": [
+        "Alicia Núñez"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/elen/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    },
+    {
+      "id": "translatelocally-uk-en-tiny",
+      "source": "uk",
+      "target": "en",
+      "archive_sha256": "108d04d1e160153a9dc92e676010b79cc8a5de1ec0112a997db0a834a8457420",
+      "catalogue_sha256": "0f0a7bd0fc81bb667ba426df9e44ca4299ad77e1d1357fce33f320843b821812",
+      "upstream_model_name": "bergamot/uken.student.tiny11",
+      "upstream_description": "Ukrainian-English Tiny Transformer Student Model",
+      "curators": [
+        "Alicia Núñez"
+      ],
+      "upstream_webpage": "http://data.statmt.org/bergamot/models/uken/",
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reviewed": true
+    }
+  ]
+}

@@ -29,7 +29,7 @@ Page {
                 width: parent.width-2*x
                 wrapMode: Text.Wrap
                 color: Theme.secondaryColor
-                text: qsTr("Tap a model or press and hold to remove it. Each translation direction uses its own model.")
+                text: qsTr("Tap a model to view its information. Press and hold to remove it. Each translation direction uses its own model.")
             }
             Label {
                 x: Theme.horizontalPageMargin
@@ -75,7 +75,17 @@ Page {
                 Label { text: modelData.name; width: parent.width; truncationMode: TruncationMode.Fade }
                 Label { text: modelData.size+(modelData.legacy?" · "+qsTr("Manual / legacy model"):""); color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall }
             }
-            onClicked: if(managed&&!catalogue.busy&&!translator.busy) openMenu()
+            onClicked: pageStack.push(
+                Qt.resolvedUrl("TranslationModelInfoPage.qml"),
+                {
+                    modelInfo: catalogue.installedModelInfo(
+                        item.fromCode,item.toCode,
+                        modelData.path || ""
+                    ),
+                    fromCode: item.fromCode,
+                    toCode: item.toCode
+                }
+            )
         }
         ViewPlaceholder { enabled: page.packs.length===0; text: qsTr("No downloaded languages"); hintText: qsTr("Choose Download language packs in Manage languages") }
         VerticalScrollDecorator {}

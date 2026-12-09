@@ -7,6 +7,7 @@
 // with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 #pragma once
+#include "modelpaths.h"
 #include <QObject>
 #include <QFileInfo>
 #include <QStandardPaths>
@@ -99,19 +100,10 @@ public:
     QString resultEngine()const{return lastEngine;}
     Q_INVOKABLE void restore(QString text,QString engine){if(!active){output=text;lastEngine=engine;failure.clear();emit changed();}}
     QString error() const{return failure;}
-    QString config(const QString &from,const QString &to) const {
-        const QString base=QDir::homePath()+"/.local/share/harbour-across/models/";
-        const QString alternate=QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)+"/models/";
-        const QString file="config.intgemm8bitalpha.yml.bergamot.yml";
-        for(const QString &dir : {base,alternate}) {
-            for(const QString &suffix : {QString(),QStringLiteral(".student.tiny11")}) {
-                const QString modern=dir+from+"_"+to+"/"+file;
-                if(QFileInfo(modern).isReadable())return modern;
-                const QString path=dir+from+to+suffix+"/"+file;
-                if(QFileInfo(path).isReadable())return path;
-            }
-        }
-        return QString();
+    QString config(
+        const QString &from,const QString &to) const
+    {
+        return ModelPaths::configuration(from,to);
     }
     Q_INVOKABLE QString engineFor(const QString &from,const QString &to) const {
         if(!validCode(from)||!validCode(to)||from==to)return {};

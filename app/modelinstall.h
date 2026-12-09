@@ -18,9 +18,14 @@
 #include <archive_entry.h>
 #include <memory>
 #include <QCryptographicHash>
+#include "modelattribution.h"
 inline QString modelRoot() { return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)+"/models"; }
 inline bool validCode(const QString &s) { return QRegularExpression("^[a-zA-Z0-9-]{2,16}$").match(s).hasMatch(); }
-inline QString installArchive(const QString &archivePath,const QString &from,const QString &to) {
+inline QString installArchive(
+    const QString &archivePath,
+    const QString &from,
+    const QString &to,
+    const QJsonObject &attribution=QJsonObject()) {
     if(!validCode(from)||!validCode(to)||from==to)return "Invalid language pair";
     if(!QDir().mkpath(modelRoot()))return "Cannot create model directory";
     QTemporaryDir temp(modelRoot()+"/extract-XXXXXX");
@@ -66,27 +71,60 @@ inline QString installArchive(const QString &archivePath,const QString &from,con
     auto lex=dir.entryList(QStringList()<<"lex*.bin",QDir::Files);
     const auto sourceVocabs=dir.entryList(QStringList()<<"srcvocab*.spm",QDir::Files);
     const auto targetVocabs=dir.entryList(QStringList()<<"trgvocab*.spm",QDir::Files);
-    if(models.size()!=1||lex.size()!=1)return "Unsupported model layout";
+    if(models.size()!=1||lex.size()>1)
+        return "Unsupported model layout";
+
+    const bool standardInt8 =
+        models.at(0).endsWith(".intgemm8.bin");
+
+    if(!standardInt8 && lex.size()!=1)
+        return "Required model shortlist missing";
     QString sourceVocab,targetVocab;
-    if(vocabs.size()==1&&sourceVocabs.isEmpty()&&targetVocabs.isEmpty()){
+    if(vocabs.size()==2 &&
+       vocabs.contains("vocab.src.spm") &&
+       vocabs.contains("vocab.trg.spm") &&
+       sourceVocabs.isEmpty() &&
+       targetVocabs.isEmpty()){
+
+        sourceVocab="vocab.src.spm";
+        targetVocab="vocab.trg.spm";
+
+    }else if(vocabs.size()==1&&sourceVocabs.isEmpty()&&targetVocabs.isEmpty()){
         sourceVocab=targetVocab=vocabs.at(0);
     }else if(vocabs.isEmpty()&&sourceVocabs.size()==1&&targetVocabs.size()==1){
         sourceVocab=sourceVocabs.at(0);targetVocab=targetVocabs.at(0);
     }else return "Unsupported vocabulary layout";
     QString precision;
     if(models.at(0).endsWith(".intgemm.alphas.bin"))precision="int8shiftAlphaAll";
-    else if(models.at(0).endsWith(".intgemm8.bin"))precision="int8shiftAll";
+    else if(models.at(0).endsWith(".intgemm8.bin"))precision="int8";
     else return "Unsupported model precision";
     QRegularExpression safe("^[A-Za-z0-9._-]+$");
     // operator<< returns a reference to the temporary QStringList. In C++11
     // a range-for over that reference leaves a dangling container.
-    const QStringList filenames = {models.at(0), sourceVocab, targetVocab, lex.at(0)};
+    QStringList filenames = {
+        models.at(0), sourceVocab, targetVocab
+    };
+
+    if(!lex.isEmpty())
+        filenames.append(lex.at(0));
     for(const QString &f : filenames) {
         if(!safe.match(f).hasMatch())return "Unsupported filename";
     }
-    QString config="relative-paths: true\nmodels: ["+models[0]+"]\nvocabs: ["+sourceVocab+", "+targetVocab+"]\nshortlist: ["+lex[0]+", false]\nbeam-size: 1\nnormalize: 1.0\nword-penalty: 0\nmini-batch: 64\nmaxi-batch: 1000\nworkspace: 128\nmax-length-factor: 2.0\ngemm-precision: "+precision+"\nssplit-mode: paragraph\nmax-length-break: 128\nmini-batch-words: 1024\nalignment: soft\n";
+    QString config="relative-paths: true\nmodels: ["+models[0]+"]\nvocabs: ["+sourceVocab+", "+targetVocab+"]\n"+(lex.isEmpty()?QString():QString("shortlist: ["+lex[0]+", false]\n"))+"beam-size: 1\nnormalize: 1.0\nword-penalty: 0\nmini-batch: 64\nmaxi-batch: 1000\nworkspace: 128\nmax-length-factor: 2.0\ngemm-precision: "+precision+"\nssplit-mode: paragraph\nmax-length-break: 128\nmini-batch-words: 1024\nalignment: soft\n";
     QSaveFile cfg(dir.filePath("config.intgemm8bitalpha.yml.bergamot.yml"));
     if(!cfg.open(QIODevice::WriteOnly)||cfg.write(config.toUtf8())!=config.toUtf8().size()||!cfg.commit())return "Cannot write model configuration";
+    // Never publish archive-supplied attribution as
+    // an Across-generated installation record.
+    const QString attributionPath=
+        dir.filePath("attribution.json");
+
+    if(QFileInfo::exists(attributionPath))
+        return "Unexpected archive attribution record";
+
+    if(!attribution.isEmpty() &&
+       !ModelAttribution::write(configDir,attribution))
+        return "Cannot save installed model attribution";
+
     QString target=modelRoot()+"/"+from+"_"+to;
     if(QFileInfo::exists(target))return "Model directory already exists";
     if(!QDir().rename(configDir,target))return "Cannot publish model directory";

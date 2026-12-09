@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "tested_at": "2026-12-09T07:57:31.799618+00:00",
+  "quality_review_pending": true,
+  "tests": [
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "input": "Bonġu.",
+      "output": "Bon.",
+      "exit_code": 0,
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e"
+    },
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "input": "Kif inti?",
+      "output": "How are you?",
+      "exit_code": 0,
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e"
+    },
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "input": "Grazzi ħafna.",
+      "output": "Thank you very much.",
+      "exit_code": 0,
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e"
+    },
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "input": "Fejn hu l-istazzjon tal-ferrovija?",
+      "output": "Where is the train station?",
+      "exit_code": 0,
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e"
+    },
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "input": "Għada se mmur Londra.",
+      "output": "Tomorrow I will go to London.",
+      "exit_code": 0,
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e"
+    },
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "input": "Illum it-temp sabiħ.",
+      "output": "Today the beautiful weather.",
+      "exit_code": 0,
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e"
+    },
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "input": "Jiena ngħix fl-Ingilterra.",
+      "output": "I live in England.",
+      "exit_code": 0,
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e"
+    },
+    {
+      "id": "translatelocally-mt-en-tiny",
+      "input": "Nixtieq nixtri biljett.",
+      "output": "I would like to buy a ticket.",
+      "exit_code": 0,
+      "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e"
+    },
+    {
+      "id": "translatelocally-tr-en-tiny",
+      "input": "Merhaba, nasılsınız?",
+      "output": "Hello, how are you?",
+      "exit_code": 0,
+      "archive_sha256": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30"
+    },
+    {
+      "id": "translatelocally-tr-en-tiny",
+      "input": "Bugün hava çok güzel.",
+      "output": "It's a beautiful day.",
+      "exit_code": 0,
+      "archive_sha256": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30"
+    },
+    {
+      "id": "translatelocally-tr-en-tiny",
+      "input": "Tren istasyonu nerede?",
+      "output": "Where's the train station?",
+      "exit_code": 0,
+      "archive_sha256": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30"
+    },
+    {
+      "id": "translatelocally-tr-en-tiny",
+      "input": "Yarın Londra'ya gideceğim.",
+      "output": "I'm going to London tomorrow.",
+      "exit_code": 0,
+      "archive_sha256": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30"
+    },
+    {
+      "id": "translatelocally-tr-en-tiny",
+      "input": "Yardımınız için teşekkür ederim.",
+      "output": "Thank you for your help.",
+      "exit_code": 0,
+      "archive_sha256": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30"
+    }
+  ]
+}

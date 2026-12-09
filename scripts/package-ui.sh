@@ -115,6 +115,7 @@ test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prep
 mkdir -p .build/ui
 cd .build/ui
 python3 "$root/scripts/generate-translation-allowlist.py"
+python3 "$root/scripts/generate-translation-mappings.py"
 
 if [[ "${ACROSS_DEVELOPMENT_BUILD:-0}" == 1 ]]; then
     qmake "$root/app/harbour-across.pro" "DEFINES+=ACROSS_INTERNAL_DEVELOPMENT"

@@ -23,10 +23,13 @@
 #include <QtConcurrent/QtConcurrentRun>
 #include <QFutureWatcher>
 #include "modelinstall.h"
+#include "modelpaths.h"
+#include "mozillaattribution.h"
 #include "universal.h"
 #include "languagenames.h"
 #include "translationapproval.h"
 #include "translationallowlist.generated.h"
+#include "translationmappings.generated.h"
 #include <QDirIterator>
 #include <QSettings>
 #include <QLocale>
@@ -105,7 +108,7 @@ public:
                 qint64 bytes=0;
                 QDirIterator it(path,QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);
                 while(it.hasNext()){it.next();bytes+=it.fileInfo().size();}
-                result.append(QVariantMap{{"from",from},{"to",to},{"name",languageName(from)+" → "+languageName(to)},{"size",QString::number(bytes/1048576.0,'f',1)+" MiB"},{"bytes",QVariant::fromValue(bytes)},{"managed",true},{"legacy",!match.hasMatch()||root!=modelRoot()}});
+                result.append(QVariantMap{{"from",from},{"to",to},{"name",languageName(from)+" → "+languageName(to)},{"size",QString::number(bytes/1048576.0,'f',1)+" MiB"},{"bytes",QVariant::fromValue(bytes)},{"path",path},{"managed",true},{"legacy",!match.hasMatch()||root!=modelRoot()}});
             }
         }
         sortByName(result);return result;
@@ -255,15 +258,128 @@ public:
         }
         return result;
     }
+    Q_INVOKABLE QVariantMap installedModelInfo(
+        const QString &from,const QString &to,
+        const QString &installationPath=QString()) const
+    {
+        if(!validCode(from)||!validCode(to)||from==to)
+            return {};
+
+        const QString activeConfig=
+            ModelPaths::configuration(from,to);
+
+        QString config=activeConfig;
+
+        if(!installationPath.isEmpty()){
+
+            bool found=false;
+
+            const QStringList names={
+                from+"_"+to,
+                from+to,
+                from+to+".student.tiny11"
+            };
+
+            for(const QString &root:ModelPaths::roots()){
+                for(const QString &name:names){
+
+                    const QFileInfo candidate(root+"/"+name);
+
+                    if(!candidate.isDir()||candidate.isSymLink())
+                        continue;
+
+                    if(candidate.canonicalFilePath()!=installationPath)
+                        continue;
+
+                    config=candidate.absoluteFilePath()
+                        +"/config.intgemm8bitalpha.yml.bergamot.yml";
+
+                    found=QFileInfo(config).isFile()
+                        && QFileInfo(config).isReadable();
+
+                    if(found)break;
+                }
+
+                if(found)break;
+            }
+
+            if(!found)return {};
+        }
+
+        if(config.isEmpty())
+            return {};
+
+        const QString path=
+            QFileInfo(config).absolutePath();
+
+        auto record=ModelAttribution::read(path,from,to);
+
+        if(record.isEmpty()){
+            const auto recovered=MozillaAttribution::recover(
+                path,from,to,
+                TranslationApproval::approvedModels()
+            );
+            if(!recovered.isEmpty() &&
+               ModelAttribution::write(path,recovered))
+                record=recovered;
+        }
+
+        QVariantMap result;
+        result["installedModel"]=true;
+
+        result["activeInstallation"]=
+            QFileInfo(config).canonicalFilePath()==
+            QFileInfo(activeConfig).canonicalFilePath();
+        result["attributionRecorded"]=!record.isEmpty();
+
+        if(record.isEmpty())
+            return result;
+
+        result["linguaRepository"]=
+            record.value("provider").toString();
+
+        result["shortName"]=
+            record.value("model").toString();
+
+        result["attributionRecovered"]=record.value("recovered").toBool();
+        result["approvedAtInstallation"]=
+            record.value("approved_at_installation").toBool();
+
+        result["modelLicense"]=
+            record.value("license").toString();
+
+        result["modelAttribution"]=
+            record.value("attribution").toString();
+
+        result["modelLicenseUrl"]=
+            record.value("license_url").toString();
+
+        result["installedAt"]=
+            record.value("installed_at").toString();
+
+        bool currentlyApproved=false;
+
+        for(const auto &value:
+            TranslationApproval::approvedModels()){
+
+            const auto approval=value.toObject();
+
+            if(approval.value("approved").toBool() &&
+               approval.value("identity").toObject()==
+                   record.value("identity").toObject()){
+                currentlyApproved=true;
+                break;
+            }
+        }
+
+        result["modelApproved"]=currentlyApproved;
+
+        return result;
+    }
+
+
     Q_INVOKABLE bool installed(QString from,QString to) const {
-        if(!validCode(from)||!validCode(to))return false;
-        const QString cfg="/config.intgemm8bitalpha.yml.bergamot.yml";
-        return QFileInfo::exists(modelRoot()+"/"+from+"_"+to+cfg)
-            || QFileInfo::exists(modelRoot()+"/"+from+to+cfg)
-            || QFileInfo::exists(modelRoot()+"/"+from+to+".student.tiny11"+cfg)
-            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-across/models/"+from+"_"+to+cfg)
-            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-across/models/"+from+to+cfg)
-            || QFileInfo::exists(QDir::homePath()+"/.local/share/harbour-across/models/"+from+to+".student.tiny11"+cfg);
+        return !ModelPaths::configuration(from,to).isEmpty();
     }
     Q_INVOKABLE void downloadPair(QString from,QString to){
         if(loading||from==to||!validCode(from)||!validCode(to))return;
@@ -403,6 +519,58 @@ private:
         if(repo=="Mozilla")return validateMozillaEntry(o)?o:QJsonObject();
         QJsonObject tags=o.value("srcTags").toObject();
         QString target=o.value("trgTag").toString();
+        // Recover missing language tags only for exact
+        // independently verified translation archives.
+        if(repo=="TranslateLocally" &&
+           (tags.isEmpty()||target.isEmpty())){
+
+            for(const auto &value:
+                TranslationApproval::languageMappings()){
+
+                const auto mapping=value.toObject();
+
+                if(mapping.value("provider").toString()!=repo)
+                    continue;
+
+                if(mapping.value("name")!=o.value("shortName"))
+                    continue;
+
+                if(mapping.value("url")!=o.value("url"))
+                    continue;
+
+                if(mapping.value("checksum").toString()!=
+                   o.value("checksum").toString().toLower())
+                    continue;
+
+                const QString source=
+                    mapping.value("source").toString();
+
+                const QString expectedTarget=
+                    mapping.value("target").toString();
+
+                // Never extend or override conflicting
+                // explicit upstream language metadata.
+                if(!tags.isEmpty() &&
+                   (tags.size()!=1 ||
+                    !tags.contains(source)))
+                    continue;
+
+                if(!target.isEmpty() &&
+                   normalizeCode(target)!=expectedTarget)
+                    continue;
+
+                if(tags.isEmpty())
+                    tags.insert(
+                        source,displayName(source)
+                    );
+
+                if(target.isEmpty())
+                    target=expectedTarget;
+
+                break;
+            }
+        }
+
         // Older OPUS entries encode ISO 639-3 source and target in shortName.
         if(repo=="OPUS-MT"){
             auto m=QRegularExpression("^([a-z]{3})-([a-z]{3})-").match(o.value("shortName").toString());
@@ -411,6 +579,20 @@ private:
                 if(target.isEmpty())target=m.captured(2);
             }
         }
+        // The audited North Germanic OPUS-MT model
+        // advertises generic Norwegian. Across has tested
+        // Bokmal specifically, not Nynorsk.
+        if(repo=="OPUS-MT" &&
+           o.value("shortName").toString()=="gmq-ukr-tiny" &&
+           o.value("checksum").toString().toLower()==
+               "6409239c1efe7a69c8d1b7fec8c0eeaee246faed85e4ddfc1ecdac0aa9ea025c" &&
+           normalizeCode(target)=="uk" &&
+           tags.contains("nor")){
+
+            tags.remove("nor");
+            tags.insert("nb","Norwegian (Bokmål)");
+        }
+
         QJsonObject normalized;
         for(auto i=tags.begin();i!=tags.end();++i){
             const QString key=normalizeCode(i.key());
@@ -577,6 +759,16 @@ private:
             QSaveFile meta(path+"/provenance.json");
             QByteArray metadata=QJsonDocument(QJsonObject::fromVariantMap(mozillaItem)).toJson();
             if(!meta.open(QIODevice::WriteOnly)||meta.write(metadata)!=metadata.size()||!meta.commit()){fail(tr("Cannot save Mozilla provenance"));return;}
+            const auto attribution=ModelAttribution::create(
+                QJsonObject::fromVariantMap(mozillaItem),
+                from,to
+            );
+
+            if(!ModelAttribution::write(path,attribution)){
+                fail(tr("Cannot save Mozilla attribution"));
+                return;
+            }
+
             if(QFileInfo::exists(target)||!QDir().rename(path,target)){fail(tr("Cannot publish Mozilla model"));return;}
             mozillaTemp->setAutoRemove(false);mozillaTemp.reset();
             ++generation;emit inventoryChanged();emit changed();next();return;
@@ -690,6 +882,16 @@ private:
             reply->deleteLater();
             file->close();
             if(!ok){file->deleteLater();fail(tr("Download failed or checksum mismatch"));return;}
+            const auto attribution=ModelAttribution::create(
+                QJsonObject::fromVariantMap(item),from,to
+            );
+
+            if(attribution.isEmpty()){
+                file->deleteLater();
+                fail(tr("Cannot establish model identity"));
+                return;
+            }
+
             message=tr("Installing %1 → %2").arg(from,to);emit changed();
             connect(&watcher,&QFutureWatcher<QString>::finished,this,[this,file]{
                 QString error=watcher.result();
@@ -698,7 +900,13 @@ private:
                 ++generation;emit inventoryChanged();emit changed();next();
             });
             QString path=file->fileName();
-            watcher.setFuture(QtConcurrent::run([path,from,to]{return installArchive(path,from,to);}));
+            watcher.setFuture(QtConcurrent::run(
+                [path,from,to,attribution]{
+                    return installArchive(
+                        path,from,to,attribution
+                    );
+                }
+            ));
         });
     }
     QNetworkAccessManager net;

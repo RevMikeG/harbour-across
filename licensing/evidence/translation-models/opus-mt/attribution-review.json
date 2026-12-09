@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "provider": "OPUS-MT",
+  "models": [
+    {
+      "id": "opus-mt-eng-fin-tiny",
+      "archive_sha256": "7e6e050e438e1b4ca14194f9d041a5be3fa94dce671768855277794b8949f239",
+      "catalogue_sha256": "1ade98742329e2534ae4651e7ab8c5f04803dcc947470b104df51a0973417d30",
+      "upstream_model_name": "opusMT/eng-fin.transformer-tiny11",
+      "upstream_description": "English-Finnish tiny model (opusTCv20210807+nopar+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/eng-fin",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "en",
+          "target": "fi"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": false,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-swe-fin-tiny",
+      "archive_sha256": "3757b71e206cab06556537ce93deadaa37222d4944e2931936361ed13de95ce9",
+      "catalogue_sha256": "b92c4afe1ae8e43435a858ccc6669a557cf12b4ba6944f0b56be29961d2576d6",
+      "upstream_model_name": "opusMT/swe-fin.transformer-tiny11",
+      "upstream_description": "Swedish-Finnish tiny model (opusTCv20210807+nopar+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/swe-fin",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "sv",
+          "target": "fi"
+        }
+      ],
+      "has_shortlist": true,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-swe-tiny",
+      "archive_sha256": "38f331fd606d8610851553ca34f9100f5385e6ea2c7bc17aad23b78407b27b1a",
+      "catalogue_sha256": "7ee8776b35d83ae36ea4d56c8cbeb541de60dac5bc6ed357ea778b742cba7855",
+      "upstream_model_name": "opusMT/ukr-swe.transformer-tiny11",
+      "upstream_description": "Ukrainian-Swedish tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-swe",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "sv"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-fin-tiny",
+      "archive_sha256": "d3fe3e764ae9b9515ed130f3986b344a311845e1248b3e805961b0ebc8123459",
+      "catalogue_sha256": "38ac01356d7f09b4ea995ce6821fcb7f444f5d1ebb5d3b74f022979cbc713b8e",
+      "upstream_model_name": "opusMT/ukr-fin.transformer-tiny11",
+      "upstream_description": "Ukrainian-Finnish tiny model (opusTCv20210807+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-fin",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "fi"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-dan-tiny",
+      "archive_sha256": "ca242cfa0f8df32cc059a629460b99a2674672705f78f1352d98a626747f6240",
+      "catalogue_sha256": "c2a90285b149b1c801e9eddae45ea44e5cce8297bdd8342884fc85d891f681ab",
+      "upstream_model_name": "opusMT/ukr-dan.transformer-tiny11",
+      "upstream_description": "Ukrainian-Danish tiny model (opusTCv20210807+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-dan",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "da"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-nob-tiny",
+      "archive_sha256": "46ae6a4f30632115d20b57d1d7f119a7360495389abeb24644f7e0058f65f698",
+      "catalogue_sha256": "98eda81dac5dd849d1fed74a7e30b2670cfbd78faac0ea2cbbeefce7e3b66581",
+      "upstream_model_name": "opusMT/ukr-nob.transformer-tiny11",
+      "upstream_description": "Ukrainian-Norwegian Bokmål tiny model (opusTCv20210807+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-nob",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "nb"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-tur-tiny",
+      "archive_sha256": "f43668ac7cbd0594354ba6c9285b7390708edd477f52a8bb28f4a27e64b1bf35",
+      "catalogue_sha256": "d8805308fcf78a6cb029ec1f6334a9ad475b930e2f051915184dbd0f1b77bcf9",
+      "upstream_model_name": "opusMT/ukr-tur.transformer-tiny11",
+      "upstream_description": "Ukrainian-Turkish tiny model (opusTCv20210807+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-tur",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "tr"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-bul-tiny",
+      "archive_sha256": "04f13504688e6c2a0c13462d8be09f11d0d7b2c315dd5e68f8055371eaeb0e17",
+      "catalogue_sha256": "add8e780f8b5490143cad898ef45566259ad63a5d47d92701deaed37fe302a25",
+      "upstream_model_name": "opusMT/ukr-bul.transformer-tiny11",
+      "upstream_description": "Ukrainian-Bulgarian tiny model (opusTCv20210807+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-bul",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "bg"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-hun-tiny",
+      "archive_sha256": "ba275a54a3a79a8fad310132e243616ae8c7a0fd4a598e19b438fcebd039076f",
+      "catalogue_sha256": "1c5761448cb5d51f86a32b370ae4adeb8395c37fc624235578509b9ad6fba63d",
+      "upstream_model_name": "opusMT/ukr-hun.transformer-tiny11",
+      "upstream_description": "Ukrainian-Hungarian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-hun",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "hu"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-ron-tiny",
+      "archive_sha256": "826d5215e0f94c186596aae492c1e3b1e7e8654d341e1ac1333a3a8231a33eb1",
+      "catalogue_sha256": "e9be0bb6480d15eaf80040e934882644a5f63c55fa0300b880068f2875617559",
+      "upstream_model_name": "opusMT/ukr-ron.transformer-tiny11",
+      "upstream_description": "Ukrainian-Romanian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-ron",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "ro"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-fin-ukr-tiny",
+      "archive_sha256": "01065cea1b113c111d40906c8d5b1e44504a70c0dcfeb6c6883843f36bf3085c",
+      "catalogue_sha256": "a25e5eb9456e15c53c3f5f6aecd9940ad9d5c59ed5ca49d7ae118eb31d6c71c2",
+      "upstream_model_name": "opusMT/fin-ukr.transformer-tiny11",
+      "upstream_description": "Finnish-Ukrainian tiny model (opusTCv20210807+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/fin-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "fi",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-hun-ukr-tiny",
+      "archive_sha256": "c59609c4e4f6cadf745fdb590d67b879dda2e8e92114c5c3f8579c183befeca6",
+      "catalogue_sha256": "e9128131fcfdb94191880999f4fa6e510f15ef8fc18385810704f652197bd520",
+      "upstream_model_name": "opusMT/hun-ukr.transformer-tiny11",
+      "upstream_description": "Hungarian-Ukrainian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/hun-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "hu",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ron-ukr-tiny",
+      "archive_sha256": "7873350c9beb76a83154779243c0c05f9b16643b9a35c155032dc6437246f56d",
+      "catalogue_sha256": "d5a225900198957914262fa436816d518ff5910694be262ef74fed4f1fc5065e",
+      "upstream_model_name": "opusMT/ron-ukr.transformer-tiny11",
+      "upstream_description": "Romanian-Ukrainian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ron-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "ro",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-swe-ukr-tiny",
+      "archive_sha256": "25b9df0a973c97171e291c4eaabc307189c3758f0a08f6db663cb0be093b8218",
+      "catalogue_sha256": "eba8b3104f6ea5510603617ff8064d77f60aecf7f0e0a9c055215854a803f5b4",
+      "upstream_model_name": "opusMT/swe-ukr.transformer-tiny11",
+      "upstream_description": "Swedish-Ukrainian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/swe-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "sv",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-deu-tiny",
+      "archive_sha256": "73519bfb6b0ee908e1a04f6a98aa70f9908c4b7266f9ce423408f26892466c25",
+      "catalogue_sha256": "075d4a546220ea53611d987f93f367a1baa1b33f5884232ec4796e17eef94da8",
+      "upstream_model_name": "opusMT/ukr-deu.transformer-tiny11",
+      "upstream_description": "Ukrainian-German tiny model (opusTCv20210807+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-deu",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "de"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-lit-ukr-tiny",
+      "archive_sha256": "c0531d346ad1257ca9a518dd47960aa07d3153b98e0b74ae10adf827748e8c43",
+      "catalogue_sha256": "c4a6d208a9d134ec7213bb5346fb31ad095af9a3a21060854e2a2b4c2b1b93fe",
+      "upstream_model_name": "opusMT/lit-ukr.transformer-tiny11",
+      "upstream_description": "Lithuanian-Ukrainian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/lit-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "lt",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-lit-tiny",
+      "archive_sha256": "fd8d07e4436fd74cca4655112a621cfbc15f50969461f0579df6239495029c9e",
+      "catalogue_sha256": "2f7056b47c1a5dd52b64ba9819fbc3f84644503f8ab20635654d7935f2b2928f",
+      "upstream_model_name": "opusMT/ukr-lit.transformer-tiny11",
+      "upstream_description": "Ukrainian-Lithuanian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-lit",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "lt"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-pol-ukr-tiny",
+      "archive_sha256": "30caec933240aa5ecbc108d41050adb2a99280ac2980f20eb527f9cf640d7b25",
+      "catalogue_sha256": "c318a3d89aca819b00fc9a54cc4c456422abc31bea41360a1fe621b619353b79",
+      "upstream_model_name": "opusMT/pol-ukr.transformer-tiny11",
+      "upstream_description": "Polish-Ukrainian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/pol-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "pl",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-pol-tiny",
+      "archive_sha256": "09776d577fabf2070553a354911bb784fb4ba0547b9b389a3826ef9268bfd2ba",
+      "catalogue_sha256": "ec4a5f9a8110c4fb4d1230fbbb6dfd5678c14f500e2d97a3fb57a857dbb2a3e0",
+      "upstream_model_name": "opusMT/ukr-pol.transformer-tiny11",
+      "upstream_description": "Ukrainian-Polish tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-pol",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "pl"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-fra-ukr-tiny",
+      "archive_sha256": "df541b5de91d875ec7d944b9d04a0b776e7070053ade5dbfc4a840957af673d0",
+      "catalogue_sha256": "816f088cbfa08c03009f12e74a559c6c48bdc240ba2ec303e7c0bc23325cc8c7",
+      "upstream_model_name": "opusMT/fra-ukr.transformer-tiny11",
+      "upstream_description": "French-Ukrainian tiny model (opusTCv20210807+nopar+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/fra-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "fr",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": true,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-fra-tiny",
+      "archive_sha256": "7dd4e8a8eefcfb58d5a664a3afeea0390404defcd4cda3cbe516bee874370318",
+      "catalogue_sha256": "7771f6498ec6a28853fa59d51daa41c16a40dcb947d69ee88a6c4278e4f2a657",
+      "upstream_model_name": "opusMT/ukr-fra.transformer-tiny11",
+      "upstream_description": "Ukrainian-French tiny model (opusTCv20210807+nopar+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-fra",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "fr"
+        }
+      ],
+      "has_shortlist": true,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-spa-tiny",
+      "archive_sha256": "2390731dfb339b155da24ab62f41d00b9e13b4ad802d84ed61cca10c12ec2b11",
+      "catalogue_sha256": "4d17b26cd8fc6fb8d04930af539ff180611d536a3aa75e6688b53805a6f96d0d",
+      "upstream_model_name": "opusMT/ukr-spa.transformer-tiny11",
+      "upstream_description": "Ukrainian-Spanish tiny model (opusTCv20210807+nopar+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-spa",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "es"
+        }
+      ],
+      "has_shortlist": true,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ces+slk-ukr-tiny",
+      "archive_sha256": "529972e4005431a7accab58bfd7f6fbed68218685ead72815afff0bdea0c96db",
+      "catalogue_sha256": "33c1ede617fb078f2de86db35be86a14d03e3b339861b8170501a1204b342a32",
+      "upstream_model_name": "opusMT/ces+slk-ukr.transformer-tiny11",
+      "upstream_description": "unknown-Ukrainian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ces+slk-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "cs",
+          "target": "uk"
+        },
+        {
+          "source": "sk",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-gmq-ukr-tiny",
+      "archive_sha256": "6409239c1efe7a69c8d1b7fec8c0eeaee246faed85e4ddfc1ecdac0aa9ea025c",
+      "catalogue_sha256": "081f3cb2c2d229ae9337b0c27b15300731d5c264b4c90f048bdab88f7dd333aa",
+      "upstream_model_name": "opusMT/gmq-ukr.transformer-tiny11",
+      "upstream_description": "North Germanic languages-Ukrainian tiny model (opusTCv20210807+bt+pbt+pft)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/gmq-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "da",
+          "target": "uk"
+        },
+        {
+          "source": "nb",
+          "target": "uk"
+        },
+        {
+          "source": "sv",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": false,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-spa-ukr-tiny",
+      "archive_sha256": "22d4103cd33c3be72ac4f2af0ef157c8c06e67928b62886f12de5c46f5869797",
+      "catalogue_sha256": "ffdee2a2879a2a6ad083df9660af2e621f01291e4a6f70f7eba13c1eccd393e3",
+      "upstream_model_name": "opusMT/spa-ukr.transformer-tiny11",
+      "upstream_description": "Spanish-Ukrainian tiny model (opusTCv20210807+nopar+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/spa-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "es",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": true,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-ukr-eng-tiny",
+      "archive_sha256": "7074ca484a8bec5c49556a9c2ea5ed30301d74f7b97d1334f19041dbffcf61f9",
+      "catalogue_sha256": "85404e9d38fa42b25b3442acff96b9ef14b2bde33ae89473146150fc552c0281",
+      "upstream_model_name": "opusMT/ukr-eng.transformer-tiny11",
+      "upstream_description": "Ukrainian-English tiny model (opusTCv20210807+nopar+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-eng",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "uk",
+          "target": "en"
+        }
+      ],
+      "has_shortlist": true,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-deu-ukr-tiny",
+      "archive_sha256": "a096aa2fb586427f901fd319438a512c3938b93bd189cde5fa27479ee1cb24cc",
+      "catalogue_sha256": "be64eb9fa1cec8cbc58476a1f94a2be473017c7329e0deb33f69ced16cc72265",
+      "upstream_model_name": "opusMT/deu-ukr.transformer-tiny11",
+      "upstream_description": "German-Ukrainian tiny model (opusTCv20210807+nopar+ftmono+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/deu-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "de",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": true,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    },
+    {
+      "id": "opus-mt-eng-ukr-tiny",
+      "archive_sha256": "66d085c5768b740acb55d95608983b1beccd62b0ca17ef3788b36841f95de64a",
+      "catalogue_sha256": "13ee9b998c726e8c0591b4dfe015e235f8ca5169a583165df1e18209bdfc1ca3",
+      "upstream_model_name": "opusMT/eng-ukr.transformer-tiny11",
+      "upstream_description": "English-Ukrainian tiny model (opusTCv20210807+nopar+ft95)",
+      "upstream_webpage": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/eng-ukr",
+      "curators": [
+        "Joerg Tiedemann"
+      ],
+      "model_license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "directions": [
+        {
+          "source": "en",
+          "target": "uk"
+        }
+      ],
+      "has_shortlist": true,
+      "upstream_metadata_valid": true,
+      "reviewed": true
+    }
+  ]
+}

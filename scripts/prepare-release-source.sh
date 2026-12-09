@@ -165,6 +165,28 @@ done
 sha256sum "$root/.build/piper-aarch64-local/"lib*.so     > "$dest/provenance/piper-binary-sha256.txt"
 
 
+# Include the actual external adapter checkout's tracked build inputs,
+# not just its revision and patch. Its scripts live outside Across.
+mkdir -p "$dest/upstream/sherpa-build-integration"
+(
+    cd "$sherpa_root"
+    git ls-files -z | tar --null -T - -cf -
+) | tar -xf - -C "$dest/upstream/sherpa-build-integration"
+
+# Record the actual release binary identity and build configuration.
+rpm_path="$root/.build/rpmbuild-ui/RPMS/aarch64/harbour-across-${version}-${release}.aarch64.rpm"
+test -s "$rpm_path"
+sha256sum "$rpm_path" > "$dest/provenance/release-rpm-sha256.txt"
+
+for build in sailfish-aarch64 ct2-aarch64 ocr-aarch64 espeak-data-audit; do
+    if [[ -d "$root/.build/$build" ]]; then
+        while IFS= read -r -d '' cache; do
+            relative="${cache#"$root/.build/"}"
+            install -Dm644 "$cache" "$dest/provenance/build-config/$relative"
+        done < <(find "$root/.build/$build" -name CMakeCache.txt -print0)
+    fi
+done
+
 echo "Capturing build provenance"
 
 git -C "$sherpa_root" rev-parse HEAD \

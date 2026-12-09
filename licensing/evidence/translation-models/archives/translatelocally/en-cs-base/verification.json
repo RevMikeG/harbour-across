@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "en-cs-base",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/csen/encs.student.base.v1.db770d87e491b0dc.tar.gz",
+  "archive_sha256": "db770d87e491b0dc26d34e96a63188232f39198db157048fed5d111391a63cd0",
+  "archive_size": 33531997,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "English-Czech base",
+    "shortName": "en-cs-base",
+    "type": "base",
+    "src": "English",
+    "trg": "Czech",
+    "srcTags": {
+      "en": "English"
+    },
+    "trgTag": "cs",
+    "repository": "Bergamot",
+    "version": 1,
+    "API": 1,
+    "checksum": "db770d87e491b0dc26d34e96a63188232f39198db157048fed5d111391a63cd0",
+    "url": "https://data.statmt.org/bergamot/models/csen/encs.student.base.v1.db770d87e491b0dc.tar.gz",
+    "name": "English-Czech base",
+    "code": "en-cs-base"
+  },
+  "files": [
+    {
+      "name": "encs.student.base/config.intgemm8bitalpha.yml",
+      "size": 315,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.base/model.intgemm.alphas.bin",
+      "size": 42992660,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.base/speed.cpu.intgemm8bitalpha.sh",
+      "size": 1662,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.base/lex.s2t.bin",
+      "size": 3556124,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.base/vocab.csen.spm",
+      "size": 769763,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.base/catalog-entry.yml",
+      "size": 319,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.base/model_info.json",
+      "size": 261,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "encs.student.base/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "bcd6510d6f200b8b74d3277184288c1658481e422328b6457aeb51e81bfe63ff"
+    },
+    {
+      "archive_path": "encs.student.base/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "e375e445942fa06ae9a601d8c41cf98feff438e29c149132599dd15c5969076e"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "provider": "HPLT",
+  "source_revision": "a4784c477ee3655b2dc42ae47f1222efe228a1f5",
+  "exceptions": [
+    {
+      "id": "ca-en-tiny",
+      "status": "checksum-mismatch",
+      "expected_sha256": "6ac07b5ba9ab6be86228fe34057eddd7b61bc70cda3b3d28d3b78a97017cd007",
+      "observed_sha256": "3d35a6b479e75a43222b514d6aa6fade12676e817eb850f19b1958d6cfe8327d",
+      "observed_size": 15574562,
+      "approved": false
+    },
+    {
+      "id": "ml-en-tiny",
+      "archive": "zsm-eng.tar.gz",
+      "sha256": "e800511b71e00ed97587efefc0670362165f351a6868dbde70a2edeff3718663",
+      "catalogue_language": "ml",
+      "proposed_language": "ms",
+      "status": "contradictory-upstream-documentation",
+      "reason": "README heading identifies Malay-English, but body describes North Azerbaijani, Kazakh and Uzbek.",
+      "evidence": "ZSM-ENG-README.md",
+      "approved": false
+    }
+  ],
+  "general_review": {
+    "explicit_model_license_established": false,
+    "public_distribution_approved": false
+  }
+}

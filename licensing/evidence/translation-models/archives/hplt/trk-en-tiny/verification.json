@@ -1,0 +1,77 @@
+{
+  "provider": "hplt",
+  "name": "trk-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/trk-eng.tar.gz",
+  "archive_sha256": "2560428301976ab82459b16012c30a19eb02b12fd7dcc4142a5a292670db209b",
+  "archive_size": 15179056,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Turkic-English tiny",
+    "shortName": "trk-en-tiny",
+    "type": "tiny",
+    "src": [
+      "Azerbaijani",
+      "Kazakh",
+      "Uzbek"
+    ],
+    "trg": "English",
+    "srcTags": {
+      "az": "Azerbaijani",
+      "kk": "Kazakh",
+      "uz": "Uzbek"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "2560428301976ab82459b16012c30a19eb02b12fd7dcc4142a5a292670db209b",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/trk-eng.tar.gz",
+    "name": "Turkic-English tiny",
+    "code": "trk-en-tiny"
+  },
+  "files": [
+    {
+      "name": "trk-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "trk-eng/model_info.json",
+      "size": 316,
+      "regular_file": true
+    },
+    {
+      "name": "trk-eng/vocab.spm",
+      "size": 844421,
+      "regular_file": true
+    },
+    {
+      "name": "trk-eng/lex.50.50.s2t.bin",
+      "size": 5744132,
+      "regular_file": true
+    },
+    {
+      "name": "trk-eng/config.intgemm8bitalpha.yml",
+      "size": 311,
+      "regular_file": true
+    },
+    {
+      "name": "trk-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    },
+    {
+      "name": "trk-eng/model.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "trk-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "b430e75aea0a2ec5b0c84b4b0286801dc1bdadb8b0bf517d19fc9c24a921fe84"
+    }
+  ]
+}

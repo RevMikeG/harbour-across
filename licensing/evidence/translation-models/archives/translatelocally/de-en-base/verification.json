@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "de-en-base",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/deen/deen.student.base.v2.caa7c0ce3c8eaf05.tar.gz",
+  "archive_sha256": "caa7c0ce3c8eaf05d333dc9458683f4b0375e5eeb604f6fb2c8585f7b70d398b",
+  "archive_size": 33475039,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "German-English base",
+    "shortName": "de-en-base",
+    "type": "base",
+    "src": "German",
+    "trg": "English",
+    "srcTags": {
+      "de": "German"
+    },
+    "trgTag": "en",
+    "repository": "Bergamot",
+    "version": 2,
+    "API": 1,
+    "checksum": "caa7c0ce3c8eaf05d333dc9458683f4b0375e5eeb604f6fb2c8585f7b70d398b",
+    "url": "https://data.statmt.org/bergamot/models/deen/deen.student.base.v2.caa7c0ce3c8eaf05.tar.gz",
+    "name": "German-English base",
+    "code": "de-en-base"
+  },
+  "files": [
+    {
+      "name": "deen.student.base/config.intgemm8bitalpha.yml",
+      "size": 315,
+      "regular_file": true
+    },
+    {
+      "name": "deen.student.base/model.intgemm.alphas.bin",
+      "size": 42992741,
+      "regular_file": true
+    },
+    {
+      "name": "deen.student.base/speed.cpu.intgemm8bitalpha.sh",
+      "size": 1581,
+      "regular_file": true
+    },
+    {
+      "name": "deen.student.base/lex.s2t.bin",
+      "size": 5047568,
+      "regular_file": true
+    },
+    {
+      "name": "deen.student.base/vocab.deen.spm",
+      "size": 784269,
+      "regular_file": true
+    },
+    {
+      "name": "deen.student.base/catalog-entry.yml",
+      "size": 260,
+      "regular_file": true
+    },
+    {
+      "name": "deen.student.base/model_info.json",
+      "size": 262,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "deen.student.base/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "9c0207d8f4d92d0689316ce57ad97b16f470541208289f4e56d1f778d4796f1c"
+    },
+    {
+      "archive_path": "deen.student.base/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "2b9fb791911a891af8162f363d2d2b7302be909c0d520b6d56bd46d9a8598617"
+    }
+  ]
+}

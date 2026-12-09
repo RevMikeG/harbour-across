@@ -1,0 +1,39 @@
+[
+  {
+    "provider": "translatelocally",
+    "url": "https://translatelocally.com/models.json",
+    "retrieved_at": "2026-12-08T22:20:09.852728+00:00",
+    "success": true,
+    "entries": 33,
+    "bytes": 20388,
+    "sha256": "3f0f0e578cf7a8e51a231a80fc99f79d29700f228a0ec212f7fa2cdafcafd81b",
+    "curl_options": []
+  },
+  {
+    "provider": "opus-mt",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models.json",
+    "retrieved_at": "2026-12-08T22:20:10.522121+00:00",
+    "success": false,
+    "previous_snapshot_retained": false
+  },
+  {
+    "provider": "hplt",
+    "url": "https://raw.githubusercontent.com/hplt-project/bitextor-mt-models/refs/heads/main/models.json",
+    "retrieved_at": "2026-12-08T22:20:10.874549+00:00",
+    "success": true,
+    "entries": 20,
+    "bytes": 13132,
+    "sha256": "6d9978e7af8f928d415aec732e9ac003c5996be9416c56476dc23b7e4bdc9d5c",
+    "curl_options": []
+  },
+  {
+    "provider": "mozilla",
+    "url": "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records",
+    "retrieved_at": "2026-12-08T22:20:11.214737+00:00",
+    "success": true,
+    "entries": 404,
+    "bytes": 263613,
+    "sha256": "e0211fb3fe9daa310ea5cc8d9f326a19ff68c46d618ba67a197c1979df6fd971",
+    "curl_options": []
+  }
+]

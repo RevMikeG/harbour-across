@@ -1,0 +1,81 @@
+{
+  "provider": "hplt",
+  "name": "hi-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/hin-eng.tar.gz",
+  "archive_sha256": "badd119d3360e332706b91faeba7fc2e22054420f99a1418848dd299719d0cea",
+  "archive_size": 143250499,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Hindi-English tiny",
+    "shortName": "hi-en-tiny",
+    "type": "tiny",
+    "src": "Hindi",
+    "trg": "English",
+    "srcTags": {
+      "hi": "Hindi"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "badd119d3360e332706b91faeba7fc2e22054420f99a1418848dd299719d0cea",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/hin-eng.tar.gz",
+    "name": "Hindi-English tiny",
+    "code": "hi-en-tiny"
+  },
+  "files": [
+    {
+      "name": "hin-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "hin-eng/model.npz.best-chrf.npz",
+      "size": 67529962,
+      "regular_file": true
+    },
+    {
+      "name": "hin-eng/model.hi-en.spm",
+      "size": 943498,
+      "regular_file": true
+    },
+    {
+      "name": "hin-eng/model_info.json",
+      "size": 255,
+      "regular_file": true
+    },
+    {
+      "name": "hin-eng/model.npz.best-chrf.npz.alphas.bin",
+      "size": 17012994,
+      "regular_file": true
+    },
+    {
+      "name": "hin-eng/model.npz.best-chrf.npz.alphas.npz",
+      "size": 67555306,
+      "regular_file": true
+    },
+    {
+      "name": "hin-eng/config.intgemm8bitalpha.yml",
+      "size": 329,
+      "regular_file": true
+    },
+    {
+      "name": "hin-eng/lex.s2t.50.bin",
+      "size": 2943408,
+      "regular_file": true
+    },
+    {
+      "name": "hin-eng/lex.s2t.200.bin",
+      "size": 5296184,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "hin-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "4181bad7d21448c0056c210aae3ee2b018bf5f0bd366998a1ffa6cede4c318a8"
+    }
+  ]
+}

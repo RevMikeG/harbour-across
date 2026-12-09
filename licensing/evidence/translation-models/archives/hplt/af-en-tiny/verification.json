@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "af-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/afr-eng.tar.gz",
+  "archive_sha256": "725fd250fa6ac765e9acb5a8a5ec0df91b9a97bae21786249895fd6d7569d8a6",
+  "archive_size": 16280297,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Afrikaans-English tiny",
+    "shortName": "af-en-tiny",
+    "type": "tiny",
+    "src": "Afrikaans",
+    "trg": "English",
+    "srcTags": {
+      "af": "Afrikaans"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "725fd250fa6ac765e9acb5a8a5ec0df91b9a97bae21786249895fd6d7569d8a6",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/afr-eng.tar.gz",
+    "name": "Afrikaans-English tiny",
+    "code": "af-en-tiny"
+  },
+  "files": [
+    {
+      "name": "afr-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "afr-eng/vocab.hplt.spm",
+      "size": 814816,
+      "regular_file": true
+    },
+    {
+      "name": "afr-eng/lex.50.50.hplt.s2t.bin",
+      "size": 3645100,
+      "regular_file": true
+    },
+    {
+      "name": "afr-eng/model_info.json",
+      "size": 267,
+      "regular_file": true
+    },
+    {
+      "name": "afr-eng/model.hplt.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    },
+    {
+      "name": "afr-eng/config.intgemm8bitalpha.yml",
+      "size": 330,
+      "regular_file": true
+    },
+    {
+      "name": "afr-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "afr-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "32def341a8724f2370fa09f8dd6b942d8312e892c53289f3a4638e13dc6f4c3a"
+    }
+  ]
+}

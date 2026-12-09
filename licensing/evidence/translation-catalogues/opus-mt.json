@@ -1,0 +1,423 @@
+{
+    "models": [
+        {
+            "modelName": "English-Finnish",
+            "shortName": "eng-fin-tiny",
+            "type": "transformer-tiny11",
+            "src": "English",
+            "trg": "Finnish",
+            "version": 2022.01,
+            "API": 1.0,
+            "checksum": "7e6e050e438e1b4ca14194f9d041a5be3fa94dce671768855277794b8949f239",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-fin.transformer-tiny11.tar.gz",
+            "name": "English-Finnish",
+            "code": "eng-fin-tiny"
+        },
+        {
+            "modelName": "Swedish-Finnish",
+            "shortName": "swe-fin-tiny",
+            "type": "transformer-tiny11",
+            "src": "Swedish",
+            "trg": "Finnish",
+            "version": 2022.01,
+            "API": 1.0,
+            "checksum": "3757b71e206cab06556537ce93deadaa37222d4944e2931936361ed13de95ce9",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-fin.transformer-tiny11.tar.gz",
+            "name": "Swedish-Finnish",
+            "code": "swe-fin-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Swedish",
+            "shortName": "ukr-swe-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Swedish",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "38f331fd606d8610851553ca34f9100f5385e6ea2c7bc17aad23b78407b27b1a",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-swe.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Swedish",
+            "code": "ukr-swe-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Finnish",
+            "shortName": "ukr-fin-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Finnish",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "d3fe3e764ae9b9515ed130f3986b344a311845e1248b3e805961b0ebc8123459",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-fin.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Finnish",
+            "code": "ukr-fin-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Danish",
+            "shortName": "ukr-dan-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Danish",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "ca242cfa0f8df32cc059a629460b99a2674672705f78f1352d98a626747f6240",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-dan.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Danish",
+            "code": "ukr-dan-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Norwegian Bokm\u00e5l",
+            "shortName": "ukr-nob-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Bokm\u00e5l",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "46ae6a4f30632115d20b57d1d7f119a7360495389abeb24644f7e0058f65f698",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-nob.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Norwegian Bokm\u00e5l",
+            "code": "ukr-nob-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Turkish",
+            "shortName": "ukr-tur-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Turkish",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "f43668ac7cbd0594354ba6c9285b7390708edd477f52a8bb28f4a27e64b1bf35",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-tur.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Turkish",
+            "code": "ukr-tur-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Bulgarian",
+            "shortName": "ukr-bul-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Bulgarian",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "04f13504688e6c2a0c13462d8be09f11d0d7b2c315dd5e68f8055371eaeb0e17",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-bul.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Bulgarian",
+            "code": "ukr-bul-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Hungarian",
+            "shortName": "ukr-hun-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Hungarian",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "ba275a54a3a79a8fad310132e243616ae8c7a0fd4a598e19b438fcebd039076f",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-hun.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Hungarian",
+            "code": "ukr-hun-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Romanian",
+            "shortName": "ukr-ron-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Romanian",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "826d5215e0f94c186596aae492c1e3b1e7e8654d341e1ac1333a3a8231a33eb1",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-ron.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Romanian",
+            "code": "ukr-ron-tiny"
+        },
+        {
+            "modelName": "Finnish-Ukrainian",
+            "shortName": "fin-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "Finnish",
+            "trg": "Ukrainian",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "01065cea1b113c111d40906c8d5b1e44504a70c0dcfeb6c6883843f36bf3085c",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/fin-ukr.transformer-tiny11.tar.gz",
+            "name": "Finnish-Ukrainian",
+            "code": "fin-ukr-tiny"
+        },
+        {
+            "modelName": "Hungarian-Ukrainian",
+            "shortName": "hun-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "Hungarian",
+            "trg": "Ukrainian",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "c59609c4e4f6cadf745fdb590d67b879dda2e8e92114c5c3f8579c183befeca6",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/hun-ukr.transformer-tiny11.tar.gz",
+            "name": "Hungarian-Ukrainian",
+            "code": "hun-ukr-tiny"
+        },
+        {
+            "modelName": "Romanian-Ukrainian",
+            "shortName": "ron-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "Romanian",
+            "trg": "Ukrainian",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "7873350c9beb76a83154779243c0c05f9b16643b9a35c155032dc6437246f56d",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ron-ukr.transformer-tiny11.tar.gz",
+            "name": "Romanian-Ukrainian",
+            "code": "ron-ukr-tiny"
+        },
+        {
+            "modelName": "Swedish-Ukrainian",
+            "shortName": "swe-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "Swedish",
+            "trg": "Ukrainian",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "25b9df0a973c97171e291c4eaabc307189c3758f0a08f6db663cb0be093b8218",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-ukr.transformer-tiny11.tar.gz",
+            "name": "Swedish-Ukrainian",
+            "code": "swe-ukr-tiny"
+        },
+        {
+            "modelName": "Ukrainian-German",
+            "shortName": "ukr-deu-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "German",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "73519bfb6b0ee908e1a04f6a98aa70f9908c4b7266f9ce423408f26892466c25",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-deu.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-German",
+            "code": "ukr-deu-tiny"
+        },
+        {
+            "modelName": "Lithuanian-Ukrainian",
+            "shortName": "lit-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "Lithuanian",
+            "trg": "Ukrainian",
+            "srcTags": {
+                "lit": "Lithuanian"
+            },
+            "trgTag": "ukr",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "c0531d346ad1257ca9a518dd47960aa07d3153b98e0b74ae10adf827748e8c43",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/lit-ukr.transformer-tiny11.tar.gz",
+            "name": "Lithuanian-Ukrainian",
+            "code": "lit-ukr-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Lithuanian",
+            "shortName": "ukr-lit-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Lithuanian",
+            "srcTags": {
+                "ukr": "Ukrainian"
+            },
+            "trgTag": "lit",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "fd8d07e4436fd74cca4655112a621cfbc15f50969461f0579df6239495029c9e",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-lit.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Lithuanian",
+            "code": "ukr-lit-tiny"
+        },
+        {
+            "modelName": "Polish-Ukrainian",
+            "shortName": "pol-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "Polish",
+            "trg": "Ukrainian",
+            "srcTags": {
+                "pol": "Polish"
+            },
+            "trgTag": "ukr",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "30caec933240aa5ecbc108d41050adb2a99280ac2980f20eb527f9cf640d7b25",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/pol-ukr.transformer-tiny11.tar.gz",
+            "name": "Polish-Ukrainian",
+            "code": "pol-ukr-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Polish",
+            "shortName": "ukr-pol-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Polish",
+            "srcTags": {
+                "ukr": "Ukrainian"
+            },
+            "trgTag": "pol",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "09776d577fabf2070553a354911bb784fb4ba0547b9b389a3826ef9268bfd2ba",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-pol.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Polish",
+            "code": "ukr-pol-tiny"
+        },
+        {
+            "modelName": "French-Ukrainian",
+            "shortName": "fra-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "French",
+            "trg": "Ukrainian",
+            "srcTags": {
+                "fra": "French"
+            },
+            "trgTag": "ukr",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "df541b5de91d875ec7d944b9d04a0b776e7070053ade5dbfc4a840957af673d0",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/fra-ukr.transformer-tiny11.tar.gz",
+            "name": "French-Ukrainian",
+            "code": "fra-ukr-tiny"
+        },
+        {
+            "modelName": "Ukrainian-French",
+            "shortName": "ukr-fra-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "French",
+            "srcTags": {
+                "ukr": "Ukrainian"
+            },
+            "trgTag": "fra",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "7dd4e8a8eefcfb58d5a664a3afeea0390404defcd4cda3cbe516bee874370318",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-fra.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-French",
+            "code": "ukr-fra-tiny"
+        },
+        {
+            "modelName": "Ukrainian-Spanish",
+            "shortName": "ukr-spa-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "Spanish",
+            "srcTags": {
+                "ukr": "Ukrainian"
+            },
+            "trgTag": "spa",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "2390731dfb339b155da24ab62f41d00b9e13b4ad802d84ed61cca10c12ec2b11",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-spa.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-Spanish",
+            "code": "ukr-spa-tiny"
+        },
+        {
+            "modelName": "Czech/Slovak-Ukrainian",
+            "shortName": "ces+slk-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "Czech/Slovak",
+            "trg": "Ukrainian",
+            "srcTags": {
+                "ces": "Czech",
+                "slk": "Slovak"
+            },
+            "trgTag": "ukr",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "529972e4005431a7accab58bfd7f6fbed68218685ead72815afff0bdea0c96db",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ces+slk-ukr.transformer-tiny11.tar.gz",
+            "name": "Czech/Slovak-Ukrainian",
+            "code": "ces+slk-ukr-tiny"
+        },
+        {
+            "modelName": "North Germanic languages-Ukrainian",
+            "shortName": "gmq-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "North",
+            "trg": "Ukrainian",
+            "srcTags": {
+                "dan": "Danish",
+                "nor": "Norwegian",
+                "swe": "Swedish"
+            },
+            "trgTag": "ukr",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "6409239c1efe7a69c8d1b7fec8c0eeaee246faed85e4ddfc1ecdac0aa9ea025c",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/gmq-ukr.transformer-tiny11.tar.gz",
+            "name": "North Germanic languages-Ukrainian",
+            "code": "gmq-ukr-tiny"
+        },
+        {
+            "modelName": "Spanish-Ukrainian",
+            "shortName": "spa-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "Spanish",
+            "trg": "Ukrainian",
+            "srcTags": {
+                "spa": "Spanish"
+            },
+            "trgTag": "ukr",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "22d4103cd33c3be72ac4f2af0ef157c8c06e67928b62886f12de5c46f5869797",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/spa-ukr.transformer-tiny11.tar.gz",
+            "name": "Spanish-Ukrainian",
+            "code": "spa-ukr-tiny"
+        },
+        {
+            "modelName": "Ukrainian-English",
+            "shortName": "ukr-eng-tiny",
+            "type": "transformer-tiny11",
+            "src": "Ukrainian",
+            "trg": "English",
+            "srcTags": {
+                "ukr": "Ukrainian"
+            },
+            "trgTag": "eng",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "7074ca484a8bec5c49556a9c2ea5ed30301d74f7b97d1334f19041dbffcf61f9",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-eng.transformer-tiny11.tar.gz",
+            "name": "Ukrainian-English",
+            "code": "ukr-eng-tiny"
+        },
+        {
+            "modelName": "German-Ukrainian",
+            "shortName": "deu-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "German",
+            "trg": "Ukrainian",
+            "srcTags": {
+                "deu": "German"
+            },
+            "trgTag": "ukr",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "a096aa2fb586427f901fd319438a512c3938b93bd189cde5fa27479ee1cb24cc",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/deu-ukr.transformer-tiny11.tar.gz",
+            "name": "German-Ukrainian",
+            "code": "deu-ukr-tiny"
+        },
+        {
+            "modelName": "English-Ukrainian",
+            "shortName": "eng-ukr-tiny",
+            "type": "transformer-tiny11",
+            "src": "English",
+            "trg": "Ukrainian",
+            "srcTags": {
+                "eng": "English"
+            },
+            "trgTag": "ukr",
+            "version": 2022.03,
+            "API": 1.0,
+            "checksum": "66d085c5768b740acb55d95608983b1beccd62b0ca17ef3788b36841f95de64a",
+            "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-ukr.transformer-tiny11.tar.gz",
+            "name": "English-Ukrainian",
+            "code": "eng-ukr-tiny"
+        }
+    ]
+}

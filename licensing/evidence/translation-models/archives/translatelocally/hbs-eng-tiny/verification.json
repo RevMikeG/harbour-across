@@ -1,0 +1,71 @@
+{
+  "provider": "translatelocally",
+  "name": "hbs-eng-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/hbseng/hbseng.student.tiny11.v1.fa8a29e01a5332ba.tar.gz",
+  "archive_sha256": "fa8a29e01a5332ba78801ae269b0d1e33b2777e19cc1c23aa0c487b884236858",
+  "archive_size": 15101221,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "SerboCroatian-English tiny",
+    "shortName": "hbs-eng-tiny",
+    "type": "tiny",
+    "src": "Serbo-Croatian",
+    "trg": "English",
+    "version": 1.0,
+    "API": 1.0,
+    "checksum": "fa8a29e01a5332ba78801ae269b0d1e33b2777e19cc1c23aa0c487b884236858",
+    "url": "https://data.statmt.org/bergamot/models/hbseng/hbseng.student.tiny11.v1.fa8a29e01a5332ba.tar.gz",
+    "name": "SerboCroatian-English tiny",
+    "code": "hbs-eng-tiny"
+  },
+  "files": [
+    {
+      "name": "hbseng.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 340,
+      "regular_file": true
+    },
+    {
+      "name": "hbseng.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140836,
+      "regular_file": true
+    },
+    {
+      "name": "hbseng.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 577,
+      "regular_file": true
+    },
+    {
+      "name": "hbseng.student.tiny11/lex.s2t.bin",
+      "size": 4641148,
+      "regular_file": true
+    },
+    {
+      "name": "hbseng.student.tiny11/vocab.hbseng.spm",
+      "size": 802337,
+      "regular_file": true
+    },
+    {
+      "name": "hbseng.student.tiny11/catalog-entry.yml",
+      "size": 260,
+      "regular_file": true
+    },
+    {
+      "name": "hbseng.student.tiny11/model_info.json",
+      "size": 201,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "hbseng.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "21580605f6d5f0130245ee3f9bc031d94977347334587f1b49c4eafdb231a4fb"
+    },
+    {
+      "archive_path": "hbseng.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "1962b113ea7e5e23495b04e3cf19d65883fbd4f66427b21cd73bdbb2643976c9"
+    }
+  ]
+}

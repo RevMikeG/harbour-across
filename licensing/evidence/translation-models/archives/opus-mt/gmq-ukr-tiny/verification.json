@@ -1,0 +1,77 @@
+{
+  "provider": "opus-mt",
+  "name": "gmq-ukr-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/gmq-ukr.transformer-tiny11.tar.gz",
+  "archive_sha256": "6409239c1efe7a69c8d1b7fec8c0eeaee246faed85e4ddfc1ecdac0aa9ea025c",
+  "archive_size": 18859270,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "North Germanic languages-Ukrainian",
+    "shortName": "gmq-ukr-tiny",
+    "type": "transformer-tiny11",
+    "src": "North",
+    "trg": "Ukrainian",
+    "srcTags": {
+      "dan": "Danish",
+      "nor": "Norwegian",
+      "swe": "Swedish"
+    },
+    "trgTag": "ukr",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "6409239c1efe7a69c8d1b7fec8c0eeaee246faed85e4ddfc1ecdac0aa9ea025c",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/gmq-ukr.transformer-tiny11.tar.gz",
+    "name": "North Germanic languages-Ukrainian",
+    "code": "gmq-ukr-tiny"
+  },
+  "files": [
+    {
+      "name": "gmq-ukr.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "gmq-ukr.transformer-tiny11/vocab.src.spm",
+      "size": 801770,
+      "regular_file": true
+    },
+    {
+      "name": "gmq-ukr.transformer-tiny11/catalog-entry.yml",
+      "size": 320,
+      "regular_file": true
+    },
+    {
+      "name": "gmq-ukr.transformer-tiny11/model_info.json",
+      "size": 296,
+      "regular_file": true
+    },
+    {
+      "name": "gmq-ukr.transformer-tiny11/model.intgemm8.bin",
+      "size": 27699117,
+      "regular_file": true
+    },
+    {
+      "name": "gmq-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 269,
+      "regular_file": true
+    },
+    {
+      "name": "gmq-ukr.transformer-tiny11/vocab.trg.spm",
+      "size": 956087,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "gmq-ukr.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "081f3cb2c2d229ae9337b0c27b15300731d5c264b4c90f048bdab88f7dd333aa"
+    },
+    {
+      "archive_path": "gmq-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+    }
+  ]
+}

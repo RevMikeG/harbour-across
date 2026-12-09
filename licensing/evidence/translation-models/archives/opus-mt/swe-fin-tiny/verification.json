@@ -1,0 +1,76 @@
+{
+  "provider": "opus-mt",
+  "name": "swe-fin-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-fin.transformer-tiny11.tar.gz",
+  "archive_sha256": "3757b71e206cab06556537ce93deadaa37222d4944e2931936361ed13de95ce9",
+  "archive_size": 26288868,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Swedish-Finnish",
+    "shortName": "swe-fin-tiny",
+    "type": "transformer-tiny11",
+    "src": "Swedish",
+    "trg": "Finnish",
+    "version": 2022.01,
+    "API": 1.0,
+    "checksum": "3757b71e206cab06556537ce93deadaa37222d4944e2931936361ed13de95ce9",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-fin.transformer-tiny11.tar.gz",
+    "name": "Swedish-Finnish",
+    "code": "swe-fin-tiny"
+  },
+  "files": [
+    {
+      "name": "swe-fin.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "swe-fin.transformer-tiny11/lex.s2t.bin",
+      "size": 10952484,
+      "regular_file": true
+    },
+    {
+      "name": "swe-fin.transformer-tiny11/vocab.src.spm",
+      "size": 814820,
+      "regular_file": true
+    },
+    {
+      "name": "swe-fin.transformer-tiny11/catalog-entry.yml",
+      "size": 301,
+      "regular_file": true
+    },
+    {
+      "name": "swe-fin.transformer-tiny11/model_info.json",
+      "size": 206,
+      "regular_file": true
+    },
+    {
+      "name": "swe-fin.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "swe-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 310,
+      "regular_file": true
+    },
+    {
+      "name": "swe-fin.transformer-tiny11/vocab.trg.spm",
+      "size": 832822,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "swe-fin.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "b92c4afe1ae8e43435a858ccc6669a557cf12b4ba6944f0b56be29961d2576d6"
+    },
+    {
+      "archive_path": "swe-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+    }
+  ]
+}

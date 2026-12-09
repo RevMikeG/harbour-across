@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "es-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/esen/esen.student.tiny11.v1.09576f06d0ad805e.tar.gz",
+  "archive_sha256": "09576f06d0ad805e6851defdd63434840729c3bcc5cf19db732f00298dcdb5d9",
+  "archive_size": 15669196,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Spanish-English tiny",
+    "shortName": "es-en-tiny",
+    "type": "tiny",
+    "src": "Spanish",
+    "trg": "English",
+    "srcTags": {
+      "es": "Spanish"
+    },
+    "trgTag": "en",
+    "repository": "Bergamot",
+    "version": 1,
+    "API": 1,
+    "checksum": "09576f06d0ad805e6851defdd63434840729c3bcc5cf19db732f00298dcdb5d9",
+    "url": "https://data.statmt.org/bergamot/models/esen/esen.student.tiny11.v1.09576f06d0ad805e.tar.gz",
+    "name": "Spanish-English tiny",
+    "code": "es-en-tiny"
+  },
+  "files": [
+    {
+      "name": "esen.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 331,
+      "regular_file": true
+    },
+    {
+      "name": "esen.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140755,
+      "regular_file": true
+    },
+    {
+      "name": "esen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 1482,
+      "regular_file": true
+    },
+    {
+      "name": "esen.student.tiny11/lex.s2t.bin",
+      "size": 3860888,
+      "regular_file": true
+    },
+    {
+      "name": "esen.student.tiny11/vocab.esen.spm",
+      "size": 825463,
+      "regular_file": true
+    },
+    {
+      "name": "esen.student.tiny11/catalog-entry.yml",
+      "size": 259,
+      "regular_file": true
+    },
+    {
+      "name": "esen.student.tiny11/model_info.json",
+      "size": 265,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "esen.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "b886ac19906077228df37e2302fb342d13d900ec5b4ae813a96d24525bf4cad9"
+    },
+    {
+      "archive_path": "esen.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "00c04505d51ba3b5bb22cd7abc0b76eea05748b608fa85a0d386fe605d0b3b8b"
+    }
+  ]
+}

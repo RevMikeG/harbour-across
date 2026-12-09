@@ -1,0 +1,75 @@
+{
+  "provider": "hplt",
+  "name": "bat-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/bat-eng.tar.gz",
+  "archive_sha256": "222282fa577ee2f9261e4c00baea150943a091c0bd4aa0637370325adebcb7e0",
+  "archive_size": 15764983,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Baltic-English tiny",
+    "shortName": "bat-en-tiny",
+    "type": "tiny",
+    "src": [
+      "Latvian",
+      "Lithuanian"
+    ],
+    "trg": "English",
+    "srcTags": {
+      "lv": "Latvian",
+      "lt": "Lithuanian"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "222282fa577ee2f9261e4c00baea150943a091c0bd4aa0637370325adebcb7e0",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/bat-eng.tar.gz",
+    "name": "Baltic-English tiny",
+    "code": "bat-en-tiny"
+  },
+  "files": [
+    {
+      "name": "bat-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "bat-eng/vocab.hplt.bat-eng.spm",
+      "size": 822710,
+      "regular_file": true
+    },
+    {
+      "name": "bat-eng/lex.50.50.hplt.bat-eng.s2t.bin",
+      "size": 5135228,
+      "regular_file": true
+    },
+    {
+      "name": "bat-eng/model_info.json",
+      "size": 294,
+      "regular_file": true
+    },
+    {
+      "name": "bat-eng/config.intgemm8bitalpha.yml",
+      "size": 364,
+      "regular_file": true
+    },
+    {
+      "name": "bat-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    },
+    {
+      "name": "bat-eng/model.hplt.bat-eng.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "bat-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "3f54b967b7340c64626fa7cd9bd8560f02bad17680809c657213e332950b37c4"
+    }
+  ]
+}

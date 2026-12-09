@@ -1,0 +1,71 @@
+{
+  "provider": "opus-mt",
+  "name": "ukr-nob-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-nob.transformer-tiny11.tar.gz",
+  "archive_sha256": "46ae6a4f30632115d20b57d1d7f119a7360495389abeb24644f7e0058f65f698",
+  "archive_size": 19867764,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Ukrainian-Norwegian Bokm\u00e5l",
+    "shortName": "ukr-nob-tiny",
+    "type": "transformer-tiny11",
+    "src": "Ukrainian",
+    "trg": "Bokm\u00e5l",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "46ae6a4f30632115d20b57d1d7f119a7360495389abeb24644f7e0058f65f698",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-nob.transformer-tiny11.tar.gz",
+    "name": "Ukrainian-Norwegian Bokm\u00e5l",
+    "code": "ukr-nob-tiny"
+  },
+  "files": [
+    {
+      "name": "ukr-nob.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "ukr-nob.transformer-tiny11/vocab.src.spm",
+      "size": 1006903,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-nob.transformer-tiny11/catalog-entry.yml",
+      "size": 306,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-nob.transformer-tiny11/model_info.json",
+      "size": 220,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-nob.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-nob.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 269,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-nob.transformer-tiny11/vocab.trg.spm",
+      "size": 806817,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "ukr-nob.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "98eda81dac5dd849d1fed74a7e30b2670cfbd78faac0ea2cbbeefce7e3b66581"
+    },
+    {
+      "archive_path": "ukr-nob.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+    }
+  ]
+}

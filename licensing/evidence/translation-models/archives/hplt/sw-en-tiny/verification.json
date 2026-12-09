@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "sw-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/swh-eng.tar.gz",
+  "archive_sha256": "ad2dfbe8e88385ba1c19cb7007d7fa9370dc04c6c8e6a1a0b245c058b526cae0",
+  "archive_size": 15618755,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Swahili-English tiny",
+    "shortName": "sw-en-tiny",
+    "type": "tiny",
+    "src": "Swahili",
+    "trg": "English",
+    "srcTags": {
+      "sw": "Swahili"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "ad2dfbe8e88385ba1c19cb7007d7fa9370dc04c6c8e6a1a0b245c058b526cae0",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/swh-eng.tar.gz",
+    "name": "Swahili-English tiny",
+    "code": "sw-en-tiny"
+  },
+  "files": [
+    {
+      "name": "swh-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "swh-eng/model.swen.intgemm.alphas.bin",
+      "size": 17012898,
+      "regular_file": true
+    },
+    {
+      "name": "swh-eng/model_info.json",
+      "size": 261,
+      "regular_file": true
+    },
+    {
+      "name": "swh-eng/config.intgemm8bitalpha.yml",
+      "size": 330,
+      "regular_file": true
+    },
+    {
+      "name": "swh-eng/run.sh",
+      "size": 250,
+      "regular_file": true
+    },
+    {
+      "name": "swh-eng/lex.50.50.swen.s2t.bin",
+      "size": 3024392,
+      "regular_file": true
+    },
+    {
+      "name": "swh-eng/vocab.swen.spm",
+      "size": 798918,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "swh-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "ae1f1567c41c3a339366525c2fa548a0b2375c3815445f44b91e098a8a3daa57"
+    }
+  ]
+}

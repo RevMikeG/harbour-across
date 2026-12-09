@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "th-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/tha-eng.tar.gz",
+  "archive_sha256": "ec8a314d81bdf045d55b394f51e31b76f45b289c88ac3575c66aeab4e575d728",
+  "archive_size": 16324483,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Thai-English tiny",
+    "shortName": "th-en-tiny",
+    "type": "tiny",
+    "src": "Thai",
+    "trg": "English",
+    "srcTags": {
+      "th": "Thai"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "ec8a314d81bdf045d55b394f51e31b76f45b289c88ac3575c66aeab4e575d728",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/tha-eng.tar.gz",
+    "name": "Thai-English tiny",
+    "code": "th-en-tiny"
+  },
+  "files": [
+    {
+      "name": "tha-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "tha-eng/model_info.json",
+      "size": 252,
+      "regular_file": true
+    },
+    {
+      "name": "tha-eng/vocab.spm",
+      "size": 977807,
+      "regular_file": true
+    },
+    {
+      "name": "tha-eng/lex.50.50.s2t.bin",
+      "size": 3917764,
+      "regular_file": true
+    },
+    {
+      "name": "tha-eng/config.intgemm8bitalpha.yml",
+      "size": 312,
+      "regular_file": true
+    },
+    {
+      "name": "tha-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    },
+    {
+      "name": "tha-eng/model.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "tha-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "4ac4502fce7f9e35b7b77b7aeee6336b0aba90144aa01fceb870a30b3d7382f3"
+    }
+  ]
+}

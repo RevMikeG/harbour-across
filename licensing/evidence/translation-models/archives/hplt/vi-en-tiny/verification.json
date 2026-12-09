@@ -1,0 +1,131 @@
+{
+  "provider": "hplt",
+  "name": "vi-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/vie-eng.tar.gz",
+  "archive_sha256": "df295b3081fc4300c9f2276e9e5f247cbd5fc087499bf234ddede809639b77e7",
+  "archive_size": 142376679,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Vietnamese-English tiny",
+    "shortName": "vi-en-tiny",
+    "type": "tiny",
+    "src": "Vietnamese",
+    "trg": "English",
+    "srcTags": {
+      "vi": "Vietnamese"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "df295b3081fc4300c9f2276e9e5f247cbd5fc087499bf234ddede809639b77e7",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/vie-eng.tar.gz",
+    "name": "Vietnamese-English tiny",
+    "code": "vi-en-tiny"
+  },
+  "files": [
+    {
+      "name": "vie-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "vie-eng/model.vi-en.tiny.npz.progress.yml",
+      "size": 14019,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/flores-200.en-vi.bin.translated.en.bleu",
+      "size": 450,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/model.vi-en.tiny.npz.decoder.yml",
+      "size": 179,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/lex.s2t.bin",
+      "size": 2499916,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/model.vi-en.tiny.npz.best-bleu-detok.npz.alphas.npz",
+      "size": 67683584,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/model.vi-en.tiny11.lex.s2t.intgemm.alphas.bin",
+      "size": 17140996,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/model.vi-en.tiny.npz.best-bleu-detok.npz",
+      "size": 67658172,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/model_info.json",
+      "size": 270,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/vocab.spm",
+      "size": 779290,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/quantmults",
+      "size": 7184234,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/config.intgemm8bitalpha.yml",
+      "size": 325,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/model.vi-en.tiny.npz.yml",
+      "size": 5185,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/model.vi-en.tiny.npz.best-bleu-detok.npz.decoder.yml",
+      "size": 199,
+      "regular_file": true
+    },
+    {
+      "name": "vie-eng/flores-200.en-vi.bin.translated.en",
+      "size": 126391,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "vie-eng/model.vi-en.tiny.npz.progress.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "6ab6053da8f962e2c74960545a68f13ec77d015340a206655d811ee1c37e1174"
+    },
+    {
+      "archive_path": "vie-eng/model.vi-en.tiny.npz.decoder.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "60070e2b0f18ee1568e1754722f660f44e322daa14a5d8d072a4df26e0bb7c3f"
+    },
+    {
+      "archive_path": "vie-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "002-evidence.txt",
+      "sha256": "56b7cae002bde74ff8b42f9bf004ba3ce57e184561060bdcfe97c281bb703dd0"
+    },
+    {
+      "archive_path": "vie-eng/model.vi-en.tiny.npz.yml",
+      "evidence_file": "003-evidence.txt",
+      "sha256": "50e22baee3489470d9d6ec209537ec5591c39e71a9f4a26d33217ec5767d2f8b"
+    },
+    {
+      "archive_path": "vie-eng/model.vi-en.tiny.npz.best-bleu-detok.npz.decoder.yml",
+      "evidence_file": "004-evidence.txt",
+      "sha256": "8fdbc1e7e67f51ae156130c78a62eeb37ef786f9caa31a20177f94a0125c4f76"
+    }
+  ]
+}

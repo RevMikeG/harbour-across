@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "ml-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zsm-eng.tar.gz",
+  "archive_sha256": "e800511b71e00ed97587efefc0670362165f351a6868dbde70a2edeff3718663",
+  "archive_size": 16032935,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Malay-English tiny",
+    "shortName": "ml-en-tiny",
+    "type": "tiny",
+    "src": "Malay",
+    "trg": "English",
+    "srcTags": {
+      "ml": "Malay"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "e800511b71e00ed97587efefc0670362165f351a6868dbde70a2edeff3718663",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zsm-eng.tar.gz",
+    "name": "Malay-English tiny",
+    "code": "ml-en-tiny"
+  },
+  "files": [
+    {
+      "name": "zsm-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "zsm-eng/model_info.json",
+      "size": 255,
+      "regular_file": true
+    },
+    {
+      "name": "zsm-eng/vocab.spm",
+      "size": 809923,
+      "regular_file": true
+    },
+    {
+      "name": "zsm-eng/lex.50.50.s2t.bin",
+      "size": 5730552,
+      "regular_file": true
+    },
+    {
+      "name": "zsm-eng/config.intgemm8bitalpha.yml",
+      "size": 311,
+      "regular_file": true
+    },
+    {
+      "name": "zsm-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    },
+    {
+      "name": "zsm-eng/model.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "zsm-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "b430e75aea0a2ec5b0c84b4b0286801dc1bdadb8b0bf517d19fc9c24a921fe84"
+    }
+  ]
+}

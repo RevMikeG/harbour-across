@@ -1,0 +1,75 @@
+{
+  "provider": "opus-mt",
+  "name": "ukr-lit-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-lit.transformer-tiny11.tar.gz",
+  "archive_sha256": "fd8d07e4436fd74cca4655112a621cfbc15f50969461f0579df6239495029c9e",
+  "archive_size": 19884625,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Ukrainian-Lithuanian",
+    "shortName": "ukr-lit-tiny",
+    "type": "transformer-tiny11",
+    "src": "Ukrainian",
+    "trg": "Lithuanian",
+    "srcTags": {
+      "ukr": "Ukrainian"
+    },
+    "trgTag": "lit",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "fd8d07e4436fd74cca4655112a621cfbc15f50969461f0579df6239495029c9e",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-lit.transformer-tiny11.tar.gz",
+    "name": "Ukrainian-Lithuanian",
+    "code": "ukr-lit-tiny"
+  },
+  "files": [
+    {
+      "name": "ukr-lit.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "ukr-lit.transformer-tiny11/vocab.src.spm",
+      "size": 989774,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-lit.transformer-tiny11/catalog-entry.yml",
+      "size": 306,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-lit.transformer-tiny11/model_info.json",
+      "size": 318,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-lit.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-lit.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 269,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-lit.transformer-tiny11/vocab.trg.spm",
+      "size": 823373,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "ukr-lit.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "2f7056b47c1a5dd52b64ba9819fbc3f84644503f8ab20635654d7935f2b2928f"
+    },
+    {
+      "archive_path": "ukr-lit.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+    }
+  ]
+}

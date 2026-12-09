@@ -1,0 +1,80 @@
+{
+  "provider": "opus-mt",
+  "name": "spa-ukr-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/spa-ukr.transformer-tiny11.tar.gz",
+  "archive_sha256": "22d4103cd33c3be72ac4f2af0ef157c8c06e67928b62886f12de5c46f5869797",
+  "archive_size": 25553876,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Spanish-Ukrainian",
+    "shortName": "spa-ukr-tiny",
+    "type": "transformer-tiny11",
+    "src": "Spanish",
+    "trg": "Ukrainian",
+    "srcTags": {
+      "spa": "Spanish"
+    },
+    "trgTag": "ukr",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "22d4103cd33c3be72ac4f2af0ef157c8c06e67928b62886f12de5c46f5869797",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/spa-ukr.transformer-tiny11.tar.gz",
+    "name": "Spanish-Ukrainian",
+    "code": "spa-ukr-tiny"
+  },
+  "files": [
+    {
+      "name": "spa-ukr.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "spa-ukr.transformer-tiny11/lex.s2t.bin",
+      "size": 8546356,
+      "regular_file": true
+    },
+    {
+      "name": "spa-ukr.transformer-tiny11/vocab.src.spm",
+      "size": 818013,
+      "regular_file": true
+    },
+    {
+      "name": "spa-ukr.transformer-tiny11/catalog-entry.yml",
+      "size": 303,
+      "regular_file": true
+    },
+    {
+      "name": "spa-ukr.transformer-tiny11/model_info.json",
+      "size": 283,
+      "regular_file": true
+    },
+    {
+      "name": "spa-ukr.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "spa-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 310,
+      "regular_file": true
+    },
+    {
+      "name": "spa-ukr.transformer-tiny11/vocab.trg.spm",
+      "size": 1030245,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "spa-ukr.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "ffdee2a2879a2a6ad083df9660af2e621f01291e4a6f70f7eba13c1eccd393e3"
+    },
+    {
+      "archive_path": "spa-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+    }
+  ]
+}

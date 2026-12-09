@@ -1,0 +1,40 @@
+{
+  "id": "mozilla-en-sv-3.0-tiny",
+  "identity_sha256": "1a4945b5fb1b3940edb2cac382e1048886dc8dfb13c0ef7058afd7df8ed23d16",
+  "verified_at": "2026-12-08T22:22:50.528241+00:00",
+  "files": [
+    {
+      "role": "lex",
+      "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models-v2/e202f095-a223-4753-bf70-8844409a702a.zst",
+      "hash": "afd09be8c4d3ef162b45423f2608d23672a6bb55222b99f0f6ff14ec0ab37851",
+      "rawHash": "5761c39887a0e0cd3dd38d22cadc31cecd2a43b0514c4bba96b426736e7fd72d",
+      "size": 1427048,
+      "rawSize": 3948180,
+      "compressed_verified": true,
+      "decompressed_verified": true
+    },
+    {
+      "role": "model",
+      "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models-v2/33e8502a-fe20-4dc6-bd8e-dc69f57b5e6f.zst",
+      "hash": "423cd4672db902728c5c493db36397d1ae3d4a534998bc457ad31dcd63fe7e99",
+      "rawHash": "65ea0db8e658435846f297384face62dbf1804cfc92de8388b0e368e6ecc25a7",
+      "size": 12574883,
+      "rawSize": 17141051,
+      "compressed_verified": true,
+      "decompressed_verified": true
+    },
+    {
+      "role": "vocab",
+      "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models-v2/29a749da-1118-47f3-b3ef-cbb4d5ee6c80.zst",
+      "hash": "bd66b6acac72ae771dd96445fc799f611880b1e695ea444da0535437710b8082",
+      "rawHash": "ff7e366ff4228107e58d76ca348e7dea2eb325452363d68e0047e97fb483e40e",
+      "size": 337453,
+      "rawSize": 793868,
+      "compressed_verified": true,
+      "decompressed_verified": true
+    }
+  ],
+  "all_files_verified": true,
+  "device_tested": false,
+  "approved": false
+}

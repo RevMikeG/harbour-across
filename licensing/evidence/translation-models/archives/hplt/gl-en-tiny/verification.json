@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "gl-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/glg-eng.tar.gz",
+  "archive_sha256": "62eca536358a91e508e354dd5500c8d7285faf82ff195f8ac5514e50122052a6",
+  "archive_size": 15487511,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Galician-English tiny",
+    "shortName": "gl-en-tiny",
+    "type": "tiny",
+    "src": "Galician",
+    "trg": "English",
+    "srcTags": {
+      "gl": "Arabic"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "62eca536358a91e508e354dd5500c8d7285faf82ff195f8ac5514e50122052a6",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/glg-eng.tar.gz",
+    "name": "Galician-English tiny",
+    "code": "gl-en-tiny"
+  },
+  "files": [
+    {
+      "name": "glg-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "glg-eng/model.glen.intgemm.alphas.bin",
+      "size": 17012898,
+      "regular_file": true
+    },
+    {
+      "name": "glg-eng/vocab.glen.spm",
+      "size": 810993,
+      "regular_file": true
+    },
+    {
+      "name": "glg-eng/lex.50.50.glen.s2t.bin",
+      "size": 2796048,
+      "regular_file": true
+    },
+    {
+      "name": "glg-eng/model_info.json",
+      "size": 262,
+      "regular_file": true
+    },
+    {
+      "name": "glg-eng/config.intgemm8bitalpha.yml",
+      "size": 330,
+      "regular_file": true
+    },
+    {
+      "name": "glg-eng/run.sh",
+      "size": 250,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "glg-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "20ae5c3007b3000d618fb29cc57df900f8a277139ca6ad2655b2b23eda4dba64"
+    }
+  ]
+}

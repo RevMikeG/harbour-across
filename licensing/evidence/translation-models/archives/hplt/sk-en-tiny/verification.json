@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "sk-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/slk-eng.tar.gz",
+  "archive_sha256": "45101b10e5d4385fbe26c5ed9e795cec1e726646be18c02579bf0217edd74d13",
+  "archive_size": 16578510,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Slovak-English tiny",
+    "shortName": "sk-en-tiny",
+    "type": "tiny",
+    "src": "Slovak",
+    "trg": "English",
+    "srcTags": {
+      "sk": "Slovak"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "45101b10e5d4385fbe26c5ed9e795cec1e726646be18c02579bf0217edd74d13",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/slk-eng.tar.gz",
+    "name": "Slovak-English tiny",
+    "code": "sk-en-tiny"
+  },
+  "files": [
+    {
+      "name": "slk-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "slk-eng/vocab.hplt.slk-eng.spm",
+      "size": 824362,
+      "regular_file": true
+    },
+    {
+      "name": "slk-eng/lex.50.50.hplt.slk-eng.s2t.bin",
+      "size": 5011940,
+      "regular_file": true
+    },
+    {
+      "name": "slk-eng/model.hplt.slk-eng.intgemm.alphas.bin",
+      "size": 17140995,
+      "regular_file": true
+    },
+    {
+      "name": "slk-eng/model_info.json",
+      "size": 258,
+      "regular_file": true
+    },
+    {
+      "name": "slk-eng/config.intgemm8bitalpha.yml",
+      "size": 362,
+      "regular_file": true
+    },
+    {
+      "name": "slk-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "slk-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "307cc88643dc11c36f56ea1432e4a0ab168e1e462cdee1baf3260b0bc83e9393"
+    }
+  ]
+}

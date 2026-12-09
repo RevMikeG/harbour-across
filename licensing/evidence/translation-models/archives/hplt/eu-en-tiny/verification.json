@@ -1,0 +1,66 @@
+{
+  "provider": "hplt",
+  "name": "eu-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/eus-eng.tar.gz",
+  "archive_sha256": "067e269267c14cf31960eeb26f0a8564035f6d89a22908f6bc4aa2aeef7f38df",
+  "archive_size": 16287219,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Basque-English tiny",
+    "shortName": "eu-en-tiny",
+    "type": "tiny",
+    "src": "Basque",
+    "trg": "English",
+    "srcTags": {
+      "eu": "Basque"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "067e269267c14cf31960eeb26f0a8564035f6d89a22908f6bc4aa2aeef7f38df",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/eus-eng.tar.gz",
+    "name": "Basque-English tiny",
+    "code": "eu-en-tiny"
+  },
+  "files": [
+    {
+      "name": "eus-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "eus-eng/lex.50.50.euen.s2t.bin",
+      "size": 3347756,
+      "regular_file": true
+    },
+    {
+      "name": "eus-eng/vocab.euen.spm",
+      "size": 811662,
+      "regular_file": true
+    },
+    {
+      "name": "eus-eng/model_info.json",
+      "size": 258,
+      "regular_file": true
+    },
+    {
+      "name": "eus-eng/model.euen.intgemm.alphas.bin",
+      "size": 17140899,
+      "regular_file": true
+    },
+    {
+      "name": "eus-eng/config.intgemm8bitalpha.yml",
+      "size": 326,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "eus-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "461a06018c13b32ccadef8d6cb33c85771f633b564a980d5417ce6086749dd55"
+    }
+  ]
+}

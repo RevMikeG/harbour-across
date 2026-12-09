@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "nb-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/nben/nben.student.tiny11.v1.e410ce34f8337aab.tar.gz",
+  "archive_sha256": "e410ce34f8337aabe2e105af14f44669f29cfae40f92f90b107323cf8f4188a9",
+  "archive_size": 11275043,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Norwegian (Bokm\u00e5l)-English tiny",
+    "shortName": "nb-en-tiny",
+    "type": "tiny",
+    "src": "Norwegian (Bokm\u00e5l)",
+    "trg": "English",
+    "srcTags": {
+      "nb": "Norwegian (Bokm\u00e5l)"
+    },
+    "trgTag": "en",
+    "repository": "Bergamot",
+    "version": 1,
+    "API": 1,
+    "checksum": "e410ce34f8337aabe2e105af14f44669f29cfae40f92f90b107323cf8f4188a9",
+    "url": "https://data.statmt.org/bergamot/models/nben/nben.student.tiny11.v1.e410ce34f8337aab.tar.gz",
+    "name": "Norwegian (Bokm\u00e5l)-English tiny",
+    "code": "nb-en-tiny"
+  },
+  "files": [
+    {
+      "name": "nben.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 326,
+      "regular_file": true
+    },
+    {
+      "name": "nben.student.tiny11/model.intgemm.alphas.bin",
+      "size": 12980780,
+      "regular_file": true
+    },
+    {
+      "name": "nben.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 1284,
+      "regular_file": true
+    },
+    {
+      "name": "nben.student.tiny11/lex.s2t.bin",
+      "size": 1487752,
+      "regular_file": true
+    },
+    {
+      "name": "nben.student.tiny11/vocab.nben.spm",
+      "size": 511372,
+      "regular_file": true
+    },
+    {
+      "name": "nben.student.tiny11/catalog-entry.yml",
+      "size": 261,
+      "regular_file": true
+    },
+    {
+      "name": "nben.student.tiny11/model_info.json",
+      "size": 301,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "nben.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "868f33efe6b1d77ec866b92be09ba23b00fe5bde39371fb2ea44ec004ba45730"
+    },
+    {
+      "archive_path": "nben.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "fbd164c938f5031c547dfc70afc3003b05bda8add8f2c9f9c69486b8094a7502"
+    }
+  ]
+}

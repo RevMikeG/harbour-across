@@ -1,0 +1,97 @@
+{
+  "provider": "hplt",
+  "name": "zle-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zle-eng.tar.gz",
+  "archive_sha256": "c7003c1ddc5b5dcf5cc1f07ce649fb39245fdb734facaeddd992e215562193d4",
+  "archive_size": 23578227,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "East Slavic-English tiny",
+    "shortName": "zle-en-tiny",
+    "type": "tiny",
+    "src": [
+      "Ukranian",
+      "Russian",
+      "Belarussian"
+    ],
+    "trg": "English",
+    "srcTags": {
+      "uk": "Ukranian",
+      "ru": "Russian",
+      "be": "Belarussian"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "c7003c1ddc5b5dcf5cc1f07ce649fb39245fdb734facaeddd992e215562193d4",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zle-eng.tar.gz",
+    "name": "East Slavic-English tiny",
+    "code": "zle-en-tiny"
+  },
+  "files": [
+    {
+      "name": "zle-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "zle-eng/lex.s2t.bin",
+      "size": 45688190,
+      "regular_file": true
+    },
+    {
+      "name": "zle-eng/model_info.json",
+      "size": 329,
+      "regular_file": true
+    },
+    {
+      "name": "zle-eng/vocab.spm",
+      "size": 919068,
+      "regular_file": true
+    },
+    {
+      "name": "zle-eng/results.out",
+      "size": 97,
+      "regular_file": true
+    },
+    {
+      "name": "zle-eng/config.intgemm8bitalpha.yml",
+      "size": 301,
+      "regular_file": true
+    },
+    {
+      "name": "zle-eng/translations",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "zle-eng/translations/rus.hyp",
+      "size": 134475,
+      "regular_file": true
+    },
+    {
+      "name": "zle-eng/translations/ukr.hyp",
+      "size": 133570,
+      "regular_file": true
+    },
+    {
+      "name": "zle-eng/translations/bel.hyp",
+      "size": 147221,
+      "regular_file": true
+    },
+    {
+      "name": "zle-eng/model.intgemm.alphas.bin",
+      "size": 17140996,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "zle-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "23092f394cf734e0d576fcc9c39494ba764ee40cd99607f0842278922580ae6e"
+    }
+  ]
+}

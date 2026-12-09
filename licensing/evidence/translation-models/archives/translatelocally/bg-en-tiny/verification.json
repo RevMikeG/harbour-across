@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "bg-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/bgen/bgen.student.tiny11.v1.f9c89a3a25ff8dca.tar.gz",
+  "archive_sha256": "f9c89a3a25ff8dca84413b28c1afe722ebc969f4aa84e7ecd14ea03ba77c8ae5",
+  "archive_size": 16868307,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Bulgarian-English tiny",
+    "shortName": "bg-en-tiny",
+    "type": "tiny",
+    "src": "Bulgarian",
+    "trg": "English",
+    "srcTags": {
+      "bg": "Bulgarian"
+    },
+    "trgTag": "en",
+    "repository": "Bergamot",
+    "version": 1,
+    "API": 1,
+    "checksum": "f9c89a3a25ff8dca84413b28c1afe722ebc969f4aa84e7ecd14ea03ba77c8ae5",
+    "url": "https://data.statmt.org/bergamot/models/bgen/bgen.student.tiny11.v1.f9c89a3a25ff8dca.tar.gz",
+    "name": "Bulgarian-English tiny",
+    "code": "bg-en-tiny"
+  },
+  "files": [
+    {
+      "name": "bgen.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 315,
+      "regular_file": true
+    },
+    {
+      "name": "bgen.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140899,
+      "regular_file": true
+    },
+    {
+      "name": "bgen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 2297,
+      "regular_file": true
+    },
+    {
+      "name": "bgen.student.tiny11/lex.s2t.bin",
+      "size": 6182512,
+      "regular_file": true
+    },
+    {
+      "name": "bgen.student.tiny11/vocab.bgen.spm",
+      "size": 920621,
+      "regular_file": true
+    },
+    {
+      "name": "bgen.student.tiny11/catalog-entry.yml",
+      "size": 260,
+      "regular_file": true
+    },
+    {
+      "name": "bgen.student.tiny11/model_info.json",
+      "size": 271,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "bgen.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "f2bcdbe420b2ceb4e6d7811e565dd2f71b1a267b29c05cc00449f9979a00c14b"
+    },
+    {
+      "archive_path": "bgen.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "698b15b61108497fb4df5d351a805655b93ffadf54180fd025eac12c9beda0bc"
+    }
+  ]
+}

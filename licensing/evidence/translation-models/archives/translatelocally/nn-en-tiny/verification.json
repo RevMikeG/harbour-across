@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "nn-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/nnen/nnen.student.tiny11.v1.0efa37c16887eea4.tar.gz",
+  "archive_sha256": "0efa37c16887eea4ccd579e5de52bf09708893d93c7b0d4656d5a13e0bc9a07f",
+  "archive_size": 11468602,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Norwegian (Nynorsk)-English tiny",
+    "shortName": "nn-en-tiny",
+    "type": "tiny",
+    "src": "Norwegian (Nynorsk)",
+    "trg": "English",
+    "srcTags": {
+      "nn": "Norwegian (Nynorsk)"
+    },
+    "trgTag": "en",
+    "repository": "Bergamot",
+    "version": 1,
+    "API": 1,
+    "checksum": "0efa37c16887eea4ccd579e5de52bf09708893d93c7b0d4656d5a13e0bc9a07f",
+    "url": "https://data.statmt.org/bergamot/models/nnen/nnen.student.tiny11.v1.0efa37c16887eea4.tar.gz",
+    "name": "Norwegian (Nynorsk)-English tiny",
+    "code": "nn-en-tiny"
+  },
+  "files": [
+    {
+      "name": "nnen.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 326,
+      "regular_file": true
+    },
+    {
+      "name": "nnen.student.tiny11/model.intgemm.alphas.bin",
+      "size": 12980780,
+      "regular_file": true
+    },
+    {
+      "name": "nnen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 1292,
+      "regular_file": true
+    },
+    {
+      "name": "nnen.student.tiny11/lex.s2t.bin",
+      "size": 1506228,
+      "regular_file": true
+    },
+    {
+      "name": "nnen.student.tiny11/vocab.nnen.spm",
+      "size": 510942,
+      "regular_file": true
+    },
+    {
+      "name": "nnen.student.tiny11/catalog-entry.yml",
+      "size": 262,
+      "regular_file": true
+    },
+    {
+      "name": "nnen.student.tiny11/model_info.json",
+      "size": 301,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "nnen.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "d89a596335c01864c6084f5fb6f844377e12fc1214cba9086773879d3562adab"
+    },
+    {
+      "archive_path": "nnen.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "dae3e1e59ef1ff8cbabfd49128faba2af117f070b631243652d0e35d45894a8d"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "provider": "translatelocally",
+  "name": "is-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/isen/isen.student.tiny11.v2.829203cf37b7bdc4.tar.gz",
+  "archive_sha256": "829203cf37b7bdc4ac0cbee206d40eb48bb8d8f6d73fba0c0e6dec8cd25a3448",
+  "archive_size": 15894809,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Icelandic-English tiny",
+    "shortName": "is-en-tiny",
+    "type": "tiny",
+    "src": "Icelandic",
+    "trg": "English",
+    "version": 2.0,
+    "API": 1.0,
+    "checksum": "829203cf37b7bdc4ac0cbee206d40eb48bb8d8f6d73fba0c0e6dec8cd25a3448",
+    "url": "https://data.statmt.org/bergamot/models/isen/isen.student.tiny11.v2.829203cf37b7bdc4.tar.gz",
+    "name": "Icelandic-English tiny",
+    "code": "is-en-tiny"
+  },
+  "files": [
+    {
+      "name": "isen.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 325,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140780,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 513,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.tiny11/lex.s2t.bin",
+      "size": 2926468,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.tiny11/vocab.isen.spm",
+      "size": 820367,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.tiny11/catalog-entry.yml",
+      "size": 252,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.tiny11/model_info.json",
+      "size": 190,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "isen.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "57aac1687d5d290032eefb456d0bfacf55ccfdb71433c2cc97d0b7a23d6dd415"
+    },
+    {
+      "archive_path": "isen.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "fa4aa8248326aff896f868ec55a6a6a259cd6d05b482a8401100e9783e79fc49"
+    }
+  ]
+}

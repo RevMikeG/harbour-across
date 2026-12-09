@@ -1,0 +1,5 @@
+name: "opusMT/ukr-deu.transformer-tiny11"
+curator: { name: "Joerg Tiedemann", contact: "jorg.tiedemann@helsinki.fi" }
+license: "CC-BY-SA-4.0"
+webpage: "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/ukr-deu"
+description: "Ukrainian-German tiny model (opusTCv20210807+pft)"

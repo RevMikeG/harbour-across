@@ -1,0 +1,76 @@
+{
+  "provider": "opus-mt",
+  "name": "ces+slk-ukr-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ces+slk-ukr.transformer-tiny11.tar.gz",
+  "archive_sha256": "529972e4005431a7accab58bfd7f6fbed68218685ead72815afff0bdea0c96db",
+  "archive_size": 20235690,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Czech/Slovak-Ukrainian",
+    "shortName": "ces+slk-ukr-tiny",
+    "type": "transformer-tiny11",
+    "src": "Czech/Slovak",
+    "trg": "Ukrainian",
+    "srcTags": {
+      "ces": "Czech",
+      "slk": "Slovak"
+    },
+    "trgTag": "ukr",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "529972e4005431a7accab58bfd7f6fbed68218685ead72815afff0bdea0c96db",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ces+slk-ukr.transformer-tiny11.tar.gz",
+    "name": "Czech/Slovak-Ukrainian",
+    "code": "ces+slk-ukr-tiny"
+  },
+  "files": [
+    {
+      "name": "ces+slk-ukr.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "ces+slk-ukr.transformer-tiny11/vocab.src.spm",
+      "size": 819732,
+      "regular_file": true
+    },
+    {
+      "name": "ces+slk-ukr.transformer-tiny11/catalog-entry.yml",
+      "size": 311,
+      "regular_file": true
+    },
+    {
+      "name": "ces+slk-ukr.transformer-tiny11/model_info.json",
+      "size": 291,
+      "regular_file": true
+    },
+    {
+      "name": "ces+slk-ukr.transformer-tiny11/model.intgemm8.bin",
+      "size": 27699117,
+      "regular_file": true
+    },
+    {
+      "name": "ces+slk-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 269,
+      "regular_file": true
+    },
+    {
+      "name": "ces+slk-ukr.transformer-tiny11/vocab.trg.spm",
+      "size": 962277,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "ces+slk-ukr.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "33c1ede617fb078f2de86db35be86a14d03e3b339861b8170501a1204b342a32"
+    },
+    {
+      "archive_path": "ces+slk-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+    }
+  ]
+}

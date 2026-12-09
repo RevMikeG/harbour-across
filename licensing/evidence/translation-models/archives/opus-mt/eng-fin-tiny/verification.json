@@ -1,0 +1,71 @@
+{
+  "provider": "opus-mt",
+  "name": "eng-fin-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-fin.transformer-tiny11.tar.gz",
+  "archive_sha256": "7e6e050e438e1b4ca14194f9d041a5be3fa94dce671768855277794b8949f239",
+  "archive_size": 20327889,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "English-Finnish",
+    "shortName": "eng-fin-tiny",
+    "type": "transformer-tiny11",
+    "src": "English",
+    "trg": "Finnish",
+    "version": 2022.01,
+    "API": 1.0,
+    "checksum": "7e6e050e438e1b4ca14194f9d041a5be3fa94dce671768855277794b8949f239",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-fin.transformer-tiny11.tar.gz",
+    "name": "English-Finnish",
+    "code": "eng-fin-tiny"
+  },
+  "files": [
+    {
+      "name": "eng-fin.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "eng-fin.transformer-tiny11/vocab.src.spm",
+      "size": 787801,
+      "regular_file": true
+    },
+    {
+      "name": "eng-fin.transformer-tiny11/catalog-entry.yml",
+      "size": 301,
+      "regular_file": true
+    },
+    {
+      "name": "eng-fin.transformer-tiny11/model_info.json",
+      "size": 212,
+      "regular_file": true
+    },
+    {
+      "name": "eng-fin.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "eng-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 269,
+      "regular_file": true
+    },
+    {
+      "name": "eng-fin.transformer-tiny11/vocab.trg.spm",
+      "size": 816767,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "eng-fin.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "1ade98742329e2534ae4651e7ab8c5f04803dcc947470b104df51a0973417d30"
+    },
+    {
+      "archive_path": "eng-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+    }
+  ]
+}

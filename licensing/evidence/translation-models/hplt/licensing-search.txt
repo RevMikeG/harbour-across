@@ -1,0 +1,12 @@
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:README.md:33:https://object.pouta.csc.fi/hplt_bitextor_models/zsm-eng.zip \
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:dra-eng/README.md:3:Multilingual student model that translates from Kannada, Malayalam, Tamil and Telugu; into English.
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:dra-eng/README.md:23:### Malayalam
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:models.json:71:            "src":       ["Kannada","Malayalam","Tamil","Telugu"],
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:models.json:73:            "srcTags":   {"kn": "Kannada","ml":"Malayalam", "ta":"Tamil", "te":"Telugu"},
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:models.json:308:            "modelName": "Malay-English tiny",
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:models.json:311:            "src":       "Malay",
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:models.json:313:            "srcTags":   {"ml": "Malay"},
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:models.json:319:            "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zsm-eng.tar.gz",
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:models.json:320:            "name": "Malay-English tiny",
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:zsm-eng/README.md:1:# Bitextor Malay-English models
+a4784c477ee3655b2dc42ae47f1222efe228a1f5:zsm-eng/README.md:12:[Download the model.](https://object.pouta.csc.fi/hplt_bitextor_models/zsm-eng.zip)

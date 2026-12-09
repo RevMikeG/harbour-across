@@ -1,0 +1,71 @@
+{
+  "provider": "translatelocally",
+  "name": "sq-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/sqen/sqen.student.tiny11.v1.6ead0c9b236f942b.tar.gz",
+  "archive_sha256": "6ead0c9b236f942bd2b059996730f349861b9e99ed462618fef1c0aefccb289c",
+  "archive_size": 15764361,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Albanian-English tiny",
+    "shortName": "sq-en-tiny",
+    "type": "tiny",
+    "src": "Albanian",
+    "trg": "English",
+    "version": 1.0,
+    "API": 1.0,
+    "checksum": "6ead0c9b236f942bd2b059996730f349861b9e99ed462618fef1c0aefccb289c",
+    "url": "https://data.statmt.org/bergamot/models/sqen/sqen.student.tiny11.v1.6ead0c9b236f942b.tar.gz",
+    "name": "Albanian-English tiny",
+    "code": "sq-en-tiny"
+  },
+  "files": [
+    {
+      "name": "sqen.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 336,
+      "regular_file": true
+    },
+    {
+      "name": "sqen.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140836,
+      "regular_file": true
+    },
+    {
+      "name": "sqen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 538,
+      "regular_file": true
+    },
+    {
+      "name": "sqen.student.tiny11/lex.s2t.bin",
+      "size": 2917060,
+      "regular_file": true
+    },
+    {
+      "name": "sqen.student.tiny11/vocab.sqen.spm",
+      "size": 806065,
+      "regular_file": true
+    },
+    {
+      "name": "sqen.student.tiny11/catalog-entry.yml",
+      "size": 251,
+      "regular_file": true
+    },
+    {
+      "name": "sqen.student.tiny11/model_info.json",
+      "size": 188,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "sqen.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "92941048ab96b52217d0be38ad69d66e902ca1c673c899f94a52d31c185bd0a6"
+    },
+    {
+      "archive_path": "sqen.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "86a06c8f52ecb14be749f18adaec365f605c0fb81b7f62a7bf6a0802dff0863c"
+    }
+  ]
+}

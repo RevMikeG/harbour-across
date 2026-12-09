@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "en-fr-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/fren/enfr.student.tiny11.v1.805d112122af03d0.tar.gz",
+  "archive_sha256": "805d112122af03d0fe2769eacaaaf5a9eac2c4b97e862a5b2cf0eb95862a7efb",
+  "archive_size": 16892541,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "English-French tiny",
+    "shortName": "en-fr-tiny",
+    "type": "tiny",
+    "src": "English",
+    "trg": "French",
+    "srcTags": {
+      "en": "English"
+    },
+    "trgTag": "fr",
+    "repository": "Bergamot",
+    "version": 1,
+    "API": 1,
+    "checksum": "805d112122af03d0fe2769eacaaaf5a9eac2c4b97e862a5b2cf0eb95862a7efb",
+    "url": "https://data.statmt.org/bergamot/models/fren/enfr.student.tiny11.v1.805d112122af03d0.tar.gz",
+    "name": "English-French tiny",
+    "code": "en-fr-tiny"
+  },
+  "files": [
+    {
+      "name": "enfr.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 315,
+      "regular_file": true
+    },
+    {
+      "name": "enfr.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140961,
+      "regular_file": true
+    },
+    {
+      "name": "enfr.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 1759,
+      "regular_file": true
+    },
+    {
+      "name": "enfr.student.tiny11/lex.s2t.bin",
+      "size": 7886500,
+      "regular_file": true
+    },
+    {
+      "name": "enfr.student.tiny11/vocab.fren.spm",
+      "size": 831382,
+      "regular_file": true
+    },
+    {
+      "name": "enfr.student.tiny11/catalog-entry.yml",
+      "size": 257,
+      "regular_file": true
+    },
+    {
+      "name": "enfr.student.tiny11/model_info.json",
+      "size": 263,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "enfr.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "2642e528c985ea0d65d173e9eb8ad5abd8aabe71a93791ba26db88e8bfbd7ba9"
+    },
+    {
+      "archive_path": "enfr.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "76ce3b998d079364a5c29a8b571f6825c456acf1c2ae4a8deea20d5f3ce0690b"
+    }
+  ]
+}

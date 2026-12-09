@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "ko-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/kor-eng.tar.gz",
+  "archive_sha256": "75016f2753f169f8757cc117a0a7bd1244a5a111e2ac654be63ebddb74d38a8b",
+  "archive_size": 16101673,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Korean-English tiny",
+    "shortName": "ko-en-tiny",
+    "type": "tiny",
+    "src": "Korean",
+    "trg": "English",
+    "srcTags": {
+      "ko": "Korean"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "75016f2753f169f8757cc117a0a7bd1244a5a111e2ac654be63ebddb74d38a8b",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/kor-eng.tar.gz",
+    "name": "Korean-English tiny",
+    "code": "ko-en-tiny"
+  },
+  "files": [
+    {
+      "name": "kor-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "kor-eng/lex.50.50.hplt.kor-eng.s2t.bin",
+      "size": 3571152,
+      "regular_file": true
+    },
+    {
+      "name": "kor-eng/vocab.hplt.kor-eng.spm",
+      "size": 819766,
+      "regular_file": true
+    },
+    {
+      "name": "kor-eng/model_info.json",
+      "size": 258,
+      "regular_file": true
+    },
+    {
+      "name": "kor-eng/config.intgemm8bitalpha.yml",
+      "size": 362,
+      "regular_file": true
+    },
+    {
+      "name": "kor-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    },
+    {
+      "name": "kor-eng/model.hplt.kor-eng.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "kor-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "1a6892234b757e55ddc67cdd532cd10450893d812d2c802027f9759e3d8a655b"
+    }
+  ]
+}

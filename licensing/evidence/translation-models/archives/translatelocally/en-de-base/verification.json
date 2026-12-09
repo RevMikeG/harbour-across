@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "en-de-base",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/deen/ende.student.base.v2.37b172bc9b594f9b.tar.gz",
+  "archive_sha256": "37b172bc9b594f9b60460f6d5c4ac1eb6af723ecccbdfa2c213308223a8a420f",
+  "archive_size": 30624962,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "English-German base",
+    "shortName": "en-de-base",
+    "type": "base",
+    "src": "English",
+    "trg": "German",
+    "srcTags": {
+      "en": "English"
+    },
+    "trgTag": "de",
+    "repository": "Bergamot",
+    "version": 2,
+    "API": 1,
+    "checksum": "37b172bc9b594f9b60460f6d5c4ac1eb6af723ecccbdfa2c213308223a8a420f",
+    "url": "https://data.statmt.org/bergamot/models/deen/ende.student.base.v2.37b172bc9b594f9b.tar.gz",
+    "name": "English-German base",
+    "code": "en-de-base"
+  },
+  "files": [
+    {
+      "name": "ende.student.base/config.intgemm8bitalpha.yml",
+      "size": 315,
+      "regular_file": true
+    },
+    {
+      "name": "ende.student.base/model.intgemm.alphas.bin",
+      "size": 39283995,
+      "regular_file": true
+    },
+    {
+      "name": "ende.student.base/speed.cpu.intgemm8bitalpha.sh",
+      "size": 1579,
+      "regular_file": true
+    },
+    {
+      "name": "ende.student.base/lex.s2t.bin",
+      "size": 3062492,
+      "regular_file": true
+    },
+    {
+      "name": "ende.student.base/vocab.deen.spm",
+      "size": 797501,
+      "regular_file": true
+    },
+    {
+      "name": "ende.student.base/catalog-entry.yml",
+      "size": 257,
+      "regular_file": true
+    },
+    {
+      "name": "ende.student.base/model_info.json",
+      "size": 263,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "ende.student.base/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "9c0207d8f4d92d0689316ce57ad97b16f470541208289f4e56d1f778d4796f1c"
+    },
+    {
+      "archive_path": "ende.student.base/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "4a8fcf400054c19386412994751e65db20db66a7cb3d7afa0174eb72319c2aee"
+    }
+  ]
+}

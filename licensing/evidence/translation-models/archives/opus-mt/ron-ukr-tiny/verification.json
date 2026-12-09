@@ -1,0 +1,71 @@
+{
+  "provider": "opus-mt",
+  "name": "ron-ukr-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ron-ukr.transformer-tiny11.tar.gz",
+  "archive_sha256": "7873350c9beb76a83154779243c0c05f9b16643b9a35c155032dc6437246f56d",
+  "archive_size": 19455450,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Romanian-Ukrainian",
+    "shortName": "ron-ukr-tiny",
+    "type": "transformer-tiny11",
+    "src": "Romanian",
+    "trg": "Ukrainian",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "7873350c9beb76a83154779243c0c05f9b16643b9a35c155032dc6437246f56d",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ron-ukr.transformer-tiny11.tar.gz",
+    "name": "Romanian-Ukrainian",
+    "code": "ron-ukr-tiny"
+  },
+  "files": [
+    {
+      "name": "ron-ukr.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "ron-ukr.transformer-tiny11/vocab.src.spm",
+      "size": 816186,
+      "regular_file": true
+    },
+    {
+      "name": "ron-ukr.transformer-tiny11/catalog-entry.yml",
+      "size": 304,
+      "regular_file": true
+    },
+    {
+      "name": "ron-ukr.transformer-tiny11/model_info.json",
+      "size": 212,
+      "regular_file": true
+    },
+    {
+      "name": "ron-ukr.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "ron-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 269,
+      "regular_file": true
+    },
+    {
+      "name": "ron-ukr.transformer-tiny11/vocab.trg.spm",
+      "size": 954430,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "ron-ukr.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "d5a225900198957914262fa436816d518ff5910694be262ef74fed4f1fc5065e"
+    },
+    {
+      "archive_path": "ron-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+    }
+  ]
+}

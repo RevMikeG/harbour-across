@@ -1,0 +1,86 @@
+{
+  "provider": "hplt",
+  "name": "ar-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/ara-eng.tar.gz",
+  "archive_sha256": "cb4933a07645f5c51ca226e1682f4fd6e4635b537bceb4f37d4eb2fd5afb4285",
+  "archive_size": 155598368,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Arabic-English tiny",
+    "shortName": "ar-en-tiny",
+    "type": "tiny",
+    "src": "Arabic",
+    "trg": "English",
+    "srcTags": {
+      "ar": "Arabic"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "cb4933a07645f5c51ca226e1682f4fd6e4635b537bceb4f37d4eb2fd5afb4285",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/ara-eng.tar.gz",
+    "name": "Arabic-English tiny",
+    "code": "ar-en-tiny"
+  },
+  "files": [
+    {
+      "name": "ara-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "ara-eng/model.npz.best-chrf.npz",
+      "size": 67529962,
+      "regular_file": true
+    },
+    {
+      "name": "ara-eng/model_info.json",
+      "size": 258,
+      "regular_file": true
+    },
+    {
+      "name": "ara-eng/model.npz.best-chrf.npz.alphas.bin",
+      "size": 17012994,
+      "regular_file": true
+    },
+    {
+      "name": "ara-eng/model.ar-en.spm",
+      "size": 891944,
+      "regular_file": true
+    },
+    {
+      "name": "ara-eng/model.npz.best-chrf.npz.alphas.npz",
+      "size": 67555306,
+      "regular_file": true
+    },
+    {
+      "name": "ara-eng/config.intgemm8bitalpha.yml",
+      "size": 330,
+      "regular_file": true
+    },
+    {
+      "name": "ara-eng/lex.s2t.50.bin",
+      "size": 3613784,
+      "regular_file": true
+    },
+    {
+      "name": "ara-eng/lex.s2t.200.bin",
+      "size": 5981064,
+      "regular_file": true
+    },
+    {
+      "name": "ara-eng/lex.s2t.gz",
+      "size": 12047671,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "ara-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "90ba95b48dc7ceed878141130e3d601ed830f2dd085c98b6be661a364652b3cb"
+    }
+  ]
+}

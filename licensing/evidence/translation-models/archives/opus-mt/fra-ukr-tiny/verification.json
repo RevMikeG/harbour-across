@@ -1,0 +1,80 @@
+{
+  "provider": "opus-mt",
+  "name": "fra-ukr-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/fra-ukr.transformer-tiny11.tar.gz",
+  "archive_sha256": "df541b5de91d875ec7d944b9d04a0b776e7070053ade5dbfc4a840957af673d0",
+  "archive_size": 25073226,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "French-Ukrainian",
+    "shortName": "fra-ukr-tiny",
+    "type": "transformer-tiny11",
+    "src": "French",
+    "trg": "Ukrainian",
+    "srcTags": {
+      "fra": "French"
+    },
+    "trgTag": "ukr",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "df541b5de91d875ec7d944b9d04a0b776e7070053ade5dbfc4a840957af673d0",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/fra-ukr.transformer-tiny11.tar.gz",
+    "name": "French-Ukrainian",
+    "code": "fra-ukr-tiny"
+  },
+  "files": [
+    {
+      "name": "fra-ukr.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "fra-ukr.transformer-tiny11/lex.s2t.bin",
+      "size": 8091964,
+      "regular_file": true
+    },
+    {
+      "name": "fra-ukr.transformer-tiny11/vocab.src.spm",
+      "size": 812001,
+      "regular_file": true
+    },
+    {
+      "name": "fra-ukr.transformer-tiny11/catalog-entry.yml",
+      "size": 302,
+      "regular_file": true
+    },
+    {
+      "name": "fra-ukr.transformer-tiny11/model_info.json",
+      "size": 280,
+      "regular_file": true
+    },
+    {
+      "name": "fra-ukr.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "fra-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 310,
+      "regular_file": true
+    },
+    {
+      "name": "fra-ukr.transformer-tiny11/vocab.trg.spm",
+      "size": 1025264,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "fra-ukr.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "816f088cbfa08c03009f12e74a559c6c48bdc240ba2ec303e7c0bc23325cc8c7"
+    },
+    {
+      "archive_path": "fra-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "provider": "translatelocally",
+  "name": "mk-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/mken/mken.student.tiny11.v1.dd03ef56f4695c7b.tar.gz",
+  "archive_sha256": "dd03ef56f4695c7bf967072df97cdfa3884c9a816b2da8515779da2b2879145b",
+  "archive_size": 14652115,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Macedonian-English tiny",
+    "shortName": "mk-en-tiny",
+    "type": "tiny",
+    "src": "Macedonian",
+    "trg": "English",
+    "version": 1.0,
+    "API": 1.0,
+    "checksum": "dd03ef56f4695c7bf967072df97cdfa3884c9a816b2da8515779da2b2879145b",
+    "url": "https://data.statmt.org/bergamot/models/mken/mken.student.tiny11.v1.dd03ef56f4695c7b.tar.gz",
+    "name": "Macedonian-English tiny",
+    "code": "mk-en-tiny"
+  },
+  "files": [
+    {
+      "name": "mken.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 336,
+      "regular_file": true
+    },
+    {
+      "name": "mken.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140836,
+      "regular_file": true
+    },
+    {
+      "name": "mken.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 522,
+      "regular_file": true
+    },
+    {
+      "name": "mken.student.tiny11/lex.s2t.bin",
+      "size": 3506236,
+      "regular_file": true
+    },
+    {
+      "name": "mken.student.tiny11/vocab.mken.spm",
+      "size": 911159,
+      "regular_file": true
+    },
+    {
+      "name": "mken.student.tiny11/catalog-entry.yml",
+      "size": 253,
+      "regular_file": true
+    },
+    {
+      "name": "mken.student.tiny11/model_info.json",
+      "size": 192,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "mken.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "5160396a8ca23af7a67117848b2fbef32797a6b84c1ec2176106a6baa79ac897"
+    },
+    {
+      "archive_path": "mken.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "c1d05c379a68c730c5da97ecc91fa263ad017f7791f8b1acab8dc0d2f130beda"
+    }
+  ]
+}

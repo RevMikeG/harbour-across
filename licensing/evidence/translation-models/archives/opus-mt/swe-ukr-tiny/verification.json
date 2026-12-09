@@ -1,0 +1,71 @@
+{
+  "provider": "opus-mt",
+  "name": "swe-ukr-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-ukr.transformer-tiny11.tar.gz",
+  "archive_sha256": "25b9df0a973c97171e291c4eaabc307189c3758f0a08f6db663cb0be093b8218",
+  "archive_size": 19271218,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Swedish-Ukrainian",
+    "shortName": "swe-ukr-tiny",
+    "type": "transformer-tiny11",
+    "src": "Swedish",
+    "trg": "Ukrainian",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "25b9df0a973c97171e291c4eaabc307189c3758f0a08f6db663cb0be093b8218",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-ukr.transformer-tiny11.tar.gz",
+    "name": "Swedish-Ukrainian",
+    "code": "swe-ukr-tiny"
+  },
+  "files": [
+    {
+      "name": "swe-ukr.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "swe-ukr.transformer-tiny11/vocab.src.spm",
+      "size": 806338,
+      "regular_file": true
+    },
+    {
+      "name": "swe-ukr.transformer-tiny11/catalog-entry.yml",
+      "size": 303,
+      "regular_file": true
+    },
+    {
+      "name": "swe-ukr.transformer-tiny11/model_info.json",
+      "size": 210,
+      "regular_file": true
+    },
+    {
+      "name": "swe-ukr.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "swe-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 269,
+      "regular_file": true
+    },
+    {
+      "name": "swe-ukr.transformer-tiny11/vocab.trg.spm",
+      "size": 958316,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "swe-ukr.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "eba8b3104f6ea5510603617ff8064d77f60aecf7f0e0a9c055215854a803f5b4"
+    },
+    {
+      "archive_path": "swe-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+    }
+  ]
+}

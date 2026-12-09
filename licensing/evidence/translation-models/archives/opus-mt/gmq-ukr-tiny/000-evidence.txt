@@ -1,0 +1,5 @@
+name: "opusMT/gmq-ukr.transformer-tiny11"
+curator: { name: "Joerg Tiedemann", contact: "jorg.tiedemann@helsinki.fi" }
+license: "CC-BY-SA-4.0"
+webpage: "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/gmq-ukr"
+description: "North Germanic languages-Ukrainian tiny model (opusTCv20210807+bt+pbt+pft)"

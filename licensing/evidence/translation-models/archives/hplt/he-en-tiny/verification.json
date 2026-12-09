@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "he-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/heb-eng.tar.gz",
+  "archive_sha256": "eea9250f547c5299491fc8970dfdef8348a5709a29032b895b0a39c430ee4edf",
+  "archive_size": 15860411,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Hebrew-English tiny",
+    "shortName": "he-en-tiny",
+    "type": "tiny",
+    "src": "Hebrew",
+    "trg": "English",
+    "srcTags": {
+      "he": "Hebrew"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "eea9250f547c5299491fc8970dfdef8348a5709a29032b895b0a39c430ee4edf",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/heb-eng.tar.gz",
+    "name": "Hebrew-English tiny",
+    "code": "he-en-tiny"
+  },
+  "files": [
+    {
+      "name": "heb-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "heb-eng/model.hplt.heb-eng.intgemm.alphas.bin",
+      "size": 17140995,
+      "regular_file": true
+    },
+    {
+      "name": "heb-eng/vocab.hplt.heb-eng.spm",
+      "size": 851983,
+      "regular_file": true
+    },
+    {
+      "name": "heb-eng/model_info.json",
+      "size": 258,
+      "regular_file": true
+    },
+    {
+      "name": "heb-eng/config.intgemm8bitalpha.yml",
+      "size": 359,
+      "regular_file": true
+    },
+    {
+      "name": "heb-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    },
+    {
+      "name": "heb-eng/lex.50.50.hplt.heb-eng.s2t.bin",
+      "size": 4044860,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "heb-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "52116291411af32140c7fee9aaa62fbb6fe932ab69eae6d6ed004befa68e2f71"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "provider": "translatelocally",
+  "name": "tr-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/tren/tren.student.tiny11.v1.d7728d17a313230a.tar.gz",
+  "archive_sha256": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30",
+  "archive_size": 15239898,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Turkish-English tiny",
+    "shortName": "tr-en-tiny",
+    "type": "tiny",
+    "src": "Turkish",
+    "trg": "English",
+    "version": 1.0,
+    "API": 1.0,
+    "checksum": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30",
+    "url": "https://data.statmt.org/bergamot/models/tren/tren.student.tiny11.v1.d7728d17a313230a.tar.gz",
+    "name": "Turkish-English tiny",
+    "code": "tr-en-tiny"
+  },
+  "files": [
+    {
+      "name": "tren.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 336,
+      "regular_file": true
+    },
+    {
+      "name": "tren.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140836,
+      "regular_file": true
+    },
+    {
+      "name": "tren.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 520,
+      "regular_file": true
+    },
+    {
+      "name": "tren.student.tiny11/lex.s2t.bin",
+      "size": 4662492,
+      "regular_file": true
+    },
+    {
+      "name": "tren.student.tiny11/vocab.tren.spm",
+      "size": 811353,
+      "regular_file": true
+    },
+    {
+      "name": "tren.student.tiny11/catalog-entry.yml",
+      "size": 250,
+      "regular_file": true
+    },
+    {
+      "name": "tren.student.tiny11/model_info.json",
+      "size": 186,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "tren.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "fabbebe3126f0c4d40a57726170ee503c8cea86bb153dfb1f42af1a37f1c0bcf"
+    },
+    {
+      "archive_path": "tren.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "5bb27aba034dccaa59100cd92c0097d60556aebddec1f27215f5f5d03397b0c0"
+    }
+  ]
+}

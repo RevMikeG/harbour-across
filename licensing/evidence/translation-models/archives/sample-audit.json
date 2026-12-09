@@ -1,0 +1,5807 @@
+[
+  {
+    "provider": "translatelocally",
+    "name": "cs-en-base",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/csen/csen.student.base.v1.cd5418ba6a412fc7.tar.gz",
+    "archive_sha256": "cd5418ba6a412fc7e06288e3b879e5ac9155508f6ddab75c175039e0277486fa",
+    "archive_size": 34478396,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Czech-English base",
+      "shortName": "cs-en-base",
+      "type": "base",
+      "src": "Czech",
+      "trg": "English",
+      "srcTags": {
+        "cs": "Czech"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "cd5418ba6a412fc7e06288e3b879e5ac9155508f6ddab75c175039e0277486fa",
+      "url": "https://data.statmt.org/bergamot/models/csen/csen.student.base.v1.cd5418ba6a412fc7.tar.gz",
+      "name": "Czech-English base",
+      "code": "cs-en-base"
+    },
+    "files": [
+      {
+        "name": "csen.student.base/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.base/model.intgemm.alphas.bin",
+        "size": 42992660,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.base/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1656,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.base/lex.s2t.bin",
+        "size": 4535788,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.base/vocab.csen.spm",
+        "size": 769763,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.base/catalog-entry.yml",
+        "size": 319,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.base/model_info.json",
+        "size": 259,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "csen.student.base/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "bcd6510d6f200b8b74d3277184288c1658481e422328b6457aeb51e81bfe63ff"
+      },
+      {
+        "archive_path": "csen.student.base/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "55ce879a40ba258d24b3d856e2b64bbab8782867f5fb1cfe33f8a45f6d41dfad"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "cs-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/csen/csen.student.tiny11.v1.8f603aded58f0a3c.tar.gz",
+    "archive_sha256": "8f603aded58f0a3c97d4498550dd070a356465109229f3c98cc61f2571bb1089",
+    "archive_size": 15830008,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Czech-English tiny",
+      "shortName": "cs-en-tiny",
+      "type": "tiny",
+      "src": "Czech",
+      "trg": "English",
+      "srcTags": {
+        "cs": "Czech"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "8f603aded58f0a3c97d4498550dd070a356465109229f3c98cc61f2571bb1089",
+      "url": "https://data.statmt.org/bergamot/models/csen/csen.student.tiny11.v1.8f603aded58f0a3c.tar.gz",
+      "name": "Czech-English tiny",
+      "code": "cs-en-tiny"
+    },
+    "files": [
+      {
+        "name": "csen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140756,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1656,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.tiny11/lex.s2t.bin",
+        "size": 4535788,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.tiny11/vocab.csen.spm",
+        "size": 769763,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.tiny11/catalog-entry.yml",
+        "size": 318,
+        "regular_file": true
+      },
+      {
+        "name": "csen.student.tiny11/model_info.json",
+        "size": 259,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "csen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "bcd6510d6f200b8b74d3277184288c1658481e422328b6457aeb51e81bfe63ff"
+      },
+      {
+        "archive_path": "csen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "a6b6ad37bb1ba2ae275b2f4a8ed5fa81ed43eccfddee63ed0b105d0c6ef55aae"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-cs-base",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/csen/encs.student.base.v1.db770d87e491b0dc.tar.gz",
+    "archive_sha256": "db770d87e491b0dc26d34e96a63188232f39198db157048fed5d111391a63cd0",
+    "archive_size": 33531997,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-Czech base",
+      "shortName": "en-cs-base",
+      "type": "base",
+      "src": "English",
+      "trg": "Czech",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "cs",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "db770d87e491b0dc26d34e96a63188232f39198db157048fed5d111391a63cd0",
+      "url": "https://data.statmt.org/bergamot/models/csen/encs.student.base.v1.db770d87e491b0dc.tar.gz",
+      "name": "English-Czech base",
+      "code": "en-cs-base"
+    },
+    "files": [
+      {
+        "name": "encs.student.base/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.base/model.intgemm.alphas.bin",
+        "size": 42992660,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.base/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1662,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.base/lex.s2t.bin",
+        "size": 3556124,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.base/vocab.csen.spm",
+        "size": 769763,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.base/catalog-entry.yml",
+        "size": 319,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.base/model_info.json",
+        "size": 261,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "encs.student.base/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "bcd6510d6f200b8b74d3277184288c1658481e422328b6457aeb51e81bfe63ff"
+      },
+      {
+        "archive_path": "encs.student.base/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "e375e445942fa06ae9a601d8c41cf98feff438e29c149132599dd15c5969076e"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-cs-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/csen/encs.student.tiny11.v1.b5c1ff605296b0e5.tar.gz",
+    "archive_sha256": "b5c1ff605296b0e5a55ae6876db434fded62ae0c947e153f758d7b8a58c2c3dd",
+    "archive_size": 14907829,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-Czech tiny",
+      "shortName": "en-cs-tiny",
+      "type": "tiny",
+      "src": "English",
+      "trg": "Czech",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "cs",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "b5c1ff605296b0e5a55ae6876db434fded62ae0c947e153f758d7b8a58c2c3dd",
+      "url": "https://data.statmt.org/bergamot/models/csen/encs.student.tiny11.v1.b5c1ff605296b0e5.tar.gz",
+      "name": "English-Czech tiny",
+      "code": "en-cs-tiny"
+    },
+    "files": [
+      {
+        "name": "encs.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140756,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1662,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.tiny11/lex.s2t.bin",
+        "size": 3556124,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.tiny11/vocab.csen.spm",
+        "size": 769763,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.tiny11/catalog-entry.yml",
+        "size": 318,
+        "regular_file": true
+      },
+      {
+        "name": "encs.student.tiny11/model_info.json",
+        "size": 261,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "encs.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "bcd6510d6f200b8b74d3277184288c1658481e422328b6457aeb51e81bfe63ff"
+      },
+      {
+        "archive_path": "encs.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "041c10d7f62538917c5df244ebd59fd54cdc49117d6589c364a43b58c693e96b"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "de-en-base",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/deen/deen.student.base.v2.caa7c0ce3c8eaf05.tar.gz",
+    "archive_sha256": "caa7c0ce3c8eaf05d333dc9458683f4b0375e5eeb604f6fb2c8585f7b70d398b",
+    "archive_size": 33475039,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "German-English base",
+      "shortName": "de-en-base",
+      "type": "base",
+      "src": "German",
+      "trg": "English",
+      "srcTags": {
+        "de": "German"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 2,
+      "API": 1,
+      "checksum": "caa7c0ce3c8eaf05d333dc9458683f4b0375e5eeb604f6fb2c8585f7b70d398b",
+      "url": "https://data.statmt.org/bergamot/models/deen/deen.student.base.v2.caa7c0ce3c8eaf05.tar.gz",
+      "name": "German-English base",
+      "code": "de-en-base"
+    },
+    "files": [
+      {
+        "name": "deen.student.base/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.base/model.intgemm.alphas.bin",
+        "size": 42992741,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.base/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1581,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.base/lex.s2t.bin",
+        "size": 5047568,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.base/vocab.deen.spm",
+        "size": 784269,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.base/catalog-entry.yml",
+        "size": 260,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.base/model_info.json",
+        "size": 262,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "deen.student.base/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "9c0207d8f4d92d0689316ce57ad97b16f470541208289f4e56d1f778d4796f1c"
+      },
+      {
+        "archive_path": "deen.student.base/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "2b9fb791911a891af8162f363d2d2b7302be909c0d520b6d56bd46d9a8598617"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "de-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/deen/deen.student.tiny11.v2.9f70fcb17bf9572d.tar.gz",
+    "archive_sha256": "9f70fcb17bf9572d969aee69ed34c5d8b54c896c60dfe057da37f2e51d46895f",
+    "archive_size": 16068524,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "German-English tiny",
+      "shortName": "de-en-tiny",
+      "type": "tiny",
+      "src": "German",
+      "trg": "English",
+      "srcTags": {
+        "de": "German"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 2,
+      "API": 1,
+      "checksum": "9f70fcb17bf9572d969aee69ed34c5d8b54c896c60dfe057da37f2e51d46895f",
+      "url": "https://data.statmt.org/bergamot/models/deen/deen.student.tiny11.v2.9f70fcb17bf9572d.tar.gz",
+      "name": "German-English tiny",
+      "code": "de-en-tiny"
+    },
+    "files": [
+      {
+        "name": "deen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140837,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1581,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.tiny11/lex.s2t.bin",
+        "size": 5047568,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.tiny11/vocab.deen.spm",
+        "size": 784269,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.tiny11/catalog-entry.yml",
+        "size": 259,
+        "regular_file": true
+      },
+      {
+        "name": "deen.student.tiny11/model_info.json",
+        "size": 262,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "deen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "9c0207d8f4d92d0689316ce57ad97b16f470541208289f4e56d1f778d4796f1c"
+      },
+      {
+        "archive_path": "deen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "9fb9f3e339f4863a06cc6baac2e409dcb79b7eea14bb719410befdb3ccc076cc"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-de-base",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/deen/ende.student.base.v2.37b172bc9b594f9b.tar.gz",
+    "archive_sha256": "37b172bc9b594f9b60460f6d5c4ac1eb6af723ecccbdfa2c213308223a8a420f",
+    "archive_size": 30624962,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-German base",
+      "shortName": "en-de-base",
+      "type": "base",
+      "src": "English",
+      "trg": "German",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "de",
+      "repository": "Bergamot",
+      "version": 2,
+      "API": 1,
+      "checksum": "37b172bc9b594f9b60460f6d5c4ac1eb6af723ecccbdfa2c213308223a8a420f",
+      "url": "https://data.statmt.org/bergamot/models/deen/ende.student.base.v2.37b172bc9b594f9b.tar.gz",
+      "name": "English-German base",
+      "code": "en-de-base"
+    },
+    "files": [
+      {
+        "name": "ende.student.base/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.base/model.intgemm.alphas.bin",
+        "size": 39283995,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.base/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1579,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.base/lex.s2t.bin",
+        "size": 3062492,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.base/vocab.deen.spm",
+        "size": 797501,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.base/catalog-entry.yml",
+        "size": 257,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.base/model_info.json",
+        "size": 263,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ende.student.base/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "9c0207d8f4d92d0689316ce57ad97b16f470541208289f4e56d1f778d4796f1c"
+      },
+      {
+        "archive_path": "ende.student.base/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "4a8fcf400054c19386412994751e65db20db66a7cb3d7afa0174eb72319c2aee"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-de-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/deen/ende.student.tiny11.v2.93821e13b3c511b5.tar.gz",
+    "archive_sha256": "93821e13b3c511b5390f9fb79f476f738d66e3656889bf076e906897e614fed2",
+    "archive_size": 15238208,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-German tiny",
+      "shortName": "en-de-tiny",
+      "type": "tiny",
+      "src": "English",
+      "trg": "German",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "de",
+      "repository": "Bergamot",
+      "version": 2,
+      "API": 1,
+      "checksum": "93821e13b3c511b5390f9fb79f476f738d66e3656889bf076e906897e614fed2",
+      "url": "https://data.statmt.org/bergamot/models/deen/ende.student.tiny11.v2.93821e13b3c511b5.tar.gz",
+      "name": "English-German tiny",
+      "code": "en-de-tiny"
+    },
+    "files": [
+      {
+        "name": "ende.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140754,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1579,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.tiny11/lex.s2t.bin",
+        "size": 3062492,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.tiny11/vocab.deen.spm",
+        "size": 797501,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.tiny11/catalog-entry.yml",
+        "size": 258,
+        "regular_file": true
+      },
+      {
+        "name": "ende.student.tiny11/model_info.json",
+        "size": 263,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ende.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "9c0207d8f4d92d0689316ce57ad97b16f470541208289f4e56d1f778d4796f1c"
+      },
+      {
+        "archive_path": "ende.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "efbb62e84bbccb673243a62b7822a7447671e84a3df24f63ba20b8a57cc3e113"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "es-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/esen/esen.student.tiny11.v1.09576f06d0ad805e.tar.gz",
+    "archive_sha256": "09576f06d0ad805e6851defdd63434840729c3bcc5cf19db732f00298dcdb5d9",
+    "archive_size": 15669196,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Spanish-English tiny",
+      "shortName": "es-en-tiny",
+      "type": "tiny",
+      "src": "Spanish",
+      "trg": "English",
+      "srcTags": {
+        "es": "Spanish"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "09576f06d0ad805e6851defdd63434840729c3bcc5cf19db732f00298dcdb5d9",
+      "url": "https://data.statmt.org/bergamot/models/esen/esen.student.tiny11.v1.09576f06d0ad805e.tar.gz",
+      "name": "Spanish-English tiny",
+      "code": "es-en-tiny"
+    },
+    "files": [
+      {
+        "name": "esen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 331,
+        "regular_file": true
+      },
+      {
+        "name": "esen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140755,
+        "regular_file": true
+      },
+      {
+        "name": "esen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1482,
+        "regular_file": true
+      },
+      {
+        "name": "esen.student.tiny11/lex.s2t.bin",
+        "size": 3860888,
+        "regular_file": true
+      },
+      {
+        "name": "esen.student.tiny11/vocab.esen.spm",
+        "size": 825463,
+        "regular_file": true
+      },
+      {
+        "name": "esen.student.tiny11/catalog-entry.yml",
+        "size": 259,
+        "regular_file": true
+      },
+      {
+        "name": "esen.student.tiny11/model_info.json",
+        "size": 265,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "esen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "b886ac19906077228df37e2302fb342d13d900ec5b4ae813a96d24525bf4cad9"
+      },
+      {
+        "archive_path": "esen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "00c04505d51ba3b5bb22cd7abc0b76eea05748b608fa85a0d386fe605d0b3b8b"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-es-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/esen/enes.student.tiny11.v1.a7203a8f8e9daea8.tar.gz",
+    "archive_sha256": "a7203a8f8e9daea85698d5912f25cca6fecae3e4097b188a0c31ed2d58e13c61",
+    "archive_size": 14789705,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-Spanish tiny",
+      "shortName": "en-es-tiny",
+      "type": "tiny",
+      "src": "English",
+      "trg": "Spanish",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "es",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "a7203a8f8e9daea85698d5912f25cca6fecae3e4097b188a0c31ed2d58e13c61",
+      "url": "https://data.statmt.org/bergamot/models/esen/enes.student.tiny11.v1.a7203a8f8e9daea8.tar.gz",
+      "name": "English-Spanish tiny",
+      "code": "en-es-tiny"
+    },
+    "files": [
+      {
+        "name": "enes.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 331,
+        "regular_file": true
+      },
+      {
+        "name": "enes.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140755,
+        "regular_file": true
+      },
+      {
+        "name": "enes.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1482,
+        "regular_file": true
+      },
+      {
+        "name": "enes.student.tiny11/lex.s2t.bin",
+        "size": 3347104,
+        "regular_file": true
+      },
+      {
+        "name": "enes.student.tiny11/vocab.esen.spm",
+        "size": 825463,
+        "regular_file": true
+      },
+      {
+        "name": "enes.student.tiny11/catalog-entry.yml",
+        "size": 259,
+        "regular_file": true
+      },
+      {
+        "name": "enes.student.tiny11/model_info.json",
+        "size": 265,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "enes.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "b886ac19906077228df37e2302fb342d13d900ec5b4ae813a96d24525bf4cad9"
+      },
+      {
+        "archive_path": "enes.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "c973e33b178b2fa7168e6966e12977ad473a65286441fa621b18adb3e344c1f1"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "et-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/eten/eten.student.tiny11.v1.38de61c668e42f36.tar.gz",
+    "archive_sha256": "38de61c668e42f36a6b8acd564f3044b283d0cd61ebdb3947c490a99e297a2d5",
+    "archive_size": 14641920,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Estonian-English tiny",
+      "shortName": "et-en-tiny",
+      "type": "tiny",
+      "src": "Estonian",
+      "trg": "English",
+      "srcTags": {
+        "et": "Estonian"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "38de61c668e42f36a6b8acd564f3044b283d0cd61ebdb3947c490a99e297a2d5",
+      "url": "https://data.statmt.org/bergamot/models/eten/eten.student.tiny11.v1.38de61c668e42f36.tar.gz",
+      "name": "Estonian-English tiny",
+      "code": "et-en-tiny"
+    },
+    "files": [
+      {
+        "name": "eten.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 331,
+        "regular_file": true
+      },
+      {
+        "name": "eten.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140754,
+        "regular_file": true
+      },
+      {
+        "name": "eten.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1482,
+        "regular_file": true
+      },
+      {
+        "name": "eten.student.tiny11/lex.s2t.bin",
+        "size": 3974944,
+        "regular_file": true
+      },
+      {
+        "name": "eten.student.tiny11/vocab.eten.spm",
+        "size": 828426,
+        "regular_file": true
+      },
+      {
+        "name": "eten.student.tiny11/catalog-entry.yml",
+        "size": 260,
+        "regular_file": true
+      },
+      {
+        "name": "eten.student.tiny11/model_info.json",
+        "size": 268,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "eten.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "388cac21db482623cd9442b91b241a500f49fbb31de1f9d403ca8a54d6dd9796"
+      },
+      {
+        "archive_path": "eten.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "be859acd1e279d5191951b2a4c7e401b83510a672ddda3e134884537cd70ac91"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-et-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/eten/enet.student.tiny11.v1.0b8f835b0c154aaa.tar.gz",
+    "archive_sha256": "0b8f835b0c154aaa01f612bfcf1bdcd41f86f1088f1226f2d3d6fa8155cb80a0",
+    "archive_size": 14331144,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-Estonian tiny",
+      "shortName": "en-et-tiny",
+      "type": "tiny",
+      "src": "English",
+      "trg": "Estonian",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "et",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "0b8f835b0c154aaa01f612bfcf1bdcd41f86f1088f1226f2d3d6fa8155cb80a0",
+      "url": "https://data.statmt.org/bergamot/models/eten/enet.student.tiny11.v1.0b8f835b0c154aaa.tar.gz",
+      "name": "English-Estonian tiny",
+      "code": "en-et-tiny"
+    },
+    "files": [
+      {
+        "name": "enet.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 331,
+        "regular_file": true
+      },
+      {
+        "name": "enet.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140754,
+        "regular_file": true
+      },
+      {
+        "name": "enet.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1482,
+        "regular_file": true
+      },
+      {
+        "name": "enet.student.tiny11/lex.s2t.bin",
+        "size": 2700780,
+        "regular_file": true
+      },
+      {
+        "name": "enet.student.tiny11/vocab.eten.spm",
+        "size": 828426,
+        "regular_file": true
+      },
+      {
+        "name": "enet.student.tiny11/catalog-entry.yml",
+        "size": 260,
+        "regular_file": true
+      },
+      {
+        "name": "enet.student.tiny11/model_info.json",
+        "size": 267,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "enet.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "388cac21db482623cd9442b91b241a500f49fbb31de1f9d403ca8a54d6dd9796"
+      },
+      {
+        "archive_path": "enet.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "ece2959ed5f519cec22b14c95db3f25adf298922e2feec0475eedc09e9495f06"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "is-en-base",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/isen/isen.student.base.v2.536d6b8808a5c076.tar.gz",
+    "archive_sha256": "536d6b8808a5c0765e058a8dc98f0ed667d6e14747708ca885aacbd21a99e795",
+    "archive_size": 37680321,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Icelandic-English base",
+      "shortName": "is-en-base",
+      "type": "base",
+      "src": "Icelandic",
+      "trg": "English",
+      "version": 2.0,
+      "API": 1.0,
+      "checksum": "536d6b8808a5c0765e058a8dc98f0ed667d6e14747708ca885aacbd21a99e795",
+      "url": "https://data.statmt.org/bergamot/models/isen/isen.student.base.v2.536d6b8808a5c076.tar.gz",
+      "name": "Icelandic-English base",
+      "code": "is-en-base"
+    },
+    "files": [
+      {
+        "name": "isen.student.base/config.intgemm8bitalpha.yml",
+        "size": 325,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.base/model.intgemm.alphas.bin",
+        "size": 42992865,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.base/speed.cpu.intgemm8bitalpha.sh",
+        "size": 513,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.base/lex.s2t.bin",
+        "size": 3862488,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.base/vocab.isen.spm",
+        "size": 812443,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.base/catalog-entry.yml",
+        "size": 250,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.base/model_info.json",
+        "size": 190,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "isen.student.base/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "57aac1687d5d290032eefb456d0bfacf55ccfdb71433c2cc97d0b7a23d6dd415"
+      },
+      {
+        "archive_path": "isen.student.base/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "1b0ddfbabb10119ddeaf3dd89117ca6e92c0ec5b51b6c5c2daa8789fa03ed434"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "is-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/isen/isen.student.tiny11.v2.829203cf37b7bdc4.tar.gz",
+    "archive_sha256": "829203cf37b7bdc4ac0cbee206d40eb48bb8d8f6d73fba0c0e6dec8cd25a3448",
+    "archive_size": 15894809,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Icelandic-English tiny",
+      "shortName": "is-en-tiny",
+      "type": "tiny",
+      "src": "Icelandic",
+      "trg": "English",
+      "version": 2.0,
+      "API": 1.0,
+      "checksum": "829203cf37b7bdc4ac0cbee206d40eb48bb8d8f6d73fba0c0e6dec8cd25a3448",
+      "url": "https://data.statmt.org/bergamot/models/isen/isen.student.tiny11.v2.829203cf37b7bdc4.tar.gz",
+      "name": "Icelandic-English tiny",
+      "code": "is-en-tiny"
+    },
+    "files": [
+      {
+        "name": "isen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 325,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140780,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 513,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.tiny11/lex.s2t.bin",
+        "size": 2926468,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.tiny11/vocab.isen.spm",
+        "size": 820367,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.tiny11/catalog-entry.yml",
+        "size": 252,
+        "regular_file": true
+      },
+      {
+        "name": "isen.student.tiny11/model_info.json",
+        "size": 190,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "isen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "57aac1687d5d290032eefb456d0bfacf55ccfdb71433c2cc97d0b7a23d6dd415"
+      },
+      {
+        "archive_path": "isen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "fa4aa8248326aff896f868ec55a6a6a259cd6d05b482a8401100e9783e79fc49"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "nb-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/nben/nben.student.tiny11.v1.e410ce34f8337aab.tar.gz",
+    "archive_sha256": "e410ce34f8337aabe2e105af14f44669f29cfae40f92f90b107323cf8f4188a9",
+    "archive_size": 11275043,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Norwegian (Bokm\u00e5l)-English tiny",
+      "shortName": "nb-en-tiny",
+      "type": "tiny",
+      "src": "Norwegian (Bokm\u00e5l)",
+      "trg": "English",
+      "srcTags": {
+        "nb": "Norwegian (Bokm\u00e5l)"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "e410ce34f8337aabe2e105af14f44669f29cfae40f92f90b107323cf8f4188a9",
+      "url": "https://data.statmt.org/bergamot/models/nben/nben.student.tiny11.v1.e410ce34f8337aab.tar.gz",
+      "name": "Norwegian (Bokm\u00e5l)-English tiny",
+      "code": "nb-en-tiny"
+    },
+    "files": [
+      {
+        "name": "nben.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 326,
+        "regular_file": true
+      },
+      {
+        "name": "nben.student.tiny11/model.intgemm.alphas.bin",
+        "size": 12980780,
+        "regular_file": true
+      },
+      {
+        "name": "nben.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1284,
+        "regular_file": true
+      },
+      {
+        "name": "nben.student.tiny11/lex.s2t.bin",
+        "size": 1487752,
+        "regular_file": true
+      },
+      {
+        "name": "nben.student.tiny11/vocab.nben.spm",
+        "size": 511372,
+        "regular_file": true
+      },
+      {
+        "name": "nben.student.tiny11/catalog-entry.yml",
+        "size": 261,
+        "regular_file": true
+      },
+      {
+        "name": "nben.student.tiny11/model_info.json",
+        "size": 301,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "nben.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "868f33efe6b1d77ec866b92be09ba23b00fe5bde39371fb2ea44ec004ba45730"
+      },
+      {
+        "archive_path": "nben.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "fbd164c938f5031c547dfc70afc3003b05bda8add8f2c9f9c69486b8094a7502"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "nn-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/nnen/nnen.student.tiny11.v1.0efa37c16887eea4.tar.gz",
+    "archive_sha256": "0efa37c16887eea4ccd579e5de52bf09708893d93c7b0d4656d5a13e0bc9a07f",
+    "archive_size": 11468602,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Norwegian (Nynorsk)-English tiny",
+      "shortName": "nn-en-tiny",
+      "type": "tiny",
+      "src": "Norwegian (Nynorsk)",
+      "trg": "English",
+      "srcTags": {
+        "nn": "Norwegian (Nynorsk)"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "0efa37c16887eea4ccd579e5de52bf09708893d93c7b0d4656d5a13e0bc9a07f",
+      "url": "https://data.statmt.org/bergamot/models/nnen/nnen.student.tiny11.v1.0efa37c16887eea4.tar.gz",
+      "name": "Norwegian (Nynorsk)-English tiny",
+      "code": "nn-en-tiny"
+    },
+    "files": [
+      {
+        "name": "nnen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 326,
+        "regular_file": true
+      },
+      {
+        "name": "nnen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 12980780,
+        "regular_file": true
+      },
+      {
+        "name": "nnen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1292,
+        "regular_file": true
+      },
+      {
+        "name": "nnen.student.tiny11/lex.s2t.bin",
+        "size": 1506228,
+        "regular_file": true
+      },
+      {
+        "name": "nnen.student.tiny11/vocab.nnen.spm",
+        "size": 510942,
+        "regular_file": true
+      },
+      {
+        "name": "nnen.student.tiny11/catalog-entry.yml",
+        "size": 262,
+        "regular_file": true
+      },
+      {
+        "name": "nnen.student.tiny11/model_info.json",
+        "size": 301,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "nnen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "d89a596335c01864c6084f5fb6f844377e12fc1214cba9086773879d3562adab"
+      },
+      {
+        "archive_path": "nnen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "dae3e1e59ef1ff8cbabfd49128faba2af117f070b631243652d0e35d45894a8d"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "bg-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/bgen/bgen.student.tiny11.v1.f9c89a3a25ff8dca.tar.gz",
+    "archive_sha256": "f9c89a3a25ff8dca84413b28c1afe722ebc969f4aa84e7ecd14ea03ba77c8ae5",
+    "archive_size": 16868307,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Bulgarian-English tiny",
+      "shortName": "bg-en-tiny",
+      "type": "tiny",
+      "src": "Bulgarian",
+      "trg": "English",
+      "srcTags": {
+        "bg": "Bulgarian"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "f9c89a3a25ff8dca84413b28c1afe722ebc969f4aa84e7ecd14ea03ba77c8ae5",
+      "url": "https://data.statmt.org/bergamot/models/bgen/bgen.student.tiny11.v1.f9c89a3a25ff8dca.tar.gz",
+      "name": "Bulgarian-English tiny",
+      "code": "bg-en-tiny"
+    },
+    "files": [
+      {
+        "name": "bgen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "bgen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140899,
+        "regular_file": true
+      },
+      {
+        "name": "bgen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 2297,
+        "regular_file": true
+      },
+      {
+        "name": "bgen.student.tiny11/lex.s2t.bin",
+        "size": 6182512,
+        "regular_file": true
+      },
+      {
+        "name": "bgen.student.tiny11/vocab.bgen.spm",
+        "size": 920621,
+        "regular_file": true
+      },
+      {
+        "name": "bgen.student.tiny11/catalog-entry.yml",
+        "size": 260,
+        "regular_file": true
+      },
+      {
+        "name": "bgen.student.tiny11/model_info.json",
+        "size": 271,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "bgen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "f2bcdbe420b2ceb4e6d7811e565dd2f71b1a267b29c05cc00449f9979a00c14b"
+      },
+      {
+        "archive_path": "bgen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "698b15b61108497fb4df5d351a805655b93ffadf54180fd025eac12c9beda0bc"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-bg-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/bgen/enbg.student.tiny11.v1.3ea060c1b76470a7.tar.gz",
+    "archive_sha256": "3ea060c1b76470a7769dc1f32010a99fcc9a2e868a58c429cd8e8251fa1330c8",
+    "archive_size": 16695160,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-Bulgarian tiny",
+      "shortName": "en-bg-tiny",
+      "type": "tiny",
+      "src": "English",
+      "trg": "Bulgarian",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "bg",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "3ea060c1b76470a7769dc1f32010a99fcc9a2e868a58c429cd8e8251fa1330c8",
+      "url": "https://data.statmt.org/bergamot/models/bgen/enbg.student.tiny11.v1.3ea060c1b76470a7.tar.gz",
+      "name": "English-Bulgarian tiny",
+      "code": "en-bg-tiny"
+    },
+    "files": [
+      {
+        "name": "enbg.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "enbg.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140899,
+        "regular_file": true
+      },
+      {
+        "name": "enbg.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 2297,
+        "regular_file": true
+      },
+      {
+        "name": "enbg.student.tiny11/lex.s2t.bin",
+        "size": 5607608,
+        "regular_file": true
+      },
+      {
+        "name": "enbg.student.tiny11/vocab.bgen.spm",
+        "size": 919745,
+        "regular_file": true
+      },
+      {
+        "name": "enbg.student.tiny11/catalog-entry.yml",
+        "size": 260,
+        "regular_file": true
+      },
+      {
+        "name": "enbg.student.tiny11/model_info.json",
+        "size": 269,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "enbg.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "f2bcdbe420b2ceb4e6d7811e565dd2f71b1a267b29c05cc00449f9979a00c14b"
+      },
+      {
+        "archive_path": "enbg.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3ec23058fc20307efa0d3ccad580af9538f10974be0fe306f533701d2c52c958"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "pl-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/plen/plen.student.tiny11.v1.87148203cbda2842.tar.gz",
+    "archive_sha256": "87148203cbda28421d76fffbd7d3cd6c1fc0d6dae2843c248870274d6512a388",
+    "archive_size": 16457147,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Polish-English tiny",
+      "shortName": "pl-en-tiny",
+      "type": "tiny",
+      "src": "Polish",
+      "trg": "English",
+      "srcTags": {
+        "pl": "Polish"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "87148203cbda28421d76fffbd7d3cd6c1fc0d6dae2843c248870274d6512a388",
+      "url": "https://data.statmt.org/bergamot/models/plen/plen.student.tiny11.v1.87148203cbda2842.tar.gz",
+      "name": "Polish-English tiny",
+      "code": "pl-en-tiny"
+    },
+    "files": [
+      {
+        "name": "plen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "plen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140899,
+        "regular_file": true
+      },
+      {
+        "name": "plen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1581,
+        "regular_file": true
+      },
+      {
+        "name": "plen.student.tiny11/lex.s2t.bin",
+        "size": 4898024,
+        "regular_file": true
+      },
+      {
+        "name": "plen.student.tiny11/vocab.plen.spm",
+        "size": 822587,
+        "regular_file": true
+      },
+      {
+        "name": "plen.student.tiny11/catalog-entry.yml",
+        "size": 237,
+        "regular_file": true
+      },
+      {
+        "name": "plen.student.tiny11/model_info.json",
+        "size": 262,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "plen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "9686532b328b6c7065a298dc63a26e294944116261024ac233c7dfc883eb14c3"
+      },
+      {
+        "archive_path": "plen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "adb1785fcca714793ed75c62d2b6365462ab15fa35826dd0487e3f3477aff7d2"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-pl-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/plen/enpl.student.tiny11.v1.c33219daa12e7872.tar.gz",
+    "archive_sha256": "c33219daa12e7872cf7ac8a1b86a2f3e0592ebadd7e756bf11d16d9a7725cf9b",
+    "archive_size": 15152770,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-Polish tiny",
+      "shortName": "en-pl-tiny",
+      "type": "tiny",
+      "src": "English",
+      "trg": "Polish",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "pl",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "c33219daa12e7872cf7ac8a1b86a2f3e0592ebadd7e756bf11d16d9a7725cf9b",
+      "url": "https://data.statmt.org/bergamot/models/plen/enpl.student.tiny11.v1.c33219daa12e7872.tar.gz",
+      "name": "English-Polish tiny",
+      "code": "en-pl-tiny"
+    },
+    "files": [
+      {
+        "name": "enpl.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "enpl.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140899,
+        "regular_file": true
+      },
+      {
+        "name": "enpl.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1579,
+        "regular_file": true
+      },
+      {
+        "name": "enpl.student.tiny11/lex.s2t.bin",
+        "size": 3642112,
+        "regular_file": true
+      },
+      {
+        "name": "enpl.student.tiny11/vocab.plen.spm",
+        "size": 822587,
+        "regular_file": true
+      },
+      {
+        "name": "enpl.student.tiny11/catalog-entry.yml",
+        "size": 243,
+        "regular_file": true
+      },
+      {
+        "name": "enpl.student.tiny11/model_info.json",
+        "size": 263,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "enpl.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "9686532b328b6c7065a298dc63a26e294944116261024ac233c7dfc883eb14c3"
+      },
+      {
+        "archive_path": "enpl.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "17d84338c6b538bb68c791d2c4069a215aa8876b9af7d1dc6adfda6f0741788c"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "fr-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/fren/fren.student.tiny11.v1.dccea16d03c0a389.tar.gz",
+    "archive_sha256": "dccea16d03c0a3897b4ce085db676ae4bb2777f7e2b1755c04c0f92efa894b01",
+    "archive_size": 17819692,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "French-English tiny",
+      "shortName": "fr-en-tiny",
+      "type": "tiny",
+      "src": "French",
+      "trg": "English",
+      "srcTags": {
+        "fr": "French"
+      },
+      "trgTag": "en",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "dccea16d03c0a3897b4ce085db676ae4bb2777f7e2b1755c04c0f92efa894b01",
+      "url": "https://data.statmt.org/bergamot/models/fren/fren.student.tiny11.v1.dccea16d03c0a389.tar.gz",
+      "name": "French-English tiny",
+      "code": "fr-en-tiny"
+    },
+    "files": [
+      {
+        "name": "fren.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "fren.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140961,
+        "regular_file": true
+      },
+      {
+        "name": "fren.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1759,
+        "regular_file": true
+      },
+      {
+        "name": "fren.student.tiny11/lex.s2t.bin",
+        "size": 8818768,
+        "regular_file": true
+      },
+      {
+        "name": "fren.student.tiny11/vocab.fren.spm",
+        "size": 831382,
+        "regular_file": true
+      },
+      {
+        "name": "fren.student.tiny11/catalog-entry.yml",
+        "size": 257,
+        "regular_file": true
+      },
+      {
+        "name": "fren.student.tiny11/model_info.json",
+        "size": 262,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "fren.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "2642e528c985ea0d65d173e9eb8ad5abd8aabe71a93791ba26db88e8bfbd7ba9"
+      },
+      {
+        "archive_path": "fren.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "af4f288a9d16daa3ed4f787527b62f351a635e8210215cd45a1a454ef3c6d5ea"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "en-fr-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/fren/enfr.student.tiny11.v1.805d112122af03d0.tar.gz",
+    "archive_sha256": "805d112122af03d0fe2769eacaaaf5a9eac2c4b97e862a5b2cf0eb95862a7efb",
+    "archive_size": 16892541,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-French tiny",
+      "shortName": "en-fr-tiny",
+      "type": "tiny",
+      "src": "English",
+      "trg": "French",
+      "srcTags": {
+        "en": "English"
+      },
+      "trgTag": "fr",
+      "repository": "Bergamot",
+      "version": 1,
+      "API": 1,
+      "checksum": "805d112122af03d0fe2769eacaaaf5a9eac2c4b97e862a5b2cf0eb95862a7efb",
+      "url": "https://data.statmt.org/bergamot/models/fren/enfr.student.tiny11.v1.805d112122af03d0.tar.gz",
+      "name": "English-French tiny",
+      "code": "en-fr-tiny"
+    },
+    "files": [
+      {
+        "name": "enfr.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 315,
+        "regular_file": true
+      },
+      {
+        "name": "enfr.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140961,
+        "regular_file": true
+      },
+      {
+        "name": "enfr.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 1759,
+        "regular_file": true
+      },
+      {
+        "name": "enfr.student.tiny11/lex.s2t.bin",
+        "size": 7886500,
+        "regular_file": true
+      },
+      {
+        "name": "enfr.student.tiny11/vocab.fren.spm",
+        "size": 831382,
+        "regular_file": true
+      },
+      {
+        "name": "enfr.student.tiny11/catalog-entry.yml",
+        "size": 257,
+        "regular_file": true
+      },
+      {
+        "name": "enfr.student.tiny11/model_info.json",
+        "size": 263,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "enfr.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "2642e528c985ea0d65d173e9eb8ad5abd8aabe71a93791ba26db88e8bfbd7ba9"
+      },
+      {
+        "archive_path": "enfr.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "76ce3b998d079364a5c29a8b571f6825c456acf1c2ae4a8deea20d5f3ce0690b"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "hbs-eng-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/hbseng/hbseng.student.tiny11.v1.fa8a29e01a5332ba.tar.gz",
+    "archive_sha256": "fa8a29e01a5332ba78801ae269b0d1e33b2777e19cc1c23aa0c487b884236858",
+    "archive_size": 15101221,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "SerboCroatian-English tiny",
+      "shortName": "hbs-eng-tiny",
+      "type": "tiny",
+      "src": "Serbo-Croatian",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "fa8a29e01a5332ba78801ae269b0d1e33b2777e19cc1c23aa0c487b884236858",
+      "url": "https://data.statmt.org/bergamot/models/hbseng/hbseng.student.tiny11.v1.fa8a29e01a5332ba.tar.gz",
+      "name": "SerboCroatian-English tiny",
+      "code": "hbs-eng-tiny"
+    },
+    "files": [
+      {
+        "name": "hbseng.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 340,
+        "regular_file": true
+      },
+      {
+        "name": "hbseng.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140836,
+        "regular_file": true
+      },
+      {
+        "name": "hbseng.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 577,
+        "regular_file": true
+      },
+      {
+        "name": "hbseng.student.tiny11/lex.s2t.bin",
+        "size": 4641148,
+        "regular_file": true
+      },
+      {
+        "name": "hbseng.student.tiny11/vocab.hbseng.spm",
+        "size": 802337,
+        "regular_file": true
+      },
+      {
+        "name": "hbseng.student.tiny11/catalog-entry.yml",
+        "size": 260,
+        "regular_file": true
+      },
+      {
+        "name": "hbseng.student.tiny11/model_info.json",
+        "size": 201,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "hbseng.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "21580605f6d5f0130245ee3f9bc031d94977347334587f1b49c4eafdb231a4fb"
+      },
+      {
+        "archive_path": "hbseng.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "1962b113ea7e5e23495b04e3cf19d65883fbd4f66427b21cd73bdbb2643976c9"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "sl-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/slen/slen.student.tiny11.v1.d029034e49c3bb08.tar.gz",
+    "archive_sha256": "d029034e49c3bb0843cb540d60a3f2d8e5c2fda70e6856427a3d41f383e8bda9",
+    "archive_size": 15092780,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Slovene-English tiny",
+      "shortName": "sl-en-tiny",
+      "type": "tiny",
+      "src": "Slovene",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "d029034e49c3bb0843cb540d60a3f2d8e5c2fda70e6856427a3d41f383e8bda9",
+      "url": "https://data.statmt.org/bergamot/models/slen/slen.student.tiny11.v1.d029034e49c3bb08.tar.gz",
+      "name": "Slovene-English tiny",
+      "code": "sl-en-tiny"
+    },
+    "files": [
+      {
+        "name": "slen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 325,
+        "regular_file": true
+      },
+      {
+        "name": "slen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140836,
+        "regular_file": true
+      },
+      {
+        "name": "slen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 521,
+        "regular_file": true
+      },
+      {
+        "name": "slen.student.tiny11/lex.s2t.bin",
+        "size": 4052216,
+        "regular_file": true
+      },
+      {
+        "name": "slen.student.tiny11/vocab.slen.spm",
+        "size": 817982,
+        "regular_file": true
+      },
+      {
+        "name": "slen.student.tiny11/catalog-entry.yml",
+        "size": 250,
+        "regular_file": true
+      },
+      {
+        "name": "slen.student.tiny11/model_info.json",
+        "size": 186,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "slen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "19919d5402e740f96be608d6a308ea6610b32fd9a72f5409ad99dcade8f5aee2"
+      },
+      {
+        "archive_path": "slen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "8643b9339738c5020bb4c0a3f829a54f5877bf614d0fde045580408c190a6e6b"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "mk-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/mken/mken.student.tiny11.v1.dd03ef56f4695c7b.tar.gz",
+    "archive_sha256": "dd03ef56f4695c7bf967072df97cdfa3884c9a816b2da8515779da2b2879145b",
+    "archive_size": 14652115,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Macedonian-English tiny",
+      "shortName": "mk-en-tiny",
+      "type": "tiny",
+      "src": "Macedonian",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "dd03ef56f4695c7bf967072df97cdfa3884c9a816b2da8515779da2b2879145b",
+      "url": "https://data.statmt.org/bergamot/models/mken/mken.student.tiny11.v1.dd03ef56f4695c7b.tar.gz",
+      "name": "Macedonian-English tiny",
+      "code": "mk-en-tiny"
+    },
+    "files": [
+      {
+        "name": "mken.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 336,
+        "regular_file": true
+      },
+      {
+        "name": "mken.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140836,
+        "regular_file": true
+      },
+      {
+        "name": "mken.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 522,
+        "regular_file": true
+      },
+      {
+        "name": "mken.student.tiny11/lex.s2t.bin",
+        "size": 3506236,
+        "regular_file": true
+      },
+      {
+        "name": "mken.student.tiny11/vocab.mken.spm",
+        "size": 911159,
+        "regular_file": true
+      },
+      {
+        "name": "mken.student.tiny11/catalog-entry.yml",
+        "size": 253,
+        "regular_file": true
+      },
+      {
+        "name": "mken.student.tiny11/model_info.json",
+        "size": 192,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "mken.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "5160396a8ca23af7a67117848b2fbef32797a6b84c1ec2176106a6baa79ac897"
+      },
+      {
+        "archive_path": "mken.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "c1d05c379a68c730c5da97ecc91fa263ad017f7791f8b1acab8dc0d2f130beda"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "mt-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/mten/mten.student.tiny11.v1.4089a5a036eff1c3.tar.gz",
+    "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e",
+    "archive_size": 15539892,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Maltese-English tiny",
+      "shortName": "mt-en-tiny",
+      "type": "tiny",
+      "src": "Maltese",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e",
+      "url": "https://data.statmt.org/bergamot/models/mten/mten.student.tiny11.v1.4089a5a036eff1c3.tar.gz",
+      "name": "Maltese-English tiny",
+      "code": "mt-en-tiny"
+    },
+    "files": [
+      {
+        "name": "mten.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 326,
+        "regular_file": true
+      },
+      {
+        "name": "mten.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140836,
+        "regular_file": true
+      },
+      {
+        "name": "mten.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 522,
+        "regular_file": true
+      },
+      {
+        "name": "mten.student.tiny11/lex.s2t.bin",
+        "size": 3000868,
+        "regular_file": true
+      },
+      {
+        "name": "mten.student.tiny11/vocab.mten.spm",
+        "size": 817199,
+        "regular_file": true
+      },
+      {
+        "name": "mten.student.tiny11/catalog-entry.yml",
+        "size": 250,
+        "regular_file": true
+      },
+      {
+        "name": "mten.student.tiny11/model_info.json",
+        "size": 186,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "mten.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "1316231ae968ebf82ea17e7eb9130086c50ab2e3910e10851cb17ae2dde5554c"
+      },
+      {
+        "archive_path": "mten.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "a99ad9438a54bdf75bb37c618f4abc4f592bfe21ecea6cc8aca4cd17d726d3e9"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "tr-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/tren/tren.student.tiny11.v1.d7728d17a313230a.tar.gz",
+    "archive_sha256": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30",
+    "archive_size": 15239898,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Turkish-English tiny",
+      "shortName": "tr-en-tiny",
+      "type": "tiny",
+      "src": "Turkish",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "d7728d17a313230a7a12b99106c5d588c3ac7a65950211b2aac455b258ca0b30",
+      "url": "https://data.statmt.org/bergamot/models/tren/tren.student.tiny11.v1.d7728d17a313230a.tar.gz",
+      "name": "Turkish-English tiny",
+      "code": "tr-en-tiny"
+    },
+    "files": [
+      {
+        "name": "tren.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 336,
+        "regular_file": true
+      },
+      {
+        "name": "tren.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140836,
+        "regular_file": true
+      },
+      {
+        "name": "tren.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 520,
+        "regular_file": true
+      },
+      {
+        "name": "tren.student.tiny11/lex.s2t.bin",
+        "size": 4662492,
+        "regular_file": true
+      },
+      {
+        "name": "tren.student.tiny11/vocab.tren.spm",
+        "size": 811353,
+        "regular_file": true
+      },
+      {
+        "name": "tren.student.tiny11/catalog-entry.yml",
+        "size": 250,
+        "regular_file": true
+      },
+      {
+        "name": "tren.student.tiny11/model_info.json",
+        "size": 186,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "tren.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "fabbebe3126f0c4d40a57726170ee503c8cea86bb153dfb1f42af1a37f1c0bcf"
+      },
+      {
+        "archive_path": "tren.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "5bb27aba034dccaa59100cd92c0097d60556aebddec1f27215f5f5d03397b0c0"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "sq-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/sqen/sqen.student.tiny11.v1.6ead0c9b236f942b.tar.gz",
+    "archive_sha256": "6ead0c9b236f942bd2b059996730f349861b9e99ed462618fef1c0aefccb289c",
+    "archive_size": 15764361,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Albanian-English tiny",
+      "shortName": "sq-en-tiny",
+      "type": "tiny",
+      "src": "Albanian",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "6ead0c9b236f942bd2b059996730f349861b9e99ed462618fef1c0aefccb289c",
+      "url": "https://data.statmt.org/bergamot/models/sqen/sqen.student.tiny11.v1.6ead0c9b236f942b.tar.gz",
+      "name": "Albanian-English tiny",
+      "code": "sq-en-tiny"
+    },
+    "files": [
+      {
+        "name": "sqen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 336,
+        "regular_file": true
+      },
+      {
+        "name": "sqen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140836,
+        "regular_file": true
+      },
+      {
+        "name": "sqen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 538,
+        "regular_file": true
+      },
+      {
+        "name": "sqen.student.tiny11/lex.s2t.bin",
+        "size": 2917060,
+        "regular_file": true
+      },
+      {
+        "name": "sqen.student.tiny11/vocab.sqen.spm",
+        "size": 806065,
+        "regular_file": true
+      },
+      {
+        "name": "sqen.student.tiny11/catalog-entry.yml",
+        "size": 251,
+        "regular_file": true
+      },
+      {
+        "name": "sqen.student.tiny11/model_info.json",
+        "size": 188,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "sqen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "92941048ab96b52217d0be38ad69d66e902ca1c673c899f94a52d31c185bd0a6"
+      },
+      {
+        "archive_path": "sqen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "86a06c8f52ecb14be749f18adaec365f605c0fb81b7f62a7bf6a0802dff0863c"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "ca-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/caen/caen.student.tiny11.v1.edaf67d1938e80d3.tar.gz",
+    "archive_sha256": "edaf67d1938e80d3ad082056c08be8c19d8cd178375de1211b17c8d0cd06aec7",
+    "archive_size": 15955996,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Catalan-English tiny",
+      "shortName": "ca-en-tiny",
+      "type": "tiny",
+      "src": "Catalan",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "edaf67d1938e80d3ad082056c08be8c19d8cd178375de1211b17c8d0cd06aec7",
+      "url": "https://data.statmt.org/bergamot/models/caen/caen.student.tiny11.v1.edaf67d1938e80d3.tar.gz",
+      "name": "Catalan-English tiny",
+      "code": "ca-en-tiny"
+    },
+    "files": [
+      {
+        "name": "caen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 325,
+        "regular_file": true
+      },
+      {
+        "name": "caen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140995,
+        "regular_file": true
+      },
+      {
+        "name": "caen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 533,
+        "regular_file": true
+      },
+      {
+        "name": "caen.student.tiny11/lex.s2t.bin",
+        "size": 3883476,
+        "regular_file": true
+      },
+      {
+        "name": "caen.student.tiny11/vocab.caen.spm",
+        "size": 811625,
+        "regular_file": true
+      },
+      {
+        "name": "caen.student.tiny11/catalog-entry.yml",
+        "size": 247,
+        "regular_file": true
+      },
+      {
+        "name": "caen.student.tiny11/model_info.json",
+        "size": 186,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "caen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "b16501df3723e1b30b82af4ac47f8800b4792adcf326880a8e2e112937127b1b"
+      },
+      {
+        "archive_path": "caen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "fd0d1e5b6fc9d4700c65aa47842987706569c4e90119265a8f22ec941b1e6a48"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "el-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/elen/elen.student.tiny11.v1.0006442831596378.tar.gz",
+    "archive_sha256": "000644283159637882bf8901a57bb39dce29319717e86274720c44676a158d71",
+    "archive_size": 15351214,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Greek-English tiny",
+      "shortName": "el-en-tiny",
+      "type": "tiny",
+      "src": "Greek",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "000644283159637882bf8901a57bb39dce29319717e86274720c44676a158d71",
+      "url": "https://data.statmt.org/bergamot/models/elen/elen.student.tiny11.v1.0006442831596378.tar.gz",
+      "name": "Greek-English tiny",
+      "code": "el-en-tiny"
+    },
+    "files": [
+      {
+        "name": "elen.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 325,
+        "regular_file": true
+      },
+      {
+        "name": "elen.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140995,
+        "regular_file": true
+      },
+      {
+        "name": "elen.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 533,
+        "regular_file": true
+      },
+      {
+        "name": "elen.student.tiny11/lex.s2t.bin",
+        "size": 4573592,
+        "regular_file": true
+      },
+      {
+        "name": "elen.student.tiny11/vocab.elen.spm",
+        "size": 929962,
+        "regular_file": true
+      },
+      {
+        "name": "elen.student.tiny11/catalog-entry.yml",
+        "size": 245,
+        "regular_file": true
+      },
+      {
+        "name": "elen.student.tiny11/model_info.json",
+        "size": 182,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "elen.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "918f3c378ee3e8ec0c0f60c7f75ef87b1e66d5c55a8166d76be1dc391e4de595"
+      },
+      {
+        "archive_path": "elen.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "f60f69a64fb841d673c30d14c44c7c4e43855b6ae944c53ba4b11d976bb8c3dc"
+      }
+    ]
+  },
+  {
+    "provider": "translatelocally",
+    "name": "uk-en-tiny",
+    "approved": false,
+    "url": "https://data.statmt.org/bergamot/models/uken/uken.student.tiny11.v1.108d04d1e160153a.tar.gz",
+    "archive_sha256": "108d04d1e160153a9dc92e676010b79cc8a5de1ec0112a997db0a834a8457420",
+    "archive_size": 15263664,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-English tiny",
+      "shortName": "uk-en-tiny",
+      "type": "tiny",
+      "src": "Ukrainian",
+      "trg": "English",
+      "version": 1.0,
+      "API": 1.0,
+      "checksum": "108d04d1e160153a9dc92e676010b79cc8a5de1ec0112a997db0a834a8457420",
+      "url": "https://data.statmt.org/bergamot/models/uken/uken.student.tiny11.v1.108d04d1e160153a.tar.gz",
+      "name": "Ukrainian-English tiny",
+      "code": "uk-en-tiny"
+    },
+    "files": [
+      {
+        "name": "uken.student.tiny11/config.intgemm8bitalpha.yml",
+        "size": 325,
+        "regular_file": true
+      },
+      {
+        "name": "uken.student.tiny11/model.intgemm.alphas.bin",
+        "size": 17140995,
+        "regular_file": true
+      },
+      {
+        "name": "uken.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+        "size": 533,
+        "regular_file": true
+      },
+      {
+        "name": "uken.student.tiny11/lex.s2t.bin",
+        "size": 3984052,
+        "regular_file": true
+      },
+      {
+        "name": "uken.student.tiny11/vocab.uken.spm",
+        "size": 918395,
+        "regular_file": true
+      },
+      {
+        "name": "uken.student.tiny11/catalog-entry.yml",
+        "size": 249,
+        "regular_file": true
+      },
+      {
+        "name": "uken.student.tiny11/model_info.json",
+        "size": 190,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "uken.student.tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "efa4ec955b32fc939a44287e5531748a1d917cd66d9f2d6302831fcc7953e968"
+      },
+      {
+        "archive_path": "uken.student.tiny11/catalog-entry.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "0f0a7bd0fc81bb667ba426df9e44ca4299ad77e1d1357fce33f320843b821812"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "eng-fin-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-fin.transformer-tiny11.tar.gz",
+    "archive_sha256": "7e6e050e438e1b4ca14194f9d041a5be3fa94dce671768855277794b8949f239",
+    "archive_size": 20327889,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-Finnish",
+      "shortName": "eng-fin-tiny",
+      "type": "transformer-tiny11",
+      "src": "English",
+      "trg": "Finnish",
+      "version": 2022.01,
+      "API": 1.0,
+      "checksum": "7e6e050e438e1b4ca14194f9d041a5be3fa94dce671768855277794b8949f239",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-fin.transformer-tiny11.tar.gz",
+      "name": "English-Finnish",
+      "code": "eng-fin-tiny"
+    },
+    "files": [
+      {
+        "name": "eng-fin.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "eng-fin.transformer-tiny11/vocab.src.spm",
+        "size": 787801,
+        "regular_file": true
+      },
+      {
+        "name": "eng-fin.transformer-tiny11/catalog-entry.yml",
+        "size": 301,
+        "regular_file": true
+      },
+      {
+        "name": "eng-fin.transformer-tiny11/model_info.json",
+        "size": 212,
+        "regular_file": true
+      },
+      {
+        "name": "eng-fin.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "eng-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "eng-fin.transformer-tiny11/vocab.trg.spm",
+        "size": 816767,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "eng-fin.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "1ade98742329e2534ae4651e7ab8c5f04803dcc947470b104df51a0973417d30"
+      },
+      {
+        "archive_path": "eng-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "swe-fin-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-fin.transformer-tiny11.tar.gz",
+    "archive_sha256": "3757b71e206cab06556537ce93deadaa37222d4944e2931936361ed13de95ce9",
+    "archive_size": 26288868,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Swedish-Finnish",
+      "shortName": "swe-fin-tiny",
+      "type": "transformer-tiny11",
+      "src": "Swedish",
+      "trg": "Finnish",
+      "version": 2022.01,
+      "API": 1.0,
+      "checksum": "3757b71e206cab06556537ce93deadaa37222d4944e2931936361ed13de95ce9",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-fin.transformer-tiny11.tar.gz",
+      "name": "Swedish-Finnish",
+      "code": "swe-fin-tiny"
+    },
+    "files": [
+      {
+        "name": "swe-fin.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "swe-fin.transformer-tiny11/lex.s2t.bin",
+        "size": 10952484,
+        "regular_file": true
+      },
+      {
+        "name": "swe-fin.transformer-tiny11/vocab.src.spm",
+        "size": 814820,
+        "regular_file": true
+      },
+      {
+        "name": "swe-fin.transformer-tiny11/catalog-entry.yml",
+        "size": 301,
+        "regular_file": true
+      },
+      {
+        "name": "swe-fin.transformer-tiny11/model_info.json",
+        "size": 206,
+        "regular_file": true
+      },
+      {
+        "name": "swe-fin.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "swe-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 310,
+        "regular_file": true
+      },
+      {
+        "name": "swe-fin.transformer-tiny11/vocab.trg.spm",
+        "size": 832822,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "swe-fin.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "b92c4afe1ae8e43435a858ccc6669a557cf12b4ba6944f0b56be29961d2576d6"
+      },
+      {
+        "archive_path": "swe-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-swe-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-swe.transformer-tiny11.tar.gz",
+    "archive_sha256": "38f331fd606d8610851553ca34f9100f5385e6ea2c7bc17aad23b78407b27b1a",
+    "archive_size": 19225453,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Swedish",
+      "shortName": "ukr-swe-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Swedish",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "38f331fd606d8610851553ca34f9100f5385e6ea2c7bc17aad23b78407b27b1a",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-swe.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Swedish",
+      "code": "ukr-swe-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-swe.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-swe.transformer-tiny11/vocab.src.spm",
+        "size": 971805,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-swe.transformer-tiny11/catalog-entry.yml",
+        "size": 303,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-swe.transformer-tiny11/model_info.json",
+        "size": 210,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-swe.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-swe.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-swe.transformer-tiny11/vocab.trg.spm",
+        "size": 792553,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-swe.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "7ee8776b35d83ae36ea4d56c8cbeb541de60dac5bc6ed357ea778b742cba7855"
+      },
+      {
+        "archive_path": "ukr-swe.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-fin-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-fin.transformer-tiny11.tar.gz",
+    "archive_sha256": "d3fe3e764ae9b9515ed130f3986b344a311845e1248b3e805961b0ebc8123459",
+    "archive_size": 19821718,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Finnish",
+      "shortName": "ukr-fin-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Finnish",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "d3fe3e764ae9b9515ed130f3986b344a311845e1248b3e805961b0ebc8123459",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-fin.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Finnish",
+      "code": "ukr-fin-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-fin.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-fin.transformer-tiny11/vocab.src.spm",
+        "size": 988226,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fin.transformer-tiny11/catalog-entry.yml",
+        "size": 300,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fin.transformer-tiny11/model_info.json",
+        "size": 210,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fin.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fin.transformer-tiny11/vocab.trg.spm",
+        "size": 828686,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-fin.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "38ac01356d7f09b4ea995ce6821fcb7f444f5d1ebb5d3b74f022979cbc713b8e"
+      },
+      {
+        "archive_path": "ukr-fin.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-dan-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-dan.transformer-tiny11.tar.gz",
+    "archive_sha256": "ca242cfa0f8df32cc059a629460b99a2674672705f78f1352d98a626747f6240",
+    "archive_size": 20145610,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Danish",
+      "shortName": "ukr-dan-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Danish",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "ca242cfa0f8df32cc059a629460b99a2674672705f78f1352d98a626747f6240",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-dan.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Danish",
+      "code": "ukr-dan-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-dan.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-dan.transformer-tiny11/vocab.src.spm",
+        "size": 1007860,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-dan.transformer-tiny11/catalog-entry.yml",
+        "size": 295,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-dan.transformer-tiny11/model_info.json",
+        "size": 208,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-dan.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-dan.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-dan.transformer-tiny11/vocab.trg.spm",
+        "size": 815257,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-dan.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "c2a90285b149b1c801e9eddae45ea44e5cce8297bdd8342884fc85d891f681ab"
+      },
+      {
+        "archive_path": "ukr-dan.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-nob-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-nob.transformer-tiny11.tar.gz",
+    "archive_sha256": "46ae6a4f30632115d20b57d1d7f119a7360495389abeb24644f7e0058f65f698",
+    "archive_size": 19867764,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Norwegian Bokm\u00e5l",
+      "shortName": "ukr-nob-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Bokm\u00e5l",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "46ae6a4f30632115d20b57d1d7f119a7360495389abeb24644f7e0058f65f698",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-nob.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Norwegian Bokm\u00e5l",
+      "code": "ukr-nob-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-nob.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-nob.transformer-tiny11/vocab.src.spm",
+        "size": 1006903,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-nob.transformer-tiny11/catalog-entry.yml",
+        "size": 306,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-nob.transformer-tiny11/model_info.json",
+        "size": 220,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-nob.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-nob.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-nob.transformer-tiny11/vocab.trg.spm",
+        "size": 806817,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-nob.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "98eda81dac5dd849d1fed74a7e30b2670cfbd78faac0ea2cbbeefce7e3b66581"
+      },
+      {
+        "archive_path": "ukr-nob.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-tur-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-tur.transformer-tiny11.tar.gz",
+    "archive_sha256": "f43668ac7cbd0594354ba6c9285b7390708edd477f52a8bb28f4a27e64b1bf35",
+    "archive_size": 19631606,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Turkish",
+      "shortName": "ukr-tur-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Turkish",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "f43668ac7cbd0594354ba6c9285b7390708edd477f52a8bb28f4a27e64b1bf35",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-tur.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Turkish",
+      "code": "ukr-tur-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-tur.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-tur.transformer-tiny11/vocab.src.spm",
+        "size": 1005573,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-tur.transformer-tiny11/catalog-entry.yml",
+        "size": 296,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-tur.transformer-tiny11/model_info.json",
+        "size": 210,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-tur.transformer-tiny11/model.intgemm8.bin",
+        "size": 25316259,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-tur.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-tur.transformer-tiny11/vocab.trg.spm",
+        "size": 835601,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-tur.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "d8805308fcf78a6cb029ec1f6334a9ad475b930e2f051915184dbd0f1b77bcf9"
+      },
+      {
+        "archive_path": "ukr-tur.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-bul-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-bul.transformer-tiny11.tar.gz",
+    "archive_sha256": "04f13504688e6c2a0c13462d8be09f11d0d7b2c315dd5e68f8055371eaeb0e17",
+    "archive_size": 20059169,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Bulgarian",
+      "shortName": "ukr-bul-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Bulgarian",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "04f13504688e6c2a0c13462d8be09f11d0d7b2c315dd5e68f8055371eaeb0e17",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-bul.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Bulgarian",
+      "code": "ukr-bul-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-bul.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-bul.transformer-tiny11/vocab.src.spm",
+        "size": 1007416,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-bul.transformer-tiny11/catalog-entry.yml",
+        "size": 298,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-bul.transformer-tiny11/model_info.json",
+        "size": 214,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-bul.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-bul.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-bul.transformer-tiny11/vocab.trg.spm",
+        "size": 1004897,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-bul.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "add8e780f8b5490143cad898ef45566259ad63a5d47d92701deaed37fe302a25"
+      },
+      {
+        "archive_path": "ukr-bul.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-hun-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-hun.transformer-tiny11.tar.gz",
+    "archive_sha256": "ba275a54a3a79a8fad310132e243616ae8c7a0fd4a598e19b438fcebd039076f",
+    "archive_size": 19074993,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Hungarian",
+      "shortName": "ukr-hun-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Hungarian",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "ba275a54a3a79a8fad310132e243616ae8c7a0fd4a598e19b438fcebd039076f",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-hun.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Hungarian",
+      "code": "ukr-hun-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-hun.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-hun.transformer-tiny11/vocab.src.spm",
+        "size": 982622,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-hun.transformer-tiny11/catalog-entry.yml",
+        "size": 305,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-hun.transformer-tiny11/model_info.json",
+        "size": 214,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-hun.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-hun.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-hun.transformer-tiny11/vocab.trg.spm",
+        "size": 821593,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-hun.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "1c5761448cb5d51f86a32b370ae4adeb8395c37fc624235578509b9ad6fba63d"
+      },
+      {
+        "archive_path": "ukr-hun.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-ron-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-ron.transformer-tiny11.tar.gz",
+    "archive_sha256": "826d5215e0f94c186596aae492c1e3b1e7e8654d341e1ac1333a3a8231a33eb1",
+    "archive_size": 19324742,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Romanian",
+      "shortName": "ukr-ron-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Romanian",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "826d5215e0f94c186596aae492c1e3b1e7e8654d341e1ac1333a3a8231a33eb1",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-ron.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Romanian",
+      "code": "ukr-ron-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-ron.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-ron.transformer-tiny11/vocab.src.spm",
+        "size": 981219,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-ron.transformer-tiny11/catalog-entry.yml",
+        "size": 304,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-ron.transformer-tiny11/model_info.json",
+        "size": 212,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-ron.transformer-tiny11/model.intgemm8.bin",
+        "size": 25316259,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-ron.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-ron.transformer-tiny11/vocab.trg.spm",
+        "size": 812267,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-ron.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "e9be0bb6480d15eaf80040e934882644a5f63c55fa0300b880068f2875617559"
+      },
+      {
+        "archive_path": "ukr-ron.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "fin-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/fin-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "01065cea1b113c111d40906c8d5b1e44504a70c0dcfeb6c6883843f36bf3085c",
+    "archive_size": 19146605,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Finnish-Ukrainian",
+      "shortName": "fin-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "Finnish",
+      "trg": "Ukrainian",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "01065cea1b113c111d40906c8d5b1e44504a70c0dcfeb6c6883843f36bf3085c",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/fin-ukr.transformer-tiny11.tar.gz",
+      "name": "Finnish-Ukrainian",
+      "code": "fin-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "fin-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "fin-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 828362,
+        "regular_file": true
+      },
+      {
+        "name": "fin-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 300,
+        "regular_file": true
+      },
+      {
+        "name": "fin-ukr.transformer-tiny11/model_info.json",
+        "size": 210,
+        "regular_file": true
+      },
+      {
+        "name": "fin-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "fin-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "fin-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 987221,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "fin-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "a25e5eb9456e15c53c3f5f6aecd9940ad9d5c59ed5ca49d7ae118eb31d6c71c2"
+      },
+      {
+        "archive_path": "fin-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "hun-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/hun-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "c59609c4e4f6cadf745fdb590d67b879dda2e8e92114c5c3f8579c183befeca6",
+    "archive_size": 19213911,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Hungarian-Ukrainian",
+      "shortName": "hun-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "Hungarian",
+      "trg": "Ukrainian",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "c59609c4e4f6cadf745fdb590d67b879dda2e8e92114c5c3f8579c183befeca6",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/hun-ukr.transformer-tiny11.tar.gz",
+      "name": "Hungarian-Ukrainian",
+      "code": "hun-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "hun-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "hun-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 835575,
+        "regular_file": true
+      },
+      {
+        "name": "hun-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 305,
+        "regular_file": true
+      },
+      {
+        "name": "hun-ukr.transformer-tiny11/model_info.json",
+        "size": 214,
+        "regular_file": true
+      },
+      {
+        "name": "hun-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "hun-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "hun-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 958692,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "hun-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "e9128131fcfdb94191880999f4fa6e510f15ef8fc18385810704f652197bd520"
+      },
+      {
+        "archive_path": "hun-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ron-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ron-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "7873350c9beb76a83154779243c0c05f9b16643b9a35c155032dc6437246f56d",
+    "archive_size": 19455450,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Romanian-Ukrainian",
+      "shortName": "ron-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "Romanian",
+      "trg": "Ukrainian",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "7873350c9beb76a83154779243c0c05f9b16643b9a35c155032dc6437246f56d",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ron-ukr.transformer-tiny11.tar.gz",
+      "name": "Romanian-Ukrainian",
+      "code": "ron-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "ron-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ron-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 816186,
+        "regular_file": true
+      },
+      {
+        "name": "ron-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 304,
+        "regular_file": true
+      },
+      {
+        "name": "ron-ukr.transformer-tiny11/model_info.json",
+        "size": 212,
+        "regular_file": true
+      },
+      {
+        "name": "ron-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ron-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ron-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 954430,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ron-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "d5a225900198957914262fa436816d518ff5910694be262ef74fed4f1fc5065e"
+      },
+      {
+        "archive_path": "ron-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "swe-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "25b9df0a973c97171e291c4eaabc307189c3758f0a08f6db663cb0be093b8218",
+    "archive_size": 19271218,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Swedish-Ukrainian",
+      "shortName": "swe-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "Swedish",
+      "trg": "Ukrainian",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "25b9df0a973c97171e291c4eaabc307189c3758f0a08f6db663cb0be093b8218",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/swe-ukr.transformer-tiny11.tar.gz",
+      "name": "Swedish-Ukrainian",
+      "code": "swe-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "swe-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "swe-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 806338,
+        "regular_file": true
+      },
+      {
+        "name": "swe-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 303,
+        "regular_file": true
+      },
+      {
+        "name": "swe-ukr.transformer-tiny11/model_info.json",
+        "size": 210,
+        "regular_file": true
+      },
+      {
+        "name": "swe-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "swe-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "swe-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 958316,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "swe-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "eba8b3104f6ea5510603617ff8064d77f60aecf7f0e0a9c055215854a803f5b4"
+      },
+      {
+        "archive_path": "swe-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-deu-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-deu.transformer-tiny11.tar.gz",
+    "archive_sha256": "73519bfb6b0ee908e1a04f6a98aa70f9908c4b7266f9ce423408f26892466c25",
+    "archive_size": 19421765,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-German",
+      "shortName": "ukr-deu-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "German",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "73519bfb6b0ee908e1a04f6a98aa70f9908c4b7266f9ce423408f26892466c25",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-deu.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-German",
+      "code": "ukr-deu-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-deu.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-deu.transformer-tiny11/vocab.src.spm",
+        "size": 1009571,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-deu.transformer-tiny11/catalog-entry.yml",
+        "size": 295,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-deu.transformer-tiny11/model_info.json",
+        "size": 208,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-deu.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-deu.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-deu.transformer-tiny11/vocab.trg.spm",
+        "size": 825523,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-deu.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "075d4a546220ea53611d987f93f367a1baa1b33f5884232ec4796e17eef94da8"
+      },
+      {
+        "archive_path": "ukr-deu.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "lit-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/lit-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "c0531d346ad1257ca9a518dd47960aa07d3153b98e0b74ae10adf827748e8c43",
+    "archive_size": 19706030,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Lithuanian-Ukrainian",
+      "shortName": "lit-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "Lithuanian",
+      "trg": "Ukrainian",
+      "srcTags": {
+        "lit": "Lithuanian"
+      },
+      "trgTag": "ukr",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "c0531d346ad1257ca9a518dd47960aa07d3153b98e0b74ae10adf827748e8c43",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/lit-ukr.transformer-tiny11.tar.gz",
+      "name": "Lithuanian-Ukrainian",
+      "code": "lit-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "lit-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "lit-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 831396,
+        "regular_file": true
+      },
+      {
+        "name": "lit-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 306,
+        "regular_file": true
+      },
+      {
+        "name": "lit-ukr.transformer-tiny11/model_info.json",
+        "size": 319,
+        "regular_file": true
+      },
+      {
+        "name": "lit-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "lit-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "lit-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 992984,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "lit-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "c4a6d208a9d134ec7213bb5346fb31ad095af9a3a21060854e2a2b4c2b1b93fe"
+      },
+      {
+        "archive_path": "lit-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-lit-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-lit.transformer-tiny11.tar.gz",
+    "archive_sha256": "fd8d07e4436fd74cca4655112a621cfbc15f50969461f0579df6239495029c9e",
+    "archive_size": 19884625,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Lithuanian",
+      "shortName": "ukr-lit-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Lithuanian",
+      "srcTags": {
+        "ukr": "Ukrainian"
+      },
+      "trgTag": "lit",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "fd8d07e4436fd74cca4655112a621cfbc15f50969461f0579df6239495029c9e",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-lit.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Lithuanian",
+      "code": "ukr-lit-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-lit.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-lit.transformer-tiny11/vocab.src.spm",
+        "size": 989774,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-lit.transformer-tiny11/catalog-entry.yml",
+        "size": 306,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-lit.transformer-tiny11/model_info.json",
+        "size": 318,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-lit.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-lit.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-lit.transformer-tiny11/vocab.trg.spm",
+        "size": 823373,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-lit.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "2f7056b47c1a5dd52b64ba9819fbc3f84644503f8ab20635654d7935f2b2928f"
+      },
+      {
+        "archive_path": "ukr-lit.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "pol-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/pol-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "30caec933240aa5ecbc108d41050adb2a99280ac2980f20eb527f9cf640d7b25",
+    "archive_size": 19892028,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Polish-Ukrainian",
+      "shortName": "pol-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "Polish",
+      "trg": "Ukrainian",
+      "srcTags": {
+        "pol": "Polish"
+      },
+      "trgTag": "ukr",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "30caec933240aa5ecbc108d41050adb2a99280ac2980f20eb527f9cf640d7b25",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/pol-ukr.transformer-tiny11.tar.gz",
+      "name": "Polish-Ukrainian",
+      "code": "pol-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "pol-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "pol-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 827907,
+        "regular_file": true
+      },
+      {
+        "name": "pol-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 302,
+        "regular_file": true
+      },
+      {
+        "name": "pol-ukr.transformer-tiny11/model_info.json",
+        "size": 280,
+        "regular_file": true
+      },
+      {
+        "name": "pol-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "pol-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "pol-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 988877,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "pol-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "c318a3d89aca819b00fc9a54cc4c456422abc31bea41360a1fe621b619353b79"
+      },
+      {
+        "archive_path": "pol-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-pol-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-pol.transformer-tiny11.tar.gz",
+    "archive_sha256": "09776d577fabf2070553a354911bb784fb4ba0547b9b389a3826ef9268bfd2ba",
+    "archive_size": 19522374,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Polish",
+      "shortName": "ukr-pol-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Polish",
+      "srcTags": {
+        "ukr": "Ukrainian"
+      },
+      "trgTag": "pol",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "09776d577fabf2070553a354911bb784fb4ba0547b9b389a3826ef9268bfd2ba",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-pol.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Polish",
+      "code": "ukr-pol-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-pol.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-pol.transformer-tiny11/vocab.src.spm",
+        "size": 988877,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-pol.transformer-tiny11/catalog-entry.yml",
+        "size": 302,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-pol.transformer-tiny11/model_info.json",
+        "size": 283,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-pol.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-pol.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-pol.transformer-tiny11/vocab.trg.spm",
+        "size": 827907,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-pol.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "ec4a5f9a8110c4fb4d1230fbbb6dfd5678c14f500e2d97a3fb57a857dbb2a3e0"
+      },
+      {
+        "archive_path": "ukr-pol.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "fra-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/fra-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "df541b5de91d875ec7d944b9d04a0b776e7070053ade5dbfc4a840957af673d0",
+    "archive_size": 25073226,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "French-Ukrainian",
+      "shortName": "fra-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "French",
+      "trg": "Ukrainian",
+      "srcTags": {
+        "fra": "French"
+      },
+      "trgTag": "ukr",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "df541b5de91d875ec7d944b9d04a0b776e7070053ade5dbfc4a840957af673d0",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/fra-ukr.transformer-tiny11.tar.gz",
+      "name": "French-Ukrainian",
+      "code": "fra-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "fra-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "fra-ukr.transformer-tiny11/lex.s2t.bin",
+        "size": 8091964,
+        "regular_file": true
+      },
+      {
+        "name": "fra-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 812001,
+        "regular_file": true
+      },
+      {
+        "name": "fra-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 302,
+        "regular_file": true
+      },
+      {
+        "name": "fra-ukr.transformer-tiny11/model_info.json",
+        "size": 280,
+        "regular_file": true
+      },
+      {
+        "name": "fra-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "fra-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 310,
+        "regular_file": true
+      },
+      {
+        "name": "fra-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 1025264,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "fra-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "816f088cbfa08c03009f12e74a559c6c48bdc240ba2ec303e7c0bc23325cc8c7"
+      },
+      {
+        "archive_path": "fra-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-fra-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-fra.transformer-tiny11.tar.gz",
+    "archive_sha256": "7dd4e8a8eefcfb58d5a664a3afeea0390404defcd4cda3cbe516bee874370318",
+    "archive_size": 25688587,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-French",
+      "shortName": "ukr-fra-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "French",
+      "srcTags": {
+        "ukr": "Ukrainian"
+      },
+      "trgTag": "fra",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "7dd4e8a8eefcfb58d5a664a3afeea0390404defcd4cda3cbe516bee874370318",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-fra.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-French",
+      "code": "ukr-fra-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-fra.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-fra.transformer-tiny11/lex.s2t.bin",
+        "size": 7969172,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fra.transformer-tiny11/vocab.src.spm",
+        "size": 993824,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fra.transformer-tiny11/catalog-entry.yml",
+        "size": 302,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fra.transformer-tiny11/model_info.json",
+        "size": 283,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fra.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fra.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 310,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-fra.transformer-tiny11/vocab.trg.spm",
+        "size": 826122,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-fra.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "7771f6498ec6a28853fa59d51daa41c16a40dcb947d69ee88a6c4278e4f2a657"
+      },
+      {
+        "archive_path": "ukr-fra.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-spa-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-spa.transformer-tiny11.tar.gz",
+    "archive_sha256": "2390731dfb339b155da24ab62f41d00b9e13b4ad802d84ed61cca10c12ec2b11",
+    "archive_size": 25201517,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-Spanish",
+      "shortName": "ukr-spa-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "Spanish",
+      "srcTags": {
+        "ukr": "Ukrainian"
+      },
+      "trgTag": "spa",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "2390731dfb339b155da24ab62f41d00b9e13b4ad802d84ed61cca10c12ec2b11",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-spa.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-Spanish",
+      "code": "ukr-spa-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-spa.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-spa.transformer-tiny11/lex.s2t.bin",
+        "size": 8184580,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-spa.transformer-tiny11/vocab.src.spm",
+        "size": 997611,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-spa.transformer-tiny11/catalog-entry.yml",
+        "size": 303,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-spa.transformer-tiny11/model_info.json",
+        "size": 285,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-spa.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-spa.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 310,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-spa.transformer-tiny11/vocab.trg.spm",
+        "size": 831153,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-spa.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "4d17b26cd8fc6fb8d04930af539ff180611d536a3aa75e6688b53805a6f96d0d"
+      },
+      {
+        "archive_path": "ukr-spa.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ces+slk-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ces+slk-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "529972e4005431a7accab58bfd7f6fbed68218685ead72815afff0bdea0c96db",
+    "archive_size": 20235690,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Czech/Slovak-Ukrainian",
+      "shortName": "ces+slk-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "Czech/Slovak",
+      "trg": "Ukrainian",
+      "srcTags": {
+        "ces": "Czech",
+        "slk": "Slovak"
+      },
+      "trgTag": "ukr",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "529972e4005431a7accab58bfd7f6fbed68218685ead72815afff0bdea0c96db",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ces+slk-ukr.transformer-tiny11.tar.gz",
+      "name": "Czech/Slovak-Ukrainian",
+      "code": "ces+slk-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "ces+slk-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ces+slk-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 819732,
+        "regular_file": true
+      },
+      {
+        "name": "ces+slk-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 311,
+        "regular_file": true
+      },
+      {
+        "name": "ces+slk-ukr.transformer-tiny11/model_info.json",
+        "size": 291,
+        "regular_file": true
+      },
+      {
+        "name": "ces+slk-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 27699117,
+        "regular_file": true
+      },
+      {
+        "name": "ces+slk-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "ces+slk-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 962277,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ces+slk-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "33c1ede617fb078f2de86db35be86a14d03e3b339861b8170501a1204b342a32"
+      },
+      {
+        "archive_path": "ces+slk-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "gmq-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/gmq-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "6409239c1efe7a69c8d1b7fec8c0eeaee246faed85e4ddfc1ecdac0aa9ea025c",
+    "archive_size": 18859270,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "North Germanic languages-Ukrainian",
+      "shortName": "gmq-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "North",
+      "trg": "Ukrainian",
+      "srcTags": {
+        "dan": "Danish",
+        "nor": "Norwegian",
+        "swe": "Swedish"
+      },
+      "trgTag": "ukr",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "6409239c1efe7a69c8d1b7fec8c0eeaee246faed85e4ddfc1ecdac0aa9ea025c",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/gmq-ukr.transformer-tiny11.tar.gz",
+      "name": "North Germanic languages-Ukrainian",
+      "code": "gmq-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "gmq-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "gmq-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 801770,
+        "regular_file": true
+      },
+      {
+        "name": "gmq-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 320,
+        "regular_file": true
+      },
+      {
+        "name": "gmq-ukr.transformer-tiny11/model_info.json",
+        "size": 296,
+        "regular_file": true
+      },
+      {
+        "name": "gmq-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 27699117,
+        "regular_file": true
+      },
+      {
+        "name": "gmq-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 269,
+        "regular_file": true
+      },
+      {
+        "name": "gmq-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 956087,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "gmq-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "081f3cb2c2d229ae9337b0c27b15300731d5c264b4c90f048bdab88f7dd333aa"
+      },
+      {
+        "archive_path": "gmq-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "spa-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/spa-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "22d4103cd33c3be72ac4f2af0ef157c8c06e67928b62886f12de5c46f5869797",
+    "archive_size": 25553876,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Spanish-Ukrainian",
+      "shortName": "spa-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "Spanish",
+      "trg": "Ukrainian",
+      "srcTags": {
+        "spa": "Spanish"
+      },
+      "trgTag": "ukr",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "22d4103cd33c3be72ac4f2af0ef157c8c06e67928b62886f12de5c46f5869797",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/spa-ukr.transformer-tiny11.tar.gz",
+      "name": "Spanish-Ukrainian",
+      "code": "spa-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "spa-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "spa-ukr.transformer-tiny11/lex.s2t.bin",
+        "size": 8546356,
+        "regular_file": true
+      },
+      {
+        "name": "spa-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 818013,
+        "regular_file": true
+      },
+      {
+        "name": "spa-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 303,
+        "regular_file": true
+      },
+      {
+        "name": "spa-ukr.transformer-tiny11/model_info.json",
+        "size": 283,
+        "regular_file": true
+      },
+      {
+        "name": "spa-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "spa-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 310,
+        "regular_file": true
+      },
+      {
+        "name": "spa-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 1030245,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "spa-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "ffdee2a2879a2a6ad083df9660af2e621f01291e4a6f70f7eba13c1eccd393e3"
+      },
+      {
+        "archive_path": "spa-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "ukr-eng-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-eng.transformer-tiny11.tar.gz",
+    "archive_sha256": "7074ca484a8bec5c49556a9c2ea5ed30301d74f7b97d1334f19041dbffcf61f9",
+    "archive_size": 24744087,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Ukrainian-English",
+      "shortName": "ukr-eng-tiny",
+      "type": "transformer-tiny11",
+      "src": "Ukrainian",
+      "trg": "English",
+      "srcTags": {
+        "ukr": "Ukrainian"
+      },
+      "trgTag": "eng",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "7074ca484a8bec5c49556a9c2ea5ed30301d74f7b97d1334f19041dbffcf61f9",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-eng.transformer-tiny11.tar.gz",
+      "name": "Ukrainian-English",
+      "code": "ukr-eng-tiny"
+    },
+    "files": [
+      {
+        "name": "ukr-eng.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ukr-eng.transformer-tiny11/lex.s2t.bin",
+        "size": 9761460,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-eng.transformer-tiny11/vocab.src.spm",
+        "size": 984214,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-eng.transformer-tiny11/catalog-entry.yml",
+        "size": 303,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-eng.transformer-tiny11/model_info.json",
+        "size": 285,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-eng.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-eng.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 310,
+        "regular_file": true
+      },
+      {
+        "name": "ukr-eng.transformer-tiny11/vocab.trg.spm",
+        "size": 803064,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ukr-eng.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "85404e9d38fa42b25b3442acff96b9ef14b2bde33ae89473146150fc552c0281"
+      },
+      {
+        "archive_path": "ukr-eng.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "deu-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/deu-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "a096aa2fb586427f901fd319438a512c3938b93bd189cde5fa27479ee1cb24cc",
+    "archive_size": 25389949,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "German-Ukrainian",
+      "shortName": "deu-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "German",
+      "trg": "Ukrainian",
+      "srcTags": {
+        "deu": "German"
+      },
+      "trgTag": "ukr",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "a096aa2fb586427f901fd319438a512c3938b93bd189cde5fa27479ee1cb24cc",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/deu-ukr.transformer-tiny11.tar.gz",
+      "name": "German-Ukrainian",
+      "code": "deu-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "deu-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "deu-ukr.transformer-tiny11/lex.s2t.bin",
+        "size": 11578396,
+        "regular_file": true
+      },
+      {
+        "name": "deu-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 811087,
+        "regular_file": true
+      },
+      {
+        "name": "deu-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 309,
+        "regular_file": true
+      },
+      {
+        "name": "deu-ukr.transformer-tiny11/model_info.json",
+        "size": 280,
+        "regular_file": true
+      },
+      {
+        "name": "deu-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "deu-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 310,
+        "regular_file": true
+      },
+      {
+        "name": "deu-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 969167,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "deu-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "be64eb9fa1cec8cbc58476a1f94a2be473017c7329e0deb33f69ced16cc72265"
+      },
+      {
+        "archive_path": "deu-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+      }
+    ]
+  },
+  {
+    "provider": "opus-mt",
+    "name": "eng-ukr-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-ukr.transformer-tiny11.tar.gz",
+    "archive_sha256": "66d085c5768b740acb55d95608983b1beccd62b0ca17ef3788b36841f95de64a",
+    "archive_size": 24761111,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "English-Ukrainian",
+      "shortName": "eng-ukr-tiny",
+      "type": "transformer-tiny11",
+      "src": "English",
+      "trg": "Ukrainian",
+      "srcTags": {
+        "eng": "English"
+      },
+      "trgTag": "ukr",
+      "version": 2022.03,
+      "API": 1.0,
+      "checksum": "66d085c5768b740acb55d95608983b1beccd62b0ca17ef3788b36841f95de64a",
+      "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-ukr.transformer-tiny11.tar.gz",
+      "name": "English-Ukrainian",
+      "code": "eng-ukr-tiny"
+    },
+    "files": [
+      {
+        "name": "eng-ukr.transformer-tiny11",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "eng-ukr.transformer-tiny11/lex.s2t.bin",
+        "size": 10294724,
+        "regular_file": true
+      },
+      {
+        "name": "eng-ukr.transformer-tiny11/vocab.src.spm",
+        "size": 789110,
+        "regular_file": true
+      },
+      {
+        "name": "eng-ukr.transformer-tiny11/catalog-entry.yml",
+        "size": 303,
+        "regular_file": true
+      },
+      {
+        "name": "eng-ukr.transformer-tiny11/model_info.json",
+        "size": 283,
+        "regular_file": true
+      },
+      {
+        "name": "eng-ukr.transformer-tiny11/model.intgemm8.bin",
+        "size": 25315747,
+        "regular_file": true
+      },
+      {
+        "name": "eng-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "size": 310,
+        "regular_file": true
+      },
+      {
+        "name": "eng-ukr.transformer-tiny11/vocab.trg.spm",
+        "size": 1003426,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "eng-ukr.transformer-tiny11/catalog-entry.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "13ee9b998c726e8c0591b4dfe015e235f8ca5169a583165df1e18209bdfc1ca3"
+      },
+      {
+        "archive_path": "eng-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "af-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/afr-eng.tar.gz",
+    "archive_sha256": "725fd250fa6ac765e9acb5a8a5ec0df91b9a97bae21786249895fd6d7569d8a6",
+    "archive_size": 16280297,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Afrikaans-English tiny",
+      "shortName": "af-en-tiny",
+      "type": "tiny",
+      "src": "Afrikaans",
+      "trg": "English",
+      "srcTags": {
+        "af": "Afrikaans"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "725fd250fa6ac765e9acb5a8a5ec0df91b9a97bae21786249895fd6d7569d8a6",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/afr-eng.tar.gz",
+      "name": "Afrikaans-English tiny",
+      "code": "af-en-tiny"
+    },
+    "files": [
+      {
+        "name": "afr-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "afr-eng/vocab.hplt.spm",
+        "size": 814816,
+        "regular_file": true
+      },
+      {
+        "name": "afr-eng/lex.50.50.hplt.s2t.bin",
+        "size": 3645100,
+        "regular_file": true
+      },
+      {
+        "name": "afr-eng/model_info.json",
+        "size": 267,
+        "regular_file": true
+      },
+      {
+        "name": "afr-eng/model.hplt.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      },
+      {
+        "name": "afr-eng/config.intgemm8bitalpha.yml",
+        "size": 330,
+        "regular_file": true
+      },
+      {
+        "name": "afr-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "afr-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "32def341a8724f2370fa09f8dd6b942d8312e892c53289f3a4638e13dc6f4c3a"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "ar-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/ara-eng.tar.gz",
+    "archive_sha256": "cb4933a07645f5c51ca226e1682f4fd6e4635b537bceb4f37d4eb2fd5afb4285",
+    "archive_size": 155598368,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Arabic-English tiny",
+      "shortName": "ar-en-tiny",
+      "type": "tiny",
+      "src": "Arabic",
+      "trg": "English",
+      "srcTags": {
+        "ar": "Arabic"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "cb4933a07645f5c51ca226e1682f4fd6e4635b537bceb4f37d4eb2fd5afb4285",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/ara-eng.tar.gz",
+      "name": "Arabic-English tiny",
+      "code": "ar-en-tiny"
+    },
+    "files": [
+      {
+        "name": "ara-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "ara-eng/model.npz.best-chrf.npz",
+        "size": 67529962,
+        "regular_file": true
+      },
+      {
+        "name": "ara-eng/model_info.json",
+        "size": 258,
+        "regular_file": true
+      },
+      {
+        "name": "ara-eng/model.npz.best-chrf.npz.alphas.bin",
+        "size": 17012994,
+        "regular_file": true
+      },
+      {
+        "name": "ara-eng/model.ar-en.spm",
+        "size": 891944,
+        "regular_file": true
+      },
+      {
+        "name": "ara-eng/model.npz.best-chrf.npz.alphas.npz",
+        "size": 67555306,
+        "regular_file": true
+      },
+      {
+        "name": "ara-eng/config.intgemm8bitalpha.yml",
+        "size": 330,
+        "regular_file": true
+      },
+      {
+        "name": "ara-eng/lex.s2t.50.bin",
+        "size": 3613784,
+        "regular_file": true
+      },
+      {
+        "name": "ara-eng/lex.s2t.200.bin",
+        "size": 5981064,
+        "regular_file": true
+      },
+      {
+        "name": "ara-eng/lex.s2t.gz",
+        "size": 12047671,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "ara-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "90ba95b48dc7ceed878141130e3d601ed830f2dd085c98b6be661a364652b3cb"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "bat-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/bat-eng.tar.gz",
+    "archive_sha256": "222282fa577ee2f9261e4c00baea150943a091c0bd4aa0637370325adebcb7e0",
+    "archive_size": 15764983,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Baltic-English tiny",
+      "shortName": "bat-en-tiny",
+      "type": "tiny",
+      "src": [
+        "Latvian",
+        "Lithuanian"
+      ],
+      "trg": "English",
+      "srcTags": {
+        "lv": "Latvian",
+        "lt": "Lithuanian"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "222282fa577ee2f9261e4c00baea150943a091c0bd4aa0637370325adebcb7e0",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/bat-eng.tar.gz",
+      "name": "Baltic-English tiny",
+      "code": "bat-en-tiny"
+    },
+    "files": [
+      {
+        "name": "bat-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "bat-eng/vocab.hplt.bat-eng.spm",
+        "size": 822710,
+        "regular_file": true
+      },
+      {
+        "name": "bat-eng/lex.50.50.hplt.bat-eng.s2t.bin",
+        "size": 5135228,
+        "regular_file": true
+      },
+      {
+        "name": "bat-eng/model_info.json",
+        "size": 294,
+        "regular_file": true
+      },
+      {
+        "name": "bat-eng/config.intgemm8bitalpha.yml",
+        "size": 364,
+        "regular_file": true
+      },
+      {
+        "name": "bat-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      },
+      {
+        "name": "bat-eng/model.hplt.bat-eng.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "bat-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "3f54b967b7340c64626fa7cd9bd8560f02bad17680809c657213e332950b37c4"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "ca-en-tiny",
+    "approved": false,
+    "error": ""
+  },
+  {
+    "provider": "hplt",
+    "name": "dra-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/dra-eng.tar.gz",
+    "archive_sha256": "2e4f58b11ec11aec787e00ff4f0c303f6594c66a531597561625e90f94c4ec08",
+    "archive_size": 16174848,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Dradivian-English tiny",
+      "shortName": "dra-en-tiny",
+      "type": "tiny",
+      "src": [
+        "Kannada",
+        "Malayalam",
+        "Tamil",
+        "Telugu"
+      ],
+      "trg": "English",
+      "srcTags": {
+        "kn": "Kannada",
+        "ml": "Malayalam",
+        "ta": "Tamil",
+        "te": "Telugu"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "2e4f58b11ec11aec787e00ff4f0c303f6594c66a531597561625e90f94c4ec08",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/dra-eng.tar.gz",
+      "name": "Dradivian-English tiny",
+      "code": "dra-en-tiny"
+    },
+    "files": [
+      {
+        "name": "dra-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "dra-eng/vocab.hplt.spm",
+        "size": 1052150,
+        "regular_file": true
+      },
+      {
+        "name": "dra-eng/lex.50.50.hplt.s2t.bin",
+        "size": 5649144,
+        "regular_file": true
+      },
+      {
+        "name": "dra-eng/model_info.json",
+        "size": 341,
+        "regular_file": true
+      },
+      {
+        "name": "dra-eng/model.hplt.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      },
+      {
+        "name": "dra-eng/config.intgemm8bitalpha.yml",
+        "size": 332,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "dra-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "942bf8a55637c440005f953343d964308ccef4ac32c6f65e6747352de73efd75"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "eu-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/eus-eng.tar.gz",
+    "archive_sha256": "067e269267c14cf31960eeb26f0a8564035f6d89a22908f6bc4aa2aeef7f38df",
+    "archive_size": 16287219,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Basque-English tiny",
+      "shortName": "eu-en-tiny",
+      "type": "tiny",
+      "src": "Basque",
+      "trg": "English",
+      "srcTags": {
+        "eu": "Basque"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "067e269267c14cf31960eeb26f0a8564035f6d89a22908f6bc4aa2aeef7f38df",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/eus-eng.tar.gz",
+      "name": "Basque-English tiny",
+      "code": "eu-en-tiny"
+    },
+    "files": [
+      {
+        "name": "eus-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "eus-eng/lex.50.50.euen.s2t.bin",
+        "size": 3347756,
+        "regular_file": true
+      },
+      {
+        "name": "eus-eng/vocab.euen.spm",
+        "size": 811662,
+        "regular_file": true
+      },
+      {
+        "name": "eus-eng/model_info.json",
+        "size": 258,
+        "regular_file": true
+      },
+      {
+        "name": "eus-eng/model.euen.intgemm.alphas.bin",
+        "size": 17140899,
+        "regular_file": true
+      },
+      {
+        "name": "eus-eng/config.intgemm8bitalpha.yml",
+        "size": 326,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "eus-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "461a06018c13b32ccadef8d6cb33c85771f633b564a980d5417ce6086749dd55"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "gl-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/glg-eng.tar.gz",
+    "archive_sha256": "62eca536358a91e508e354dd5500c8d7285faf82ff195f8ac5514e50122052a6",
+    "archive_size": 15487511,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Galician-English tiny",
+      "shortName": "gl-en-tiny",
+      "type": "tiny",
+      "src": "Galician",
+      "trg": "English",
+      "srcTags": {
+        "gl": "Arabic"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "62eca536358a91e508e354dd5500c8d7285faf82ff195f8ac5514e50122052a6",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/glg-eng.tar.gz",
+      "name": "Galician-English tiny",
+      "code": "gl-en-tiny"
+    },
+    "files": [
+      {
+        "name": "glg-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "glg-eng/model.glen.intgemm.alphas.bin",
+        "size": 17012898,
+        "regular_file": true
+      },
+      {
+        "name": "glg-eng/vocab.glen.spm",
+        "size": 810993,
+        "regular_file": true
+      },
+      {
+        "name": "glg-eng/lex.50.50.glen.s2t.bin",
+        "size": 2796048,
+        "regular_file": true
+      },
+      {
+        "name": "glg-eng/model_info.json",
+        "size": 262,
+        "regular_file": true
+      },
+      {
+        "name": "glg-eng/config.intgemm8bitalpha.yml",
+        "size": 330,
+        "regular_file": true
+      },
+      {
+        "name": "glg-eng/run.sh",
+        "size": 250,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "glg-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "20ae5c3007b3000d618fb29cc57df900f8a277139ca6ad2655b2b23eda4dba64"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "he-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/heb-eng.tar.gz",
+    "archive_sha256": "eea9250f547c5299491fc8970dfdef8348a5709a29032b895b0a39c430ee4edf",
+    "archive_size": 15860411,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Hebrew-English tiny",
+      "shortName": "he-en-tiny",
+      "type": "tiny",
+      "src": "Hebrew",
+      "trg": "English",
+      "srcTags": {
+        "he": "Hebrew"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "eea9250f547c5299491fc8970dfdef8348a5709a29032b895b0a39c430ee4edf",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/heb-eng.tar.gz",
+      "name": "Hebrew-English tiny",
+      "code": "he-en-tiny"
+    },
+    "files": [
+      {
+        "name": "heb-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "heb-eng/model.hplt.heb-eng.intgemm.alphas.bin",
+        "size": 17140995,
+        "regular_file": true
+      },
+      {
+        "name": "heb-eng/vocab.hplt.heb-eng.spm",
+        "size": 851983,
+        "regular_file": true
+      },
+      {
+        "name": "heb-eng/model_info.json",
+        "size": 258,
+        "regular_file": true
+      },
+      {
+        "name": "heb-eng/config.intgemm8bitalpha.yml",
+        "size": 359,
+        "regular_file": true
+      },
+      {
+        "name": "heb-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      },
+      {
+        "name": "heb-eng/lex.50.50.hplt.heb-eng.s2t.bin",
+        "size": 4044860,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "heb-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "52116291411af32140c7fee9aaa62fbb6fe932ab69eae6d6ed004befa68e2f71"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "hi-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/hin-eng.tar.gz",
+    "archive_sha256": "badd119d3360e332706b91faeba7fc2e22054420f99a1418848dd299719d0cea",
+    "archive_size": 143250499,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Hindi-English tiny",
+      "shortName": "hi-en-tiny",
+      "type": "tiny",
+      "src": "Hindi",
+      "trg": "English",
+      "srcTags": {
+        "hi": "Hindi"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "badd119d3360e332706b91faeba7fc2e22054420f99a1418848dd299719d0cea",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/hin-eng.tar.gz",
+      "name": "Hindi-English tiny",
+      "code": "hi-en-tiny"
+    },
+    "files": [
+      {
+        "name": "hin-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "hin-eng/model.npz.best-chrf.npz",
+        "size": 67529962,
+        "regular_file": true
+      },
+      {
+        "name": "hin-eng/model.hi-en.spm",
+        "size": 943498,
+        "regular_file": true
+      },
+      {
+        "name": "hin-eng/model_info.json",
+        "size": 255,
+        "regular_file": true
+      },
+      {
+        "name": "hin-eng/model.npz.best-chrf.npz.alphas.bin",
+        "size": 17012994,
+        "regular_file": true
+      },
+      {
+        "name": "hin-eng/model.npz.best-chrf.npz.alphas.npz",
+        "size": 67555306,
+        "regular_file": true
+      },
+      {
+        "name": "hin-eng/config.intgemm8bitalpha.yml",
+        "size": 329,
+        "regular_file": true
+      },
+      {
+        "name": "hin-eng/lex.s2t.50.bin",
+        "size": 2943408,
+        "regular_file": true
+      },
+      {
+        "name": "hin-eng/lex.s2t.200.bin",
+        "size": 5296184,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "hin-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "4181bad7d21448c0056c210aae3ee2b018bf5f0bd366998a1ffa6cede4c318a8"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "inc-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/inc-eng.tar.gz",
+    "archive_sha256": "1784284fe6ca1912eefbfedf815b7d5a29ecea6ba9e41f92d339a9cb71ae4bc7",
+    "archive_size": 16113997,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Indic-English tiny",
+      "shortName": "inc-en-tiny",
+      "type": "tiny",
+      "src": [
+        "Bengali",
+        "Gujarati",
+        "Hindi",
+        "Marathi",
+        "Nepali",
+        "Urdu"
+      ],
+      "trg": "English",
+      "srcTags": {
+        "bn": "Bengali",
+        "gu": "Gujarati",
+        "hi": "Hindi",
+        "mr": "Marathi",
+        "ne": "Nepali",
+        "ur": "Urdu"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "1784284fe6ca1912eefbfedf815b7d5a29ecea6ba9e41f92d339a9cb71ae4bc7",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/inc-eng.tar.gz",
+      "name": "Indic-English tiny",
+      "code": "inc-en-tiny"
+    },
+    "files": [
+      {
+        "name": "inc-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "inc-eng/vocab.hplt.spm",
+        "size": 948730,
+        "regular_file": true
+      },
+      {
+        "name": "inc-eng/lex.50.50.hplt.s2t.bin",
+        "size": 5493352,
+        "regular_file": true
+      },
+      {
+        "name": "inc-eng/model_info.json",
+        "size": 380,
+        "regular_file": true
+      },
+      {
+        "name": "inc-eng/model.hplt.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      },
+      {
+        "name": "inc-eng/config.intgemm8bitalpha.yml",
+        "size": 330,
+        "regular_file": true
+      },
+      {
+        "name": "inc-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "inc-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "32def341a8724f2370fa09f8dd6b942d8312e892c53289f3a4638e13dc6f4c3a"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "ja-en-tiny",
+    "approved": false,
+    "error": "Command '['curl', '-fsSL', '--retry', '3', '--proto', '=https', '--proto-redir', '=https', '--connect-timeout', '20', '--max-time', '600', '--max-filesize', '536870912', '--resolve', 'object.pouta.csc.fi:443:86.50.254.19', 'https://object.pouta.csc.fi/HPLT-bitextor-models/jpn-eng.tar.gz', '-o', '/home/mike/sailfish-dev/harbour-across/.build/translation-archive-audit/33641318b90993bbe340c32aa0663ea7df313e7c43389da8c72685774390d4a5.tar.part']' died with <Signals.SIGTERM: 15>."
+  },
+  {
+    "provider": "hplt",
+    "name": "ko-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/kor-eng.tar.gz",
+    "archive_sha256": "75016f2753f169f8757cc117a0a7bd1244a5a111e2ac654be63ebddb74d38a8b",
+    "archive_size": 16101673,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Korean-English tiny",
+      "shortName": "ko-en-tiny",
+      "type": "tiny",
+      "src": "Korean",
+      "trg": "English",
+      "srcTags": {
+        "ko": "Korean"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "75016f2753f169f8757cc117a0a7bd1244a5a111e2ac654be63ebddb74d38a8b",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/kor-eng.tar.gz",
+      "name": "Korean-English tiny",
+      "code": "ko-en-tiny"
+    },
+    "files": [
+      {
+        "name": "kor-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "kor-eng/lex.50.50.hplt.kor-eng.s2t.bin",
+        "size": 3571152,
+        "regular_file": true
+      },
+      {
+        "name": "kor-eng/vocab.hplt.kor-eng.spm",
+        "size": 819766,
+        "regular_file": true
+      },
+      {
+        "name": "kor-eng/model_info.json",
+        "size": 258,
+        "regular_file": true
+      },
+      {
+        "name": "kor-eng/config.intgemm8bitalpha.yml",
+        "size": 362,
+        "regular_file": true
+      },
+      {
+        "name": "kor-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      },
+      {
+        "name": "kor-eng/model.hplt.kor-eng.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "kor-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "1a6892234b757e55ddc67cdd532cd10450893d812d2c802027f9759e3d8a655b"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "si-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/sin-eng.tar.gz",
+    "archive_sha256": "55531e756c608c891d1ae8d7b3ee1a06af27bc0723e0d356b3e21cea508971bb",
+    "archive_size": 16773629,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Sinhala-English tiny",
+      "shortName": "si-en-tiny",
+      "type": "tiny",
+      "src": "Sinhala",
+      "trg": "English",
+      "srcTags": {
+        "si": "Sinhala"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "55531e756c608c891d1ae8d7b3ee1a06af27bc0723e0d356b3e21cea508971bb",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/sin-eng.tar.gz",
+      "name": "Sinhala-English tiny",
+      "code": "si-en-tiny"
+    },
+    "files": [
+      {
+        "name": "sin-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "sin-eng/vocab.hplt.spm",
+        "size": 997560,
+        "regular_file": true
+      },
+      {
+        "name": "sin-eng/lex.50.50.hplt.s2t.bin",
+        "size": 4449868,
+        "regular_file": true
+      },
+      {
+        "name": "sin-eng/model_info.json",
+        "size": 261,
+        "regular_file": true
+      },
+      {
+        "name": "sin-eng/model.hplt.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      },
+      {
+        "name": "sin-eng/config.intgemm8bitalpha.yml",
+        "size": 330,
+        "regular_file": true
+      },
+      {
+        "name": "sin-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "sin-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "32def341a8724f2370fa09f8dd6b942d8312e892c53289f3a4638e13dc6f4c3a"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "sk-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/slk-eng.tar.gz",
+    "archive_sha256": "45101b10e5d4385fbe26c5ed9e795cec1e726646be18c02579bf0217edd74d13",
+    "archive_size": 16578510,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Slovak-English tiny",
+      "shortName": "sk-en-tiny",
+      "type": "tiny",
+      "src": "Slovak",
+      "trg": "English",
+      "srcTags": {
+        "sk": "Slovak"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "45101b10e5d4385fbe26c5ed9e795cec1e726646be18c02579bf0217edd74d13",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/slk-eng.tar.gz",
+      "name": "Slovak-English tiny",
+      "code": "sk-en-tiny"
+    },
+    "files": [
+      {
+        "name": "slk-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "slk-eng/vocab.hplt.slk-eng.spm",
+        "size": 824362,
+        "regular_file": true
+      },
+      {
+        "name": "slk-eng/lex.50.50.hplt.slk-eng.s2t.bin",
+        "size": 5011940,
+        "regular_file": true
+      },
+      {
+        "name": "slk-eng/model.hplt.slk-eng.intgemm.alphas.bin",
+        "size": 17140995,
+        "regular_file": true
+      },
+      {
+        "name": "slk-eng/model_info.json",
+        "size": 258,
+        "regular_file": true
+      },
+      {
+        "name": "slk-eng/config.intgemm8bitalpha.yml",
+        "size": 362,
+        "regular_file": true
+      },
+      {
+        "name": "slk-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "slk-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "307cc88643dc11c36f56ea1432e4a0ab168e1e462cdee1baf3260b0bc83e9393"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "sw-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/swh-eng.tar.gz",
+    "archive_sha256": "ad2dfbe8e88385ba1c19cb7007d7fa9370dc04c6c8e6a1a0b245c058b526cae0",
+    "archive_size": 15618755,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Swahili-English tiny",
+      "shortName": "sw-en-tiny",
+      "type": "tiny",
+      "src": "Swahili",
+      "trg": "English",
+      "srcTags": {
+        "sw": "Swahili"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "ad2dfbe8e88385ba1c19cb7007d7fa9370dc04c6c8e6a1a0b245c058b526cae0",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/swh-eng.tar.gz",
+      "name": "Swahili-English tiny",
+      "code": "sw-en-tiny"
+    },
+    "files": [
+      {
+        "name": "swh-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "swh-eng/model.swen.intgemm.alphas.bin",
+        "size": 17012898,
+        "regular_file": true
+      },
+      {
+        "name": "swh-eng/model_info.json",
+        "size": 261,
+        "regular_file": true
+      },
+      {
+        "name": "swh-eng/config.intgemm8bitalpha.yml",
+        "size": 330,
+        "regular_file": true
+      },
+      {
+        "name": "swh-eng/run.sh",
+        "size": 250,
+        "regular_file": true
+      },
+      {
+        "name": "swh-eng/lex.50.50.swen.s2t.bin",
+        "size": 3024392,
+        "regular_file": true
+      },
+      {
+        "name": "swh-eng/vocab.swen.spm",
+        "size": 798918,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "swh-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "ae1f1567c41c3a339366525c2fa548a0b2375c3815445f44b91e098a8a3daa57"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "th-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/tha-eng.tar.gz",
+    "archive_sha256": "ec8a314d81bdf045d55b394f51e31b76f45b289c88ac3575c66aeab4e575d728",
+    "archive_size": 16324483,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Thai-English tiny",
+      "shortName": "th-en-tiny",
+      "type": "tiny",
+      "src": "Thai",
+      "trg": "English",
+      "srcTags": {
+        "th": "Thai"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "ec8a314d81bdf045d55b394f51e31b76f45b289c88ac3575c66aeab4e575d728",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/tha-eng.tar.gz",
+      "name": "Thai-English tiny",
+      "code": "th-en-tiny"
+    },
+    "files": [
+      {
+        "name": "tha-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "tha-eng/model_info.json",
+        "size": 252,
+        "regular_file": true
+      },
+      {
+        "name": "tha-eng/vocab.spm",
+        "size": 977807,
+        "regular_file": true
+      },
+      {
+        "name": "tha-eng/lex.50.50.s2t.bin",
+        "size": 3917764,
+        "regular_file": true
+      },
+      {
+        "name": "tha-eng/config.intgemm8bitalpha.yml",
+        "size": 312,
+        "regular_file": true
+      },
+      {
+        "name": "tha-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      },
+      {
+        "name": "tha-eng/model.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "tha-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "4ac4502fce7f9e35b7b77b7aeee6336b0aba90144aa01fceb870a30b3d7382f3"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "trk-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/trk-eng.tar.gz",
+    "archive_sha256": "2560428301976ab82459b16012c30a19eb02b12fd7dcc4142a5a292670db209b",
+    "archive_size": 15179056,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Turkic-English tiny",
+      "shortName": "trk-en-tiny",
+      "type": "tiny",
+      "src": [
+        "Azerbaijani",
+        "Kazakh",
+        "Uzbek"
+      ],
+      "trg": "English",
+      "srcTags": {
+        "az": "Azerbaijani",
+        "kk": "Kazakh",
+        "uz": "Uzbek"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "2560428301976ab82459b16012c30a19eb02b12fd7dcc4142a5a292670db209b",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/trk-eng.tar.gz",
+      "name": "Turkic-English tiny",
+      "code": "trk-en-tiny"
+    },
+    "files": [
+      {
+        "name": "trk-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "trk-eng/model_info.json",
+        "size": 316,
+        "regular_file": true
+      },
+      {
+        "name": "trk-eng/vocab.spm",
+        "size": 844421,
+        "regular_file": true
+      },
+      {
+        "name": "trk-eng/lex.50.50.s2t.bin",
+        "size": 5744132,
+        "regular_file": true
+      },
+      {
+        "name": "trk-eng/config.intgemm8bitalpha.yml",
+        "size": 311,
+        "regular_file": true
+      },
+      {
+        "name": "trk-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      },
+      {
+        "name": "trk-eng/model.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "trk-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "b430e75aea0a2ec5b0c84b4b0286801dc1bdadb8b0bf517d19fc9c24a921fe84"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "vi-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/vie-eng.tar.gz",
+    "archive_sha256": "df295b3081fc4300c9f2276e9e5f247cbd5fc087499bf234ddede809639b77e7",
+    "archive_size": 142376679,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Vietnamese-English tiny",
+      "shortName": "vi-en-tiny",
+      "type": "tiny",
+      "src": "Vietnamese",
+      "trg": "English",
+      "srcTags": {
+        "vi": "Vietnamese"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "df295b3081fc4300c9f2276e9e5f247cbd5fc087499bf234ddede809639b77e7",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/vie-eng.tar.gz",
+      "name": "Vietnamese-English tiny",
+      "code": "vi-en-tiny"
+    },
+    "files": [
+      {
+        "name": "vie-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "vie-eng/model.vi-en.tiny.npz.progress.yml",
+        "size": 14019,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/flores-200.en-vi.bin.translated.en.bleu",
+        "size": 450,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/model.vi-en.tiny.npz.decoder.yml",
+        "size": 179,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/lex.s2t.bin",
+        "size": 2499916,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/model.vi-en.tiny.npz.best-bleu-detok.npz.alphas.npz",
+        "size": 67683584,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/model.vi-en.tiny11.lex.s2t.intgemm.alphas.bin",
+        "size": 17140996,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/model.vi-en.tiny.npz.best-bleu-detok.npz",
+        "size": 67658172,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/model_info.json",
+        "size": 270,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/vocab.spm",
+        "size": 779290,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/quantmults",
+        "size": 7184234,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/config.intgemm8bitalpha.yml",
+        "size": 325,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/model.vi-en.tiny.npz.yml",
+        "size": 5185,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/model.vi-en.tiny.npz.best-bleu-detok.npz.decoder.yml",
+        "size": 199,
+        "regular_file": true
+      },
+      {
+        "name": "vie-eng/flores-200.en-vi.bin.translated.en",
+        "size": 126391,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "vie-eng/model.vi-en.tiny.npz.progress.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "6ab6053da8f962e2c74960545a68f13ec77d015340a206655d811ee1c37e1174"
+      },
+      {
+        "archive_path": "vie-eng/model.vi-en.tiny.npz.decoder.yml",
+        "evidence_file": "001-evidence.txt",
+        "sha256": "60070e2b0f18ee1568e1754722f660f44e322daa14a5d8d072a4df26e0bb7c3f"
+      },
+      {
+        "archive_path": "vie-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "002-evidence.txt",
+        "sha256": "56b7cae002bde74ff8b42f9bf004ba3ce57e184561060bdcfe97c281bb703dd0"
+      },
+      {
+        "archive_path": "vie-eng/model.vi-en.tiny.npz.yml",
+        "evidence_file": "003-evidence.txt",
+        "sha256": "50e22baee3489470d9d6ec209537ec5591c39e71a9f4a26d33217ec5767d2f8b"
+      },
+      {
+        "archive_path": "vie-eng/model.vi-en.tiny.npz.best-bleu-detok.npz.decoder.yml",
+        "evidence_file": "004-evidence.txt",
+        "sha256": "8fdbc1e7e67f51ae156130c78a62eeb37ef786f9caa31a20177f94a0125c4f76"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "zle-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zle-eng.tar.gz",
+    "archive_sha256": "c7003c1ddc5b5dcf5cc1f07ce649fb39245fdb734facaeddd992e215562193d4",
+    "archive_size": 23578227,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "East Slavic-English tiny",
+      "shortName": "zle-en-tiny",
+      "type": "tiny",
+      "src": [
+        "Ukranian",
+        "Russian",
+        "Belarussian"
+      ],
+      "trg": "English",
+      "srcTags": {
+        "uk": "Ukranian",
+        "ru": "Russian",
+        "be": "Belarussian"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "c7003c1ddc5b5dcf5cc1f07ce649fb39245fdb734facaeddd992e215562193d4",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zle-eng.tar.gz",
+      "name": "East Slavic-English tiny",
+      "code": "zle-en-tiny"
+    },
+    "files": [
+      {
+        "name": "zle-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "zle-eng/lex.s2t.bin",
+        "size": 45688190,
+        "regular_file": true
+      },
+      {
+        "name": "zle-eng/model_info.json",
+        "size": 329,
+        "regular_file": true
+      },
+      {
+        "name": "zle-eng/vocab.spm",
+        "size": 919068,
+        "regular_file": true
+      },
+      {
+        "name": "zle-eng/results.out",
+        "size": 97,
+        "regular_file": true
+      },
+      {
+        "name": "zle-eng/config.intgemm8bitalpha.yml",
+        "size": 301,
+        "regular_file": true
+      },
+      {
+        "name": "zle-eng/translations",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "zle-eng/translations/rus.hyp",
+        "size": 134475,
+        "regular_file": true
+      },
+      {
+        "name": "zle-eng/translations/ukr.hyp",
+        "size": 133570,
+        "regular_file": true
+      },
+      {
+        "name": "zle-eng/translations/bel.hyp",
+        "size": 147221,
+        "regular_file": true
+      },
+      {
+        "name": "zle-eng/model.intgemm.alphas.bin",
+        "size": 17140996,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "zle-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "23092f394cf734e0d576fcc9c39494ba764ee40cd99607f0842278922580ae6e"
+      }
+    ]
+  },
+  {
+    "provider": "hplt",
+    "name": "ml-en-tiny",
+    "approved": false,
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zsm-eng.tar.gz",
+    "archive_sha256": "e800511b71e00ed97587efefc0670362165f351a6868dbde70a2edeff3718663",
+    "archive_size": 16032935,
+    "archive_verified": true,
+    "catalogue_metadata": {
+      "modelName": "Malay-English tiny",
+      "shortName": "ml-en-tiny",
+      "type": "tiny",
+      "src": "Malay",
+      "trg": "English",
+      "srcTags": {
+        "ml": "Malay"
+      },
+      "trgTag": "en",
+      "repository": "HPLT",
+      "version": 1,
+      "API": 1,
+      "checksum": "e800511b71e00ed97587efefc0670362165f351a6868dbde70a2edeff3718663",
+      "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/zsm-eng.tar.gz",
+      "name": "Malay-English tiny",
+      "code": "ml-en-tiny"
+    },
+    "files": [
+      {
+        "name": "zsm-eng",
+        "size": 0,
+        "regular_file": false
+      },
+      {
+        "name": "zsm-eng/model_info.json",
+        "size": 255,
+        "regular_file": true
+      },
+      {
+        "name": "zsm-eng/vocab.spm",
+        "size": 809923,
+        "regular_file": true
+      },
+      {
+        "name": "zsm-eng/lex.50.50.s2t.bin",
+        "size": 5730552,
+        "regular_file": true
+      },
+      {
+        "name": "zsm-eng/config.intgemm8bitalpha.yml",
+        "size": 311,
+        "regular_file": true
+      },
+      {
+        "name": "zsm-eng/run.sh",
+        "size": 240,
+        "regular_file": true
+      },
+      {
+        "name": "zsm-eng/model.intgemm.alphas.bin",
+        "size": 17141227,
+        "regular_file": true
+      }
+    ],
+    "notices": [
+      {
+        "archive_path": "zsm-eng/config.intgemm8bitalpha.yml",
+        "evidence_file": "000-evidence.txt",
+        "sha256": "b430e75aea0a2ec5b0c84b4b0286801dc1bdadb8b0bf517d19fc9c24a921fe84"
+      }
+    ]
+  }
+]

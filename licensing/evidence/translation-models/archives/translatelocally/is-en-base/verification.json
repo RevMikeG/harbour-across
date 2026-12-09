@@ -1,0 +1,71 @@
+{
+  "provider": "translatelocally",
+  "name": "is-en-base",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/isen/isen.student.base.v2.536d6b8808a5c076.tar.gz",
+  "archive_sha256": "536d6b8808a5c0765e058a8dc98f0ed667d6e14747708ca885aacbd21a99e795",
+  "archive_size": 37680321,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Icelandic-English base",
+    "shortName": "is-en-base",
+    "type": "base",
+    "src": "Icelandic",
+    "trg": "English",
+    "version": 2.0,
+    "API": 1.0,
+    "checksum": "536d6b8808a5c0765e058a8dc98f0ed667d6e14747708ca885aacbd21a99e795",
+    "url": "https://data.statmt.org/bergamot/models/isen/isen.student.base.v2.536d6b8808a5c076.tar.gz",
+    "name": "Icelandic-English base",
+    "code": "is-en-base"
+  },
+  "files": [
+    {
+      "name": "isen.student.base/config.intgemm8bitalpha.yml",
+      "size": 325,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.base/model.intgemm.alphas.bin",
+      "size": 42992865,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.base/speed.cpu.intgemm8bitalpha.sh",
+      "size": 513,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.base/lex.s2t.bin",
+      "size": 3862488,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.base/vocab.isen.spm",
+      "size": 812443,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.base/catalog-entry.yml",
+      "size": 250,
+      "regular_file": true
+    },
+    {
+      "name": "isen.student.base/model_info.json",
+      "size": 190,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "isen.student.base/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "57aac1687d5d290032eefb456d0bfacf55ccfdb71433c2cc97d0b7a23d6dd415"
+    },
+    {
+      "archive_path": "isen.student.base/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "1b0ddfbabb10119ddeaf3dd89117ca6e92c0ec5b51b6c5c2daa8789fa03ed434"
+    }
+  ]
+}

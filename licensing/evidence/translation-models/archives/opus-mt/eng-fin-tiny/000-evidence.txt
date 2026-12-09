@@ -1,0 +1,5 @@
+name: "opusMT/eng-fin.transformer-tiny11"
+curator: { name: "Joerg Tiedemann", contact: "jorg.tiedemann@helsinki.fi" }
+license: "CC-BY-SA-4.0"
+webpage: "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/eng-fin"
+description: "English-Finnish tiny model (opusTCv20210807+nopar+ft95)"

@@ -1,0 +1,75 @@
+{
+  "provider": "opus-mt",
+  "name": "ukr-pol-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-pol.transformer-tiny11.tar.gz",
+  "archive_sha256": "09776d577fabf2070553a354911bb784fb4ba0547b9b389a3826ef9268bfd2ba",
+  "archive_size": 19522374,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Ukrainian-Polish",
+    "shortName": "ukr-pol-tiny",
+    "type": "transformer-tiny11",
+    "src": "Ukrainian",
+    "trg": "Polish",
+    "srcTags": {
+      "ukr": "Ukrainian"
+    },
+    "trgTag": "pol",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "09776d577fabf2070553a354911bb784fb4ba0547b9b389a3826ef9268bfd2ba",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/ukr-pol.transformer-tiny11.tar.gz",
+    "name": "Ukrainian-Polish",
+    "code": "ukr-pol-tiny"
+  },
+  "files": [
+    {
+      "name": "ukr-pol.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "ukr-pol.transformer-tiny11/vocab.src.spm",
+      "size": 988877,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-pol.transformer-tiny11/catalog-entry.yml",
+      "size": 302,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-pol.transformer-tiny11/model_info.json",
+      "size": 283,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-pol.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-pol.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 269,
+      "regular_file": true
+    },
+    {
+      "name": "ukr-pol.transformer-tiny11/vocab.trg.spm",
+      "size": 827907,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "ukr-pol.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "ec4a5f9a8110c4fb4d1230fbbb6dfd5678c14f500e2d97a3fb57a857dbb2a3e0"
+    },
+    {
+      "archive_path": "ukr-pol.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "3afb55b911fadba40f6537731aa2e40c19a2e9f70ed184e35f510ce620d83e50"
+    }
+  ]
+}

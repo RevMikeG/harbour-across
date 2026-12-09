@@ -1,0 +1,80 @@
+{
+  "provider": "opus-mt",
+  "name": "eng-ukr-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-ukr.transformer-tiny11.tar.gz",
+  "archive_sha256": "66d085c5768b740acb55d95608983b1beccd62b0ca17ef3788b36841f95de64a",
+  "archive_size": 24761111,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "English-Ukrainian",
+    "shortName": "eng-ukr-tiny",
+    "type": "transformer-tiny11",
+    "src": "English",
+    "trg": "Ukrainian",
+    "srcTags": {
+      "eng": "English"
+    },
+    "trgTag": "ukr",
+    "version": 2022.03,
+    "API": 1.0,
+    "checksum": "66d085c5768b740acb55d95608983b1beccd62b0ca17ef3788b36841f95de64a",
+    "url": "https://object.pouta.csc.fi/OPUS-MT-models/app/models/eng-ukr.transformer-tiny11.tar.gz",
+    "name": "English-Ukrainian",
+    "code": "eng-ukr-tiny"
+  },
+  "files": [
+    {
+      "name": "eng-ukr.transformer-tiny11",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "eng-ukr.transformer-tiny11/lex.s2t.bin",
+      "size": 10294724,
+      "regular_file": true
+    },
+    {
+      "name": "eng-ukr.transformer-tiny11/vocab.src.spm",
+      "size": 789110,
+      "regular_file": true
+    },
+    {
+      "name": "eng-ukr.transformer-tiny11/catalog-entry.yml",
+      "size": 303,
+      "regular_file": true
+    },
+    {
+      "name": "eng-ukr.transformer-tiny11/model_info.json",
+      "size": 283,
+      "regular_file": true
+    },
+    {
+      "name": "eng-ukr.transformer-tiny11/model.intgemm8.bin",
+      "size": 25315747,
+      "regular_file": true
+    },
+    {
+      "name": "eng-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "size": 310,
+      "regular_file": true
+    },
+    {
+      "name": "eng-ukr.transformer-tiny11/vocab.trg.spm",
+      "size": 1003426,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "eng-ukr.transformer-tiny11/catalog-entry.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "13ee9b998c726e8c0591b4dfe015e235f8ca5169a583165df1e18209bdfc1ca3"
+    },
+    {
+      "archive_path": "eng-ukr.transformer-tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "28aab7101cafa79ede2650299e498c4b8227b1fd10096abfba0928af1f9de1a1"
+    }
+  ]
+}

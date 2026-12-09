@@ -1,0 +1,76 @@
+{
+  "provider": "translatelocally",
+  "name": "en-cs-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/csen/encs.student.tiny11.v1.b5c1ff605296b0e5.tar.gz",
+  "archive_sha256": "b5c1ff605296b0e5a55ae6876db434fded62ae0c947e153f758d7b8a58c2c3dd",
+  "archive_size": 14907829,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "English-Czech tiny",
+    "shortName": "en-cs-tiny",
+    "type": "tiny",
+    "src": "English",
+    "trg": "Czech",
+    "srcTags": {
+      "en": "English"
+    },
+    "trgTag": "cs",
+    "repository": "Bergamot",
+    "version": 1,
+    "API": 1,
+    "checksum": "b5c1ff605296b0e5a55ae6876db434fded62ae0c947e153f758d7b8a58c2c3dd",
+    "url": "https://data.statmt.org/bergamot/models/csen/encs.student.tiny11.v1.b5c1ff605296b0e5.tar.gz",
+    "name": "English-Czech tiny",
+    "code": "en-cs-tiny"
+  },
+  "files": [
+    {
+      "name": "encs.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 315,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140756,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 1662,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.tiny11/lex.s2t.bin",
+      "size": 3556124,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.tiny11/vocab.csen.spm",
+      "size": 769763,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.tiny11/catalog-entry.yml",
+      "size": 318,
+      "regular_file": true
+    },
+    {
+      "name": "encs.student.tiny11/model_info.json",
+      "size": 261,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "encs.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "bcd6510d6f200b8b74d3277184288c1658481e422328b6457aeb51e81bfe63ff"
+    },
+    {
+      "archive_path": "encs.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "041c10d7f62538917c5df244ebd59fd54cdc49117d6589c364a43b58c693e96b"
+    }
+  ]
+}

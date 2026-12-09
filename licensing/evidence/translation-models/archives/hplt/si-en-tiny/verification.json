@@ -1,0 +1,71 @@
+{
+  "provider": "hplt",
+  "name": "si-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/sin-eng.tar.gz",
+  "archive_sha256": "55531e756c608c891d1ae8d7b3ee1a06af27bc0723e0d356b3e21cea508971bb",
+  "archive_size": 16773629,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Sinhala-English tiny",
+    "shortName": "si-en-tiny",
+    "type": "tiny",
+    "src": "Sinhala",
+    "trg": "English",
+    "srcTags": {
+      "si": "Sinhala"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "55531e756c608c891d1ae8d7b3ee1a06af27bc0723e0d356b3e21cea508971bb",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/sin-eng.tar.gz",
+    "name": "Sinhala-English tiny",
+    "code": "si-en-tiny"
+  },
+  "files": [
+    {
+      "name": "sin-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "sin-eng/vocab.hplt.spm",
+      "size": 997560,
+      "regular_file": true
+    },
+    {
+      "name": "sin-eng/lex.50.50.hplt.s2t.bin",
+      "size": 4449868,
+      "regular_file": true
+    },
+    {
+      "name": "sin-eng/model_info.json",
+      "size": 261,
+      "regular_file": true
+    },
+    {
+      "name": "sin-eng/model.hplt.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    },
+    {
+      "name": "sin-eng/config.intgemm8bitalpha.yml",
+      "size": 330,
+      "regular_file": true
+    },
+    {
+      "name": "sin-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "sin-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "32def341a8724f2370fa09f8dd6b942d8312e892c53289f3a4638e13dc6f4c3a"
+    }
+  ]
+}

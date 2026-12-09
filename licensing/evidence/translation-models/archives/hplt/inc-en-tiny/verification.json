@@ -1,0 +1,83 @@
+{
+  "provider": "hplt",
+  "name": "inc-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/inc-eng.tar.gz",
+  "archive_sha256": "1784284fe6ca1912eefbfedf815b7d5a29ecea6ba9e41f92d339a9cb71ae4bc7",
+  "archive_size": 16113997,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Indic-English tiny",
+    "shortName": "inc-en-tiny",
+    "type": "tiny",
+    "src": [
+      "Bengali",
+      "Gujarati",
+      "Hindi",
+      "Marathi",
+      "Nepali",
+      "Urdu"
+    ],
+    "trg": "English",
+    "srcTags": {
+      "bn": "Bengali",
+      "gu": "Gujarati",
+      "hi": "Hindi",
+      "mr": "Marathi",
+      "ne": "Nepali",
+      "ur": "Urdu"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "1784284fe6ca1912eefbfedf815b7d5a29ecea6ba9e41f92d339a9cb71ae4bc7",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/inc-eng.tar.gz",
+    "name": "Indic-English tiny",
+    "code": "inc-en-tiny"
+  },
+  "files": [
+    {
+      "name": "inc-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "inc-eng/vocab.hplt.spm",
+      "size": 948730,
+      "regular_file": true
+    },
+    {
+      "name": "inc-eng/lex.50.50.hplt.s2t.bin",
+      "size": 5493352,
+      "regular_file": true
+    },
+    {
+      "name": "inc-eng/model_info.json",
+      "size": 380,
+      "regular_file": true
+    },
+    {
+      "name": "inc-eng/model.hplt.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    },
+    {
+      "name": "inc-eng/config.intgemm8bitalpha.yml",
+      "size": 330,
+      "regular_file": true
+    },
+    {
+      "name": "inc-eng/run.sh",
+      "size": 240,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "inc-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "32def341a8724f2370fa09f8dd6b942d8312e892c53289f3a4638e13dc6f4c3a"
+    }
+  ]
+}

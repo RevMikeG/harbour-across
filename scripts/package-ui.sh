@@ -114,7 +114,14 @@ if [[ ! -s "$root/.build/ocr-aarch64/liblingua-ocr.so" ]] || readelf -d "$root/.
 test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prepare-ocr-checksums.sh on the host first"; exit 1; }
 mkdir -p .build/ui
 cd .build/ui
-qmake "$root/app/harbour-across.pro"
+python3 "$root/scripts/generate-translation-allowlist.py"
+
+if [[ "${ACROSS_DEVELOPMENT_BUILD:-0}" == 1 ]]; then
+    qmake "$root/app/harbour-across.pro" "DEFINES+=ACROSS_INTERNAL_DEVELOPMENT"
+else
+    qmake "$root/app/harbour-across.pro"
+fi
+
 # Check the generated link dependencies before invoking make.
 grep -F "$root/.build/harbour-prefix/lib/libarchive.a" Makefile >/dev/null || { echo "Private archive path missing from generated Makefile" >&2; exit 1; }
 # qmake does not always relink an existing executable when LIBS changes.

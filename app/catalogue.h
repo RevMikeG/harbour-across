@@ -25,6 +25,8 @@
 #include "modelinstall.h"
 #include "universal.h"
 #include "languagenames.h"
+#include "translationapproval.h"
+#include "translationallowlist.generated.h"
 #include <QDirIterator>
 #include <QSettings>
 #include <QLocale>
@@ -220,11 +222,28 @@ public:
             auto o=v.toObject();
             if(!o.value("srcTags").toObject().contains(from)||o.value("trgTag").toString()!=to)continue;
             if(o.value("linguaRepository").toString()!="Mozilla"&&(QUrl(o.value("url").toString()).scheme()!="https" || !QRegularExpression("^[a-fA-F0-9]{64}$").match(o.value("checksum").toString()).hasMatch()))continue;
+            if(!permittedDownload(o,from,to))continue;
             const bool tiny=o.value("type").toString().contains("tiny",Qt::CaseInsensitive);
             const bool bestTiny=best.value("type").toString().contains("tiny",Qt::CaseInsensitive);
             if(best.isEmpty()||(!bestTiny&&tiny&&o.value("linguaRepository").toString()!="Mozilla"))best=o;
         }
-        return best.toVariantMap();
+        if(best.isEmpty())return {};
+
+        QVariantMap result=best.toVariantMap();
+
+        // Never trust licensing metadata supplied by
+        // the upstream or locally cached catalogue.
+        const auto approval=TranslationApproval::approvalDetails(
+            best,from,to,
+            TranslationApproval::approvedModels()
+        );
+
+        result["modelApproved"]=!approval.isEmpty();
+        result["modelLicense"]=approval.value("license").toString();
+        result["modelAttribution"]=approval.value("attribution").toString();
+        result["modelLicenseUrl"]=approval.value("license_url").toString();
+
+        return result;
     }
     Q_INVOKABLE QVariantList partners(const QString &first) const {
         QVariantList result;
@@ -262,6 +281,40 @@ signals:void changed();
     void catalogueChanged();
     void inventoryChanged();
 private:
+    static bool permittedDownload(
+        const QJsonObject &entry,
+        const QString &from,
+        const QString &to)
+    {
+#ifdef ACROSS_INTERNAL_DEVELOPMENT
+        return !TranslationApproval::identity(
+            entry, from, to
+        ).isEmpty();
+#else
+        return TranslationApproval::matches(
+            entry, from, to,
+            TranslationApproval::approvedModels()
+        );
+#endif
+    }
+
+    static QJsonObject permittedEntry(QJsonObject entry)
+    {
+        QJsonObject tags=entry.value("srcTags").toObject();
+        QJsonObject accepted;
+        const QString to=entry.value("trgTag").toString();
+
+        for(auto i=tags.begin();i!=tags.end();++i){
+            if(permittedDownload(entry,i.key(),to))
+                accepted.insert(i.key(),i.value());
+        }
+
+        if(accepted.isEmpty())return {};
+
+        entry["srcTags"]=accepted;
+        return entry;
+    }
+
     static void sortByName(QVariantList &list){
         std::sort(list.begin(),list.end(),[](const QVariant &a,const QVariant &b){
             const auto x=a.toMap(),y=b.toMap();
@@ -365,6 +418,18 @@ private:
         }
         // Correct an upstream HPLT catalogue typo without changing the language code.
         if(repo=="HPLT"&&normalized.contains("gl"))normalized["gl"]="Galician";
+        // The upstream HPLT catalogue incorrectly labels the
+        // zsm-eng model as Malayalam. Its upstream documentation
+        // identifies it as Malay-English.
+        if(repo=="HPLT" &&
+           o.value("checksum").toString().toLower()==
+               "e800511b71e00ed97587efefc0670362165f351a6868dbde70a2edeff3718663" &&
+           o.value("url").toString()==
+               "https://object.pouta.csc.fi/HPLT-bitextor-models/zsm-eng.tar.gz" &&
+           normalized.size()==1 && normalized.contains("ml")){
+            normalized.remove("ml");
+            normalized.insert("ms","Malay");
+        }
         target=normalizeCode(target);
         if(normalized.isEmpty()||!validCode(target))return {};
         if(QUrl(o.value("url").toString()).scheme()!="https"||
@@ -379,6 +444,7 @@ private:
         for(const QString &repo:order){
             for(auto v:repositories.value(repo)){
                 auto o=normalizeEntry(v.toObject(),repo);
+                o=permittedEntry(o);
                 if(!o.isEmpty())merged.append(o);
             }
         }
@@ -571,8 +637,36 @@ private:
     void next(){
         if(queue.isEmpty()){loading=false;fraction=1;message=tr("Available direct models installed");emit changed();return;}
         auto item=queue.dequeue();
+
+        if(!permittedDownload(
+            QJsonObject::fromVariantMap(item),
+            item.value("from").toString(),
+            item.value("to").toString())){
+            fail(tr("Model is not approved for download"));
+            return;
+        }
+
         if(item.value("linguaRepository").toString()=="Mozilla"){startMozilla(item);return;}
         QString from=item.value("from").toString(),to=item.value("to").toString();
+
+        qint64 approvedSize=-1;
+
+#ifndef ACROSS_INTERNAL_DEVELOPMENT
+        approvedSize=TranslationApproval::approvedArchiveSize(
+            QJsonObject::fromVariantMap(item),
+            from,to,
+            TranslationApproval::approvedModels()
+        );
+
+        if(approvedSize<=0){
+            fail(tr("Missing approved archive size"));
+            return;
+        }
+#endif
+
+        const qint64 maximumSize=
+            approvedSize>0?approvedSize:536870912;
+
         received=0;expected=0;fraction=0;message=tr("Downloading %1 → %2 · %3").arg(from,to,item.value("linguaRepository").toString());emit changed();
         auto file=new QTemporaryFile(this);
         if(!file->open()){file->deleteLater();fail(tr("Cannot create download file"));return;}
@@ -581,17 +675,18 @@ private:
         QNetworkRequest req{QUrl(item.value("url").toString())};
         req.setAttribute(QNetworkRequest::FollowRedirectsAttribute,true);
         auto reply=net.get(req);
-        connect(reply,&QNetworkReply::readyRead,this,[file,hash,bad,reply]{
+        connect(reply,&QNetworkReply::readyRead,this,[file,hash,bad,reply,maximumSize]{
             QByteArray data=reply->readAll();
-            if(file->size()+data.size()>536870912||file->write(data)!=data.size()){*bad=true;reply->abort();return;}
+            if(file->size()+data.size()>maximumSize||file->write(data)!=data.size()){*bad=true;reply->abort();return;}
             hash->addData(data);
         });
         connect(reply,&QNetworkReply::downloadProgress,this,[this](qint64 done,qint64 total){received=done;expected=total;fraction=total>0?double(done)/total:0;emit changed();});
-        connect(reply,&QNetworkReply::finished,this,[this,file,hash,bad,reply,item,from,to]{
+        connect(reply,&QNetworkReply::finished,this,[this,file,hash,bad,reply,item,from,to,maximumSize,approvedSize]{
             QByteArray tail=reply->readAll();
-            if(file->size()+tail.size()>536870912||file->write(tail)!=tail.size())*bad=true;
+            if(file->size()+tail.size()>maximumSize||file->write(tail)!=tail.size())*bad=true;
             hash->addData(tail);
-            bool ok=!*bad&&reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https"&&hash->result().toHex()==item.value("checksum").toByteArray().toLower();
+            bool ok=!*bad&&reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https"&&hash->result().toHex()==item.value("checksum").toByteArray().toLower()
+                &&(approvedSize<0||file->size()==approvedSize);
             reply->deleteLater();
             file->close();
             if(!ok){file->deleteLater();fail(tr("Download failed or checksum mismatch"));return;}

@@ -1,0 +1,74 @@
+{
+  "provider": "hplt",
+  "name": "dra-en-tiny",
+  "approved": false,
+  "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/dra-eng.tar.gz",
+  "archive_sha256": "2e4f58b11ec11aec787e00ff4f0c303f6594c66a531597561625e90f94c4ec08",
+  "archive_size": 16174848,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Dradivian-English tiny",
+    "shortName": "dra-en-tiny",
+    "type": "tiny",
+    "src": [
+      "Kannada",
+      "Malayalam",
+      "Tamil",
+      "Telugu"
+    ],
+    "trg": "English",
+    "srcTags": {
+      "kn": "Kannada",
+      "ml": "Malayalam",
+      "ta": "Tamil",
+      "te": "Telugu"
+    },
+    "trgTag": "en",
+    "repository": "HPLT",
+    "version": 1,
+    "API": 1,
+    "checksum": "2e4f58b11ec11aec787e00ff4f0c303f6594c66a531597561625e90f94c4ec08",
+    "url": "https://object.pouta.csc.fi/HPLT-bitextor-models/dra-eng.tar.gz",
+    "name": "Dradivian-English tiny",
+    "code": "dra-en-tiny"
+  },
+  "files": [
+    {
+      "name": "dra-eng",
+      "size": 0,
+      "regular_file": false
+    },
+    {
+      "name": "dra-eng/vocab.hplt.spm",
+      "size": 1052150,
+      "regular_file": true
+    },
+    {
+      "name": "dra-eng/lex.50.50.hplt.s2t.bin",
+      "size": 5649144,
+      "regular_file": true
+    },
+    {
+      "name": "dra-eng/model_info.json",
+      "size": 341,
+      "regular_file": true
+    },
+    {
+      "name": "dra-eng/model.hplt.intgemm.alphas.bin",
+      "size": 17141227,
+      "regular_file": true
+    },
+    {
+      "name": "dra-eng/config.intgemm8bitalpha.yml",
+      "size": 332,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "dra-eng/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "942bf8a55637c440005f953343d964308ccef4ac32c6f65e6747352de73efd75"
+    }
+  ]
+}

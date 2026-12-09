@@ -83,6 +83,48 @@ Page {
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; visible: catalogue.busy && catalogue.progress > 0; text: Math.round(catalogue.progress*100)+"%  "+catalogue.transfer }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: !page.first||!page.second ? qsTr("Choose two languages") : page.first===page.second ? qsTr("Choose different languages") : page.first+" → "+page.second+": "+((catalogue.revision>=0 && catalogue.installed(page.first,page.second)) ? qsTr("Installed") : page.forward.url ? qsTr("Available") + " · " + (page.forward.linguaRepository || "TranslateLocally") : qsTr("Not available")) }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; visible: page.first!==page.second && page.first!=="" && page.second!==""; text: page.second+" → "+page.first+": "+((catalogue.revision>=0 && catalogue.installed(page.second,page.first)) ? qsTr("Installed") : page.reverse.url ? qsTr("Available") + " · " + (page.reverse.linguaRepository || "TranslateLocally") : qsTr("Not available")) }
+            ValueButton {
+                width: parent.width
+                visible: !!page.forward.url
+
+                label: catalogue.languageName(page.first)
+                    + " → "
+                    + catalogue.languageName(page.second)
+
+                value: page.forward.modelLicense
+                    || qsTr("Model information")
+
+                onClicked: pageStack.push(
+                    Qt.resolvedUrl("TranslationModelInfoPage.qml"),
+                    {
+                        modelInfo: page.forward,
+                        fromCode: page.first,
+                        toCode: page.second
+                    }
+                )
+            }
+
+            ValueButton {
+                width: parent.width
+                visible: !!page.reverse.url
+
+                label: catalogue.languageName(page.second)
+                    + " → "
+                    + catalogue.languageName(page.first)
+
+                value: page.reverse.modelLicense
+                    || qsTr("Model information")
+
+                onClicked: pageStack.push(
+                    Qt.resolvedUrl("TranslationModelInfoPage.qml"),
+                    {
+                        modelInfo: page.reverse,
+                        fromCode: page.second,
+                        toCode: page.first
+                    }
+                )
+            }
+
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; text: qsTr("Models from TranslateLocally, OPUS-MT, HPLT and Mozilla. Only missing direct models are downloaded. No intermediate languages are used.") }
         }
         VerticalScrollDecorator {}

@@ -1,0 +1,71 @@
+{
+  "provider": "translatelocally",
+  "name": "mt-en-tiny",
+  "approved": false,
+  "url": "https://data.statmt.org/bergamot/models/mten/mten.student.tiny11.v1.4089a5a036eff1c3.tar.gz",
+  "archive_sha256": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e",
+  "archive_size": 15539892,
+  "archive_verified": true,
+  "catalogue_metadata": {
+    "modelName": "Maltese-English tiny",
+    "shortName": "mt-en-tiny",
+    "type": "tiny",
+    "src": "Maltese",
+    "trg": "English",
+    "version": 1.0,
+    "API": 1.0,
+    "checksum": "4089a5a036eff1c3e646415b30ee3d1455b942a122fe427d4f087cd417963c5e",
+    "url": "https://data.statmt.org/bergamot/models/mten/mten.student.tiny11.v1.4089a5a036eff1c3.tar.gz",
+    "name": "Maltese-English tiny",
+    "code": "mt-en-tiny"
+  },
+  "files": [
+    {
+      "name": "mten.student.tiny11/config.intgemm8bitalpha.yml",
+      "size": 326,
+      "regular_file": true
+    },
+    {
+      "name": "mten.student.tiny11/model.intgemm.alphas.bin",
+      "size": 17140836,
+      "regular_file": true
+    },
+    {
+      "name": "mten.student.tiny11/speed.cpu.intgemm8bitalpha.sh",
+      "size": 522,
+      "regular_file": true
+    },
+    {
+      "name": "mten.student.tiny11/lex.s2t.bin",
+      "size": 3000868,
+      "regular_file": true
+    },
+    {
+      "name": "mten.student.tiny11/vocab.mten.spm",
+      "size": 817199,
+      "regular_file": true
+    },
+    {
+      "name": "mten.student.tiny11/catalog-entry.yml",
+      "size": 250,
+      "regular_file": true
+    },
+    {
+      "name": "mten.student.tiny11/model_info.json",
+      "size": 186,
+      "regular_file": true
+    }
+  ],
+  "notices": [
+    {
+      "archive_path": "mten.student.tiny11/config.intgemm8bitalpha.yml",
+      "evidence_file": "000-evidence.txt",
+      "sha256": "1316231ae968ebf82ea17e7eb9130086c50ab2e3910e10851cb17ae2dde5554c"
+    },
+    {
+      "archive_path": "mten.student.tiny11/catalog-entry.yml",
+      "evidence_file": "001-evidence.txt",
+      "sha256": "a99ad9438a54bdf75bb37c618f4abc4f592bfe21ecea6cc8aca4cd17d726d3e9"
+    }
+  ]
+}

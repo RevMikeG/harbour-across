@@ -15,6 +15,22 @@
 #include <QTemporaryDir>
 #include <QDirIterator>
 #include <functional>
+namespace UniversalIdentity {
+inline QString v1Hash(){return "b18cb343e7b996940407f00c5b437cd6248f796f4742bc14df16606a9d4a3137";}
+inline QString v2Hash(){return "fae2e411299284f4eccfa30f81b476cebd26672adad754b9e6c7019ba6664206";}
+inline QString legacyManifestHash(){return "3323a305163ef80d54b8575a87692f444e2feaf510fc78859e958774b4c11c9d";}
+inline QString v2ManifestHash(){return "7f0a4e2f459af68eb46ce4547ac9b488518e2dfa007a2a015e8ed167d512cfab";}
+inline qint64 archiveSize(const QString &hash){
+    if(hash.toLower()==v1Hash())return 460871008;
+    if(hash.toLower()==v2Hash())return 461593146;
+    return -1;
+}
+inline bool permitted(const QString &hash){
+    if(hash.toLower()==v1Hash())return true;
+    if(hash.toLower()==v2Hash())return true;
+    return false;
+}
+}
 inline QString universalRoot(){return modelRoot()+"/universal-m2m100";}
 inline QStringList universalCodes(){
     QFile manifest(universalRoot()+"/lingua-experimental.json");
@@ -29,10 +45,13 @@ inline QStringList universalCodes(){
 }
 inline QString installUniversal(QString path,QString expected,std::function<void(QString,double)> progress={}){
     if(!QRegularExpression("^[a-fA-F0-9]{64}$").match(expected).hasMatch())return "Enter the archive SHA-256 from a trusted source";
+    if(!UniversalIdentity::permitted(expected))return "Universal archive identity not approved for this build";
+    const bool v2=expected.toLower()==UniversalIdentity::v2Hash();
     if(QFileInfo::exists(universalRoot()))return "Remove the existing universal pack first";
     if(!QDir().mkpath(modelRoot()))return "Cannot create model storage";
     QFile input(path);
     if(!input.open(QIODevice::ReadOnly)||input.size()<=0||input.size()>1073741824)return "Cannot open universal archive or size exceeds limit";
+    if(input.size()!=UniversalIdentity::archiveSize(expected))return "Universal archive size mismatch";
     QCryptographicHash hash(QCryptographicHash::Sha256);
     while(!input.atEnd()){
         QByteArray chunk=input.read(1048576);
@@ -70,12 +89,39 @@ inline QString installUniversal(QString path,QString expected,std::function<void
     if(rc!=ARCHIVE_EOF)return "Invalid universal archive";
     QFile mf(temp.path()+"/lingua-experimental.json");
     if(!mf.open(QIODevice::ReadOnly)||mf.size()>1048576)return "Missing universal manifest";
-    auto obj=QJsonDocument::fromJson(mf.readAll()).object();mf.close();
+    const QByteArray originalManifest=mf.readAll();mf.close();
+    if(QCryptographicHash::hash(originalManifest,QCryptographicHash::Sha256).toHex()!=
+        UniversalIdentity::legacyManifestHash().toLatin1())return "Original conversion manifest mismatch";
+    auto obj=QJsonDocument::fromJson(originalManifest).object();
     if(obj.value("source").toString()!="facebook/m2m100_418M"||obj.value("engine_version").toString()!="4.6.0"||obj.value("quantization").toString()!="int8")return "Unsupported universal model";
     QStringList codes;
     for(auto v:obj.value("languages").toArray()){QString code=v.toString();if(!validCode(code)||codes.contains(code))return "Invalid universal language manifest";codes.append(code);}
     if(codes.size()!=100)return "Incomplete universal language manifest";
     auto files=obj.value("files").toObject();
+    const auto runtimeFiles=files;
+    if(v2){
+        QFile distribution(temp.path()+"/manifest.json");
+        if(!distribution.open(QIODevice::ReadOnly)||distribution.size()>1048576)return "Missing v2 distribution manifest";
+        const QByteArray bytes=distribution.readAll();
+        if(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex()!=
+            UniversalIdentity::v2ManifestHash().toLatin1())return "V2 distribution manifest mismatch";
+        const auto doc=QJsonDocument::fromJson(bytes).object();
+        if(doc.value("schema").toInt()!=2||
+           doc.value("id").toString()!="m2m100-418m-int8-v2"||
+           doc.value("source")!=obj.value("source")||
+           doc.value("revision")!=obj.value("revision")||
+           doc.value("license").toString()!="MIT"||
+           doc.value("engine_version")!=obj.value("engine_version")||
+           doc.value("quantization")!=obj.value("quantization")||
+           doc.value("languages")!=obj.value("languages"))
+            return "Unsupported v2 distribution manifest";
+        files=doc.value("files").toObject();
+        if(files.size()!=12)return "Incomplete v2 file manifest";
+        for(auto it=runtimeFiles.begin();it!=runtimeFiles.end();++it)
+            if(files.value(it.key())!=it.value())return "V2 runtime identity mismatch";
+        for(const QString &name:QStringList{"lingua-experimental.json","LICENSE-M2M100","UPSTREAM-MODEL-CARD.md","ATTRIBUTION.md"})
+            if(!files.contains(name))return "Missing v2 documentation";
+    }
     const QStringList required={"model.bin","config.json","tokenizer/sentencepiece.bpe.model"};
     for(const QString &p:required)if(!files.contains(p))return "Missing required model file";
     qint64 verified=0,verifyTotal=0;
@@ -95,7 +141,20 @@ inline QString installUniversal(QString path,QString expected,std::function<void
         if(h.result().toHex()!=info.value("sha256").toString().toLatin1().toLower())return "Model file checksum mismatch";
     }
     QDirIterator iter(temp.path(),QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);
-    while(iter.hasNext()){QString rel=QDir(temp.path()).relativeFilePath(iter.next());if(rel!="lingua-experimental.json"&&!files.contains(rel))return "Unlisted model file";}
+    while(iter.hasNext()){QString rel=QDir(temp.path()).relativeFilePath(iter.next());if(rel!="lingua-experimental.json"&&!(v2&&rel=="manifest.json")&&!files.contains(rel))return "Unlisted model file";}
+    QJsonObject record{
+        {"schema",1},{"model","M2M-100 418M INT8"},
+        {"provider","Facebook AI / Meta AI"},{"license","MIT"},
+        {"revision",obj.value("revision")},{"archive_sha256",expected.toLower()},
+        {"package_version",v2?2:1},
+        {"verified_at_installation",true},
+        {"public_distribution_approved",v2},
+        {"attribution","Copyright (c) Facebook, Inc. and its affiliates. Converted by Mike Green using CTranslate2 4.6.0 INT8."}
+    };
+    QSaveFile attribution(temp.path()+"/attribution.json");
+    const auto data=QJsonDocument(record).toJson();
+    if(!attribution.open(QIODevice::WriteOnly)||attribution.write(data)!=data.size()||!attribution.commit())
+        return "Cannot save universal model attribution";
     if(!QDir().rename(temp.path(),universalRoot()))return "Cannot publish universal pack";
     temp.setAutoRemove(false);return {};
 }

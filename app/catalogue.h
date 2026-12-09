@@ -26,6 +26,7 @@
 #include "modelpaths.h"
 #include "mozillaattribution.h"
 #include "universal.h"
+#include "universalattribution.h"
 #include "languagenames.h"
 #include "translationapproval.h"
 #include "translationallowlist.generated.h"
@@ -116,6 +117,21 @@ public:
     bool universalPresent()const{return QFileInfo::exists(universalRoot());}
     bool universalInstalled()const{return !universalCodes().isEmpty();}
     QString universalStorage()const{qint64 bytes=0;QDirIterator i(universalRoot(),QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);while(i.hasNext()){i.next();bytes+=i.fileInfo().size();}return QString::number(bytes/1048576.0,'f',1)+" MiB";}
+    Q_INVOKABLE QVariantMap universalModelInfo() const {
+        return UniversalAttribution::read().toVariantMap();
+    }
+    Q_INVOKABLE void verifyUniversalAttribution(){
+        if(loading||!universalInstalled())return;
+        loading=true;fraction=0;received=expected=0;
+        message=tr("Verifying installed universal model");emit changed();
+        connect(&watcher,&QFutureWatcher<QString>::finished,this,[this]{
+            const auto error=watcher.result();watcher.disconnect(this);
+            loading=false;fraction=error.isEmpty()?1:0;
+            message=error.isEmpty()?tr("Installed model identity verified"):error;
+            ++generation;emit inventoryChanged();emit changed();
+        });
+        watcher.setFuture(QtConcurrent::run([]{return UniversalAttribution::recover();}));
+    }
     Q_INVOKABLE void importUniversal(QString path,QString hash){
         if(loading||universalPresent())return;
         if(path.startsWith("file:"))path=QUrl(path).toLocalFile();
@@ -127,30 +143,11 @@ public:
         if(!QDir().mkpath(modelRoot())){message=tr("Cannot create model storage");emit changed();return;}
         QStorageInfo storage(modelRoot());
         if(storage.isValid()&&storage.bytesAvailable()<qint64(1200)*1048576){message=tr("At least 1.2 GiB free storage is required");emit changed();return;}
-        loading=true;fraction=0;received=expected=0;message=tr("Checking GitHub model release…");emit changed();
-        QNetworkRequest req(QUrl("https://api.github.com/repos/RevMikeG/lingua-models/releases/tags/m2m100-418m-int8-v1"));
-        req.setRawHeader("Accept","application/vnd.github+json");
-        req.setRawHeader("User-Agent","Across-Sailfish");
-        auto reply=net.get(req);
-        QTimer::singleShot(45000,reply,[reply]{if(reply->isRunning())reply->abort();});
-        connect(reply,&QNetworkReply::finished,this,[this,reply]{
-            QByteArray data=reply->readAll();
-            bool ok=reply->error()==QNetworkReply::NoError&&reply->url().scheme()=="https"&&data.size()<1048576;
-            reply->deleteLater();
-            if(!ok){fail(tr("GitHub model release not available"));return;}
-            auto release=QJsonDocument::fromJson(data).object();
-            if(release.value("draft").toBool()||release.value("tag_name").toString()!="m2m100-418m-int8-v1"){fail(tr("Unexpected model release"));return;}
-            for(auto v:release.value("assets").toArray()){
-                auto asset=v.toObject();
-                if(asset.value("name").toString()!="m2m100-418m-int8.tar.gz")continue;
-                const QString hash=asset.value("digest").toString();
-                const qint64 size=qint64(asset.value("size").toDouble());
-                const QString url="https://github.com/RevMikeG/lingua-models/releases/download/m2m100-418m-int8-v1/m2m100-418m-int8.tar.gz";
-                if(!hash.startsWith("sha256:")||!validHash(hash.mid(7))||size<=0||size>1073741824||asset.value("browser_download_url").toString()!=url){fail(tr("Missing or invalid GitHub asset verification metadata"));return;}
-                fetchUniversalAsset(url,hash.mid(7),size);return;
-            }
-            fail(tr("Universal model archive not published yet"));
-        });
+        loading=true;fraction=0;received=expected=0;emit changed();
+        fetchUniversalAsset(
+            "https://github.com/RevMikeG/lingua-models/releases/download/m2m100-418m-int8-v2/m2m100-418m-int8.tar.gz",
+            UniversalIdentity::v2Hash(),
+            UniversalIdentity::archiveSize(UniversalIdentity::v2Hash()));
     }
     Q_INVOKABLE void removeUniversal(){if(loading)return;QFileInfo info(universalRoot());if(info.isSymLink())return;bool ok=!info.exists()||QDir(universalRoot()).removeRecursively();message=ok?tr("Universal pack removed"):tr("Could not remove universal pack");++generation;emit inventoryChanged();emit changed();}
     QVariantList installedLanguages()const{

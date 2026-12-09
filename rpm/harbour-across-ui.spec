@@ -1,6 +1,6 @@
 Name: harbour-across
 Version: 0.3.0
-Release: 15.3
+Release: 15.4
 Summary: Native offline translator for Sailfish OS
 License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-across

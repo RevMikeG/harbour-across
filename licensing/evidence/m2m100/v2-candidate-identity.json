@@ -1,0 +1,174 @@
+{
+  "archive": {
+    "bytes": 461593146,
+    "sha256": "fae2e411299284f4eccfa30f81b476cebd26672adad754b9e6c7019ba6664206"
+  },
+  "distribution_manifest": {
+    "conversion_script_revision": "13769474fcffd6f4e61103179d7259850f655e13",
+    "engine": "ctranslate2",
+    "engine_version": "4.6.0",
+    "fairseq_license_revision": "e75cff5f2c1d62f12dc911e0bf420025eb1a4e33",
+    "files": {
+      "ATTRIBUTION.md": {
+        "bytes": 866,
+        "sha256": "b919a535514699c4467c24ff864b8aa487304db87af0080f66f1797dace3d3a9"
+      },
+      "LICENSE-M2M100": {
+        "bytes": 1086,
+        "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+      },
+      "UPSTREAM-MODEL-CARD.md": {
+        "bytes": 4603,
+        "sha256": "1fd660f130aedc5ecf1796b47ab47d43d3c4b36541f5387b7adb3df75cb5dfdb"
+      },
+      "config.json": {
+        "bytes": 223,
+        "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+      },
+      "lingua-experimental.json": {
+        "bytes": 2605,
+        "sha256": "3323a305163ef80d54b8575a87692f444e2feaf510fc78859e958774b4c11c9d"
+      },
+      "model.bin": {
+        "bytes": 490667752,
+        "sha256": "a1826980fc5c037e69c7ac94fcb56c03001a66f380eb71863cc0a3879e71421b"
+      },
+      "shared_vocabulary.json": {
+        "bytes": 2796509,
+        "sha256": "7eb5d0ff184c6095c7c10f9911c0aea492250abd12854f9c3d787c64b1c6397e"
+      },
+      "tokenizer/added_tokens.json": {
+        "bytes": 2006,
+        "sha256": "d90c37708272ca7f5b2b10a4635697f57c163a5e01bb3ae1a872f8b29e45e873"
+      },
+      "tokenizer/sentencepiece.bpe.model": {
+        "bytes": 2423393,
+        "sha256": "d8f7c76ed2a5e0822be39f0a4f95a55eb19c78f4593ce609e2edbc2aea4d380a"
+      },
+      "tokenizer/special_tokens_map.json": {
+        "bytes": 1559,
+        "sha256": "009ea667e0ca903c10dac22cf7ae3a3a0b173ff33f8c64154fddd8c043805622"
+      },
+      "tokenizer/tokenizer_config.json": {
+        "bytes": 19818,
+        "sha256": "4dd6427e2067a1c9e873ed6bd17c7ddf6dc790ed72693f391d9d53ed45beecf8"
+      },
+      "tokenizer/vocab.json": {
+        "bytes": 3708092,
+        "sha256": "b6e77e474aeea8f441363aca7614317c06381f3eacfe10fb9856d5081d1074cc"
+      }
+    },
+    "id": "m2m100-418m-int8-v2",
+    "languages": [
+      "af",
+      "am",
+      "ar",
+      "ast",
+      "az",
+      "ba",
+      "be",
+      "bg",
+      "bn",
+      "br",
+      "bs",
+      "ca",
+      "ceb",
+      "cs",
+      "cy",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "et",
+      "fa",
+      "ff",
+      "fi",
+      "fr",
+      "fy",
+      "ga",
+      "gd",
+      "gl",
+      "gu",
+      "ha",
+      "he",
+      "hi",
+      "hr",
+      "ht",
+      "hu",
+      "hy",
+      "id",
+      "ig",
+      "ilo",
+      "is",
+      "it",
+      "ja",
+      "jv",
+      "ka",
+      "kk",
+      "km",
+      "kn",
+      "ko",
+      "lb",
+      "lg",
+      "ln",
+      "lo",
+      "lt",
+      "lv",
+      "mg",
+      "mk",
+      "ml",
+      "mn",
+      "mr",
+      "ms",
+      "my",
+      "ne",
+      "nl",
+      "no",
+      "ns",
+      "oc",
+      "or",
+      "pa",
+      "pl",
+      "ps",
+      "pt",
+      "ro",
+      "ru",
+      "sd",
+      "si",
+      "sk",
+      "sl",
+      "so",
+      "sq",
+      "sr",
+      "ss",
+      "su",
+      "sv",
+      "sw",
+      "ta",
+      "th",
+      "tl",
+      "tn",
+      "tr",
+      "uk",
+      "ur",
+      "uz",
+      "vi",
+      "wo",
+      "xh",
+      "yi",
+      "yo",
+      "zh",
+      "zu"
+    ],
+    "license": "MIT",
+    "quantization": "int8",
+    "revision": "55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636",
+    "schema": 2,
+    "source": "facebook/m2m100_418M"
+  },
+  "id": "m2m100-418m-int8-v2",
+  "manifest_sha256": "7f0a4e2f459af68eb46ce4547ac9b488518e2dfa007a2a015e8ed167d512cfab",
+  "public_release_approved": false,
+  "schema": 1
+}

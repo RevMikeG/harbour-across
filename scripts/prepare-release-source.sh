@@ -149,6 +149,22 @@ cp -a "$ort_audit/evidence/." \
     "$dest/provenance/onnxruntime/"
 
 
+
+capture_source "$root/.build/piper-aarch64-source" piper
+capture_source "$root/.build/piper-aarch64-deps/espeak-ng" piper-espeak-ng
+capture_source "$root/.build/piper-aarch64-deps/openjtalk" piper-openjtalk
+
+mkdir -p "$dest/provenance/piper"
+
+find "$root/.build/piper-aarch64-local"     -name CMakeCache.txt -print0 |
+while IFS= read -r -d '' cache; do
+    relative="${cache#"$root/.build/piper-aarch64-local/"}"
+    install -Dm644 "$cache" "$dest/provenance/piper/$relative"
+done
+
+sha256sum "$root/.build/piper-aarch64-local/"lib*.so     > "$dest/provenance/piper-binary-sha256.txt"
+
+
 echo "Capturing build provenance"
 
 git -C "$sherpa_root" rev-parse HEAD \

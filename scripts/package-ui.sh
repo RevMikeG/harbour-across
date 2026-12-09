@@ -289,6 +289,10 @@ for binary in "$stage/$name/harbour-across" "$stage/$name/"*.so; do
     exit 1
   fi
 done
+# Omit only empty notice placeholders; retain all nonempty upstream texts.
+find "$stage/$name/licenses" -type f -empty -print -delete
+# Keep distinct eSpeak revisions intact; link only byte-identical staged files.
+python3 "$root/scripts/deduplicate-espeak-data.py" "$stage/$name"
 tar -czf "$top/SOURCES/$name.tar.gz" -C "$stage" "$name"
 rpmbuild -bb --target aarch64 --define "_topdir $top" rpm/harbour-across-ui.spec
 find "$top/RPMS" -name '*.rpm'

@@ -23,6 +23,9 @@
 #include <QUrl>
 
 #include "speech-model-info.h"
+#include "recognitionapproval.h"
+#include <QFutureWatcher>
+#include <QtConcurrent/QtConcurrentRun>
 
 class SpeechModels : public QObject {
     Q_OBJECT
@@ -46,6 +49,12 @@ public:
         if(!info(preference))
             preference="tiny";
 
+        connect(&verifier,&QFutureWatcher<QString>::finished,this,[this]{
+            verifying=false;
+            const auto error=verifier.result();
+            message=error.isEmpty()?"Installed speech model verified":error;
+            notify();
+        });
         timeout.setSingleShot(true);
 
         connect(&timeout,&QTimer::timeout,
@@ -55,11 +64,12 @@ public:
     }
 
     ~SpeechModels() {
+        verifier.waitForFinished();
         cleanup();
     }
 
     bool busy() const {
-        return reply!=nullptr;
+        return reply!=nullptr || verifying;
     }
 
     double progress() const {
@@ -144,6 +154,16 @@ public:
         return ready() ? path(selected()) : QString();
     }
 
+    Q_INVOKABLE QVariantMap modelInformation(const QString &id) const {
+        return RecognitionApproval::information("whisper",id,path(id),installed(id));
+    }
+    Q_INVOKABLE void verifyModel(const QString &id){
+        if(busy()||!installed(id))return;
+        const auto m=RecognitionApproval::find("whisper",id);
+        const auto target=path(id);
+        verifying=true;message="Verifying installed speech model";notify();
+        verifier.setFuture(QtConcurrent::run([target,m]{return RecognitionApproval::verify(target,m);}));
+    }
     Q_INVOKABLE void select(const QString &id) {
         if(busy() || !installed(id))
             return;
@@ -160,6 +180,7 @@ public:
             return;
 
         if(QFile::remove(path(id))) {
+            QFile::remove(RecognitionApproval::recordPath(path(id)));
             message="Speech model removed";
         } else {
             message="Cannot remove speech model";
@@ -188,17 +209,17 @@ public:
 
         message="Downloading speech model...";
 
-        QUrl url(
-            QString("https://huggingface.co/ggerganov/"
-                    "whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/")+
-            m->filename
-        );
+        const auto approval=RecognitionApproval::find("whisper",id);
+        if(!RecognitionApproval::matches(approval,QString::fromLatin1(m->filename),m->size,QByteArray(m->sha256))){
+            fail("Speech model identity not approved");return;
+        }
+        QUrl url(approval.value("url").toString());
 
         request(url);
     }
 
     Q_INVOKABLE void cancel() {
-        if(!busy())
+        if(!reply)
             return;
 
         cleanup();
@@ -369,6 +390,8 @@ private:
         }
 
         const QString completed=current;
+        const bool recorded=RecognitionApproval::writeRecord(path(completed),
+            RecognitionApproval::find("whisper",completed),false);
 
         cleanup();
 
@@ -378,7 +401,7 @@ private:
             "speech/model",completed
         );
 
-        message="Speech model installed";
+        message=recorded?"Speech model installed":"Speech model installed; attribution could not be saved";
 
         fraction=1;
 
@@ -413,6 +436,8 @@ private:
         notify();
     }
 
+    QFutureWatcher<QString> verifier;
+    bool verifying=false;
     QNetworkAccessManager network;
     QNetworkReply *reply=nullptr;
     QSaveFile *file=nullptr;

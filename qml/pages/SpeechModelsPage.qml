@@ -109,6 +109,16 @@ Page {
                     }
 
                     Button {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: qsTr("Model information")
+                        onClicked: pageStack.push(Qt.resolvedUrl("RecognitionModelInfoPage.qml"), {
+                            engine: "whisper",
+                            modelId: modelId,
+                            modelName: modelData.name
+                        })
+                    }
+
+                    Button {
                         anchors.horizontalCenter:
                             parent.horizontalCenter
 

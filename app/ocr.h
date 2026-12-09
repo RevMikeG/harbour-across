@@ -8,6 +8,7 @@
 
 #pragma once
 #include "languagenames.h"
+#include "recognitionapproval.h"
 #include <QObject>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -42,6 +43,12 @@ class Ocr : public QObject {
 public:
     explicit Ocr(QObject *parent=nullptr):QObject(parent){
         discardCapture();
+        connect(&verifier,&QFutureWatcher<QString>::finished,this,[this]{
+            active=false;fraction=0;
+            const auto error=verifier.result();
+            message=error.isEmpty()?tr("Installed recognition model verified"):error;
+            ++generation;emit changed();
+        });
         connect(&worker,&QFutureWatcher<QVariantMap>::finished,this,[this]{
             auto value=worker.result();active=false;fraction=0;
             if(cleanupPending){cleanupPending=false;discardCapture();}
@@ -51,7 +58,7 @@ public:
             emit changed();
         });
     }
-    ~Ocr(){worker.waitForFinished();active=false;discardCapture();}
+    ~Ocr(){verifier.waitForFinished();worker.waitForFinished();active=false;discardCapture();}
     bool busy()const{return active;}
     QString status()const{return message;}
     QString text()const{return result;}
@@ -104,41 +111,58 @@ public:
         return out;
     }
     Q_INVOKABLE void clear(){if(!active){result.clear();message.clear();emit changed();}}
+    Q_INVOKABLE QVariantMap modelInformation(QString code)const{
+        return RecognitionApproval::information("tesseract",code,root()+"/"+code+".traineddata",installed(code));
+    }
+    Q_INVOKABLE void verifyModel(QString code){
+        if(active||!installed(code))return;
+        const auto m=RecognitionApproval::find("tesseract",code);
+        const QString target=root()+"/"+code+".traineddata";
+        active=true;fraction=0;message=tr("Verifying installed recognition model");emit changed();
+        verifier.setFuture(QtConcurrent::run([target,m]{return RecognitionApproval::verify(target,m);}));
+    }
     Q_INVOKABLE void remove(QString code){
         if(active||!valid(code))return;
-        if(QFile::remove(root()+"/"+code+".traineddata")){++generation;message=tr("Recognition language removed");}
+        if(QFile::remove(root()+"/"+code+".traineddata")){QFile::remove(RecognitionApproval::recordPath(root()+"/"+code+".traineddata"));++generation;message=tr("Recognition language removed");}
         else message=tr("Could not remove recognition language");
         emit changed();
     }
     Q_INVOKABLE void download(QString code){
         if(active||!valid(code)||installed(code))return;
-        const QByteArray expected=expectedHash(code);
+        const auto approval=RecognitionApproval::find("tesseract",code);
+        const QByteArray expected=approval.value("sha256").toString().toLatin1();
+        const qint64 expectedSize=qint64(approval.value("size").toDouble());
+        if(approval.isEmpty()||expectedSize<=1024||expectedSize>32*1024*1024){
+            message=tr("Recognition model identity not approved");emit changed();return;
+        }
         if(expected.size()!=64){message=tr("Recognition model checksum unavailable");emit changed();return;}
         if(!QDir().mkpath(root())){message=tr("Cannot create recognition storage");emit changed();return;}
         active=true;fraction=0;message=tr("Downloading recognition language");emit changed();
         // Official tagged upstream model, no user text or images sent.
-        QNetworkRequest req(QUrl("https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/"+code+".traineddata"));
+        QNetworkRequest req{QUrl(approval.value("url").toString())};
         auto reply=network.get(req);
         reply->setReadBufferSize(1024*1024);
         auto file=new QSaveFile(root()+"/"+code+".traineddata",this);
+        file->setDirectWriteFallback(false);
         if(!file->open(QIODevice::WriteOnly)){reply->abort();reply->deleteLater();file->deleteLater();active=false;message=tr("Cannot save recognition language");emit changed();return;}
         auto count=new qint64(0);
         auto failed=new bool(false);
         auto hash=std::make_shared<QCryptographicHash>(QCryptographicHash::Sha256);
-        connect(reply,&QNetworkReply::readyRead,this,[reply,file,count,failed,hash]{
+        connect(reply,&QNetworkReply::readyRead,this,[reply,file,count,failed,hash,expectedSize]{
             auto data=reply->readAll();*count+=data.size();hash->addData(data);
-            if(*count>32*1024*1024||file->write(data)!=data.size()){*failed=true;reply->abort();}
+            if(*count>expectedSize||file->write(data)!=data.size()){*failed=true;reply->abort();}
         });
         connect(reply,&QNetworkReply::downloadProgress,this,[this](qint64 n,qint64 total){fraction=total>0?qBound(0.0,double(n)/total,1.0):0;emit changed();});
         QTimer::singleShot(300000,reply,[reply]{if(reply->isRunning())reply->abort();});
-        connect(reply,&QNetworkReply::finished,this,[this,reply,file,count,failed,hash,expected]{
+        connect(reply,&QNetworkReply::finished,this,[this,reply,file,count,failed,hash,expected,expectedSize,approval,code]{
             auto tail=reply->readAll();*count+=tail.size();hash->addData(tail);
-            const bool verified=hash->result().toHex()==expected;
+            const bool verified=*count==expectedSize&&hash->result().toHex()==expected;
             bool ok=verified&&!*failed&&*count>1024&&*count<=32*1024*1024&&reply->error()==QNetworkReply::NoError&&reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()==200&&file->write(tail)==tail.size();
             if(ok)ok=file->commit();else file->cancelWriting();
+            const bool recorded=ok&&RecognitionApproval::writeRecord(root()+"/"+code+".traineddata",approval,false);
             delete count;delete failed;file->deleteLater();reply->deleteLater();
             active=false;fraction=0;
-            if(ok){++generation;message=tr("Recognition language installed");}else message=replyErrorMessage(verified);
+            if(ok){++generation;message=recorded?tr("Recognition language installed"):tr("Recognition language installed; attribution could not be saved");}else message=replyErrorMessage(verified);
             emit changed();
         });
     }
@@ -192,17 +216,9 @@ signals:
 private:
     bool cleanupPending=false;
     QString replyErrorMessage(bool verified)const{return verified?tr("Recognition language download failed"):tr("Download failed or model checksum did not match");}
-    QByteArray expectedHash(const QString &code)const{
-        QFile file("/usr/share/harbour-across/ocr-sha256.txt");
-        if(!file.open(QIODevice::ReadOnly))return {};
-        while(!file.atEnd()){
-            const auto fields=file.readLine().simplified().split(' ');
-            if(fields.size()==2&&fields[1]==code.toLatin1()+".traineddata")return fields[0];
-        }
-        return {};
-    }
     bool valid(const QString &code)const{for(const auto &v:languages())if(v.toMap().value("code").toString()==code)return true;return false;}
     QNetworkAccessManager network;
+    QFutureWatcher<QString> verifier;
     QFutureWatcher<QVariantMap> worker;
     bool active=false;
     int generation=0;

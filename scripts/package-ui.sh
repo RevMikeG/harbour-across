@@ -246,6 +246,15 @@ install -Dm644 \
   "$root/.build/whisper.cpp/LICENSE" \
   "$stage/$name/licenses/whisper/LICENSE"
 
+# Recognition model notices, distinct from engine source licences.
+for document in OPENAI-LICENSE OPENAI-README.md GGML-MODEL-CARD.md revision.txt original-revision.txt; do
+    install -Dm644 "$root/licensing/evidence/whisper/$document" "$stage/$name/licenses/whisper-models/$document"
+done
+for document in LICENSE README.md source-revision.txt sha256.txt; do
+    install -Dm644 "$root/licensing/evidence/tesseract/$document" "$stage/$name/licenses/tesseract-models/$document"
+done
+# Keep the legacy checksum file consistent with the reviewed model identities.
+cmp "$root/.build/ocr-checksums/sha256.txt" "$root/licensing/evidence/tesseract/sha256.txt"
 install -m644 "$root/.build/ocr-checksums/sha256.txt" "$stage/$name/ocr-sha256.txt"
 # Raster launcher assets are generated from the checked-in design before packaging.
 for size in 86 108 128 172; do

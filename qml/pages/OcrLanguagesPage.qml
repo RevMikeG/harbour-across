@@ -36,14 +36,35 @@ Page {
             Column {
                 x: Theme.horizontalPageMargin; width: parent.width-2*x; anchors.verticalCenter: parent.verticalCenter
                 Label { text: modelData.name; width: parent.width; truncationMode: TruncationMode.Fade }
-                Label { text: item.ready?(page.selectMode?qsTr("Installed · tap to select"):qsTr("Installed · tap to remove")):(page.selectMode?qsTr("Tap to download and select"):qsTr("Tap to download")); color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall }
+                Label { text: item.ready?(page.selectMode?qsTr("Installed · tap to select"):qsTr("Installed · model information")):(page.selectMode?qsTr("Tap to download and select"):qsTr("Tap to download")); color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall }
             }
             onClicked: if(!ocr.busy){
                 if(page.selectMode){
                     if(ready){if(page.choose)page.choose(code);pageStack.pop()}
                     else{page.pendingCode=code;ocr.download(code)}
-                }else if(ready){var key=code;remorseAction(qsTr("Removing recognition language"),function(){ocr.remove(key)})}
+                }else if(ready){
+                    pageStack.push(Qt.resolvedUrl("RecognitionModelInfoPage.qml"), {
+                        engine: "tesseract", modelId: item.code, modelName: modelData.name
+                    })
+                }
                 else ocr.download(code)
+            }
+            menu: ContextMenu {
+                MenuItem {
+                    text: qsTr("Model information")
+                    onClicked: pageStack.push(Qt.resolvedUrl("RecognitionModelInfoPage.qml"), {
+                        engine: "tesseract", modelId: item.code, modelName: modelData.name
+                    })
+                }
+                MenuItem {
+                    text: qsTr("Remove recognition language")
+                    visible: item.ready && !page.selectMode
+                    enabled: !ocr.busy
+                    onClicked: {
+                        var key=item.code
+                        item.remorseAction(qsTr("Removing recognition language"),function(){ocr.remove(key)})
+                    }
+                }
             }
         }
         ViewPlaceholder { enabled: page.all.length===0; text: qsTr("No matching recognition languages"); hintText: qsTr("Try a different search") }

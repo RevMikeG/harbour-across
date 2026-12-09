@@ -1,0 +1,2119 @@
+{
+  "schema": 1,
+  "application": "Across",
+  "policy": {
+    "default_approval": false,
+    "distribution_method": "direct-upstream",
+    "exact_identity_required": true,
+    "preserve_existing_installations": true
+  },
+  "models": [
+    {
+      "id": "tiny",
+      "engine": "whisper",
+      "filename": "ggml-tiny-q5_1.bin",
+      "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+      "size": 32152673,
+      "repository": "ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny-q5_1.bin",
+      "license": "MIT",
+      "provider": "OpenAI / whisper.cpp",
+      "attribution": "Whisper model weights: Copyright (c) 2022 OpenAI. Converted to GGML and quantised by the whisper.cpp project.",
+      "license_url": "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/whisper/revision.txt",
+          "sha256": "c579015baf456166c9f2271c9655b891503ccbf47b45086e49a6f4976d94e095"
+        },
+        {
+          "path": "licensing/evidence/whisper/original-revision.txt",
+          "sha256": "61e4760151d340d8c7f28364ecb27936671b52f53ac299c92a425b47a2c9ddf6"
+        },
+        {
+          "path": "licensing/evidence/whisper/OPENAI-README.md",
+          "sha256": "38c180c2a8d8ba628a3e131ad42bf06c8a51bb681efb30fbe28d5a0f4b65f288"
+        },
+        {
+          "path": "licensing/evidence/whisper/OPENAI-LICENSE",
+          "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+        },
+        {
+          "path": "licensing/evidence/whisper/GGML-MODEL-CARD.md",
+          "sha256": "21fd967098804f33fc84e803fb0e5ab7666d71801f4027cf28a65e7af09c1758"
+        },
+        {
+          "path": "licensing/evidence/whisper/ggml-metadata.json",
+          "sha256": "56f5cd626fb6ea344ae5b55a15a5b9860bea7b6291aab4b183aec07347a1a507"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "base",
+      "engine": "whisper",
+      "filename": "ggml-base-q5_1.bin",
+      "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+      "size": 59707625,
+      "repository": "ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-q5_1.bin",
+      "license": "MIT",
+      "provider": "OpenAI / whisper.cpp",
+      "attribution": "Whisper model weights: Copyright (c) 2022 OpenAI. Converted to GGML and quantised by the whisper.cpp project.",
+      "license_url": "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/whisper/revision.txt",
+          "sha256": "c579015baf456166c9f2271c9655b891503ccbf47b45086e49a6f4976d94e095"
+        },
+        {
+          "path": "licensing/evidence/whisper/original-revision.txt",
+          "sha256": "61e4760151d340d8c7f28364ecb27936671b52f53ac299c92a425b47a2c9ddf6"
+        },
+        {
+          "path": "licensing/evidence/whisper/OPENAI-README.md",
+          "sha256": "38c180c2a8d8ba628a3e131ad42bf06c8a51bb681efb30fbe28d5a0f4b65f288"
+        },
+        {
+          "path": "licensing/evidence/whisper/OPENAI-LICENSE",
+          "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+        },
+        {
+          "path": "licensing/evidence/whisper/GGML-MODEL-CARD.md",
+          "sha256": "21fd967098804f33fc84e803fb0e5ab7666d71801f4027cf28a65e7af09c1758"
+        },
+        {
+          "path": "licensing/evidence/whisper/ggml-metadata.json",
+          "sha256": "56f5cd626fb6ea344ae5b55a15a5b9860bea7b6291aab4b183aec07347a1a507"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "afr",
+      "engine": "tesseract",
+      "filename": "afr.traineddata",
+      "sha256": "126d480bfae95be2a911ed4916465e27bde75fea2da631e21b96762e5f239646",
+      "size": 2652786,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/afr.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "ara",
+      "engine": "tesseract",
+      "filename": "ara.traineddata",
+      "sha256": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
+      "size": 1432056,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/ara.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "ben",
+      "engine": "tesseract",
+      "filename": "ben.traineddata",
+      "sha256": "31163084c279aaebd376216f0c3d5c17ad4b5fee8db49dae79c20000b5de5964",
+      "size": 855841,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/ben.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "bul",
+      "engine": "tesseract",
+      "filename": "bul.traineddata",
+      "sha256": "aebc9b0fcc8cfaf8a9f38a02bb7b85052bd850744696a2c11cf0081820e5b21e",
+      "size": 1675212,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/bul.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "cat",
+      "engine": "tesseract",
+      "filename": "cat.traineddata",
+      "sha256": "250db73cd5b380d2798581295dc12f20d0828cdb335a65d833d12dfdbf57117d",
+      "size": 1146012,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/cat.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "ces",
+      "engine": "tesseract",
+      "filename": "ces.traineddata",
+      "sha256": "934bcaf97ef3348413263331131c9fa7f55f30db333c711929c124fb635f7e1b",
+      "size": 3795684,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/ces.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "chi_sim",
+      "engine": "tesseract",
+      "filename": "chi_sim.traineddata",
+      "sha256": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+      "size": 2469156,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/chi_sim.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "chi_tra",
+      "engine": "tesseract",
+      "filename": "chi_tra.traineddata",
+      "sha256": "529c5b5797d64b126065cd55f2bb4c7fd7b15790798091b1ff259941a829330b",
+      "size": 2366642,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/chi_tra.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "cym",
+      "engine": "tesseract",
+      "filename": "cym.traineddata",
+      "sha256": "7f6ee3374749645a7c92dfe773f5c3d6492194d371712ecfd775edc53c363fb4",
+      "size": 2208919,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/cym.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "dan",
+      "engine": "tesseract",
+      "filename": "dan.traineddata",
+      "sha256": "acb1fd074487a31d1294fcdfd7d7c673467ffd8aeacb2ccd61ebcbf04eb4e2fa",
+      "size": 2580059,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/dan.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "deu",
+      "engine": "tesseract",
+      "filename": "deu.traineddata",
+      "sha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
+      "size": 1525436,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/deu.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "ell",
+      "engine": "tesseract",
+      "filename": "ell.traineddata",
+      "sha256": "4fba8a0b461038d51f1c20d043d4f2ac38c4e778f1b90830847f7bd8fa3ba726",
+      "size": 1419514,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/ell.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "eng",
+      "engine": "tesseract",
+      "filename": "eng.traineddata",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "size": 4113088,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/eng.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "est",
+      "engine": "tesseract",
+      "filename": "est.traineddata",
+      "sha256": "515d4a773682b286369511e83fe412bcff16a92a886f99c761c1d760a7e30456",
+      "size": 4458101,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/est.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "fas",
+      "engine": "tesseract",
+      "filename": "fas.traineddata",
+      "sha256": "db1c0a91208aff00d3cf1ed2c1d23f76419afd5f024688b4f71adc3f2ce4a505",
+      "size": 431500,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/fas.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "fin",
+      "engine": "tesseract",
+      "filename": "fin.traineddata",
+      "sha256": "61a04cd62b507c3d9ae0e1cda399e6715ebf49dea9df47897c8acdcd3bd3e13c",
+      "size": 7865732,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/fin.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "fra",
+      "engine": "tesseract",
+      "filename": "fra.traineddata",
+      "sha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+      "size": 1130365,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/fra.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "gle",
+      "engine": "tesseract",
+      "filename": "gle.traineddata",
+      "sha256": "2fe9ba6119aac7e2a20d6cfb69ed91afe9520f41bc7e3a903f84280f2663858d",
+      "size": 1181824,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/gle.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "heb",
+      "engine": "tesseract",
+      "filename": "heb.traineddata",
+      "sha256": "11f9e43ab227f786352a50f75c94c2e9906f1baba86d93276da19da7ce0904db",
+      "size": 961404,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/heb.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "hin",
+      "engine": "tesseract",
+      "filename": "hin.traineddata",
+      "sha256": "4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825",
+      "size": 1122751,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/hin.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "hrv",
+      "engine": "tesseract",
+      "filename": "hrv.traineddata",
+      "sha256": "9e515d9832ce259dbab550b1cc6b998f8b929faf2edacaaca981b05adb130571",
+      "size": 4103348,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/hrv.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "hun",
+      "engine": "tesseract",
+      "filename": "hun.traineddata",
+      "sha256": "35067e7cfe102dcdc953f9a758fdfaa6296b17a1ee6d874ee780fa306430b9fb",
+      "size": 5296273,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/hun.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "ind",
+      "engine": "tesseract",
+      "filename": "ind.traineddata",
+      "sha256": "69786901da87ab8766c1ea7fbb10b28f2110c14da3f6c8f2735df131fba95d88",
+      "size": 1122661,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/ind.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "isl",
+      "engine": "tesseract",
+      "filename": "isl.traineddata",
+      "sha256": "5ec828c363f3f0062c3caf08216677cf5f3c0c981b05fab445123a16b98f10a9",
+      "size": 2278973,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/isl.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "ita",
+      "engine": "tesseract",
+      "filename": "ita.traineddata",
+      "sha256": "b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827",
+      "size": 2701314,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/ita.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "jpn",
+      "engine": "tesseract",
+      "filename": "jpn.traineddata",
+      "sha256": "1f5de9236d2e85f5fdf4b3c500f2d4926f8d9449f28f5394472d9e8d83b91b4d",
+      "size": 2471260,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/jpn.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "kor",
+      "engine": "tesseract",
+      "filename": "kor.traineddata",
+      "sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+      "size": 1677415,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/kor.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "lat",
+      "engine": "tesseract",
+      "filename": "lat.traineddata",
+      "sha256": "3859d8ba60404f4b79830622625bbc76fb4ee2808eac1ad360ffa77f0a533328",
+      "size": 3187463,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/lat.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "lav",
+      "engine": "tesseract",
+      "filename": "lav.traineddata",
+      "sha256": "7d9eaf22254b381f18b806cd6cb647862a397a7221adbce3e22cc421793a8847",
+      "size": 2717247,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/lav.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "lit",
+      "engine": "tesseract",
+      "filename": "lit.traineddata",
+      "sha256": "1e383df5b055583bc01cb5764ecdf74c540753f2cb3f8205e7105361da4bc989",
+      "size": 3154896,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/lit.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "msa",
+      "engine": "tesseract",
+      "filename": "msa.traineddata",
+      "sha256": "e41a3e5febfec50c90371eb1cbb17a48b10cad387900e3420b1f134c1b766cba",
+      "size": 1747801,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/msa.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "nld",
+      "engine": "tesseract",
+      "filename": "nld.traineddata",
+      "sha256": "ced0e5e046a84c908a6aa7accbef9a232c4a5d9a8276691b81c6ee64d02963f6",
+      "size": 6050296,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/nld.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "nor",
+      "engine": "tesseract",
+      "filename": "nor.traineddata",
+      "sha256": "0451eb4f8049ae78196806bf878a389a2f40f1386fe038568cf4441226ba6ef2",
+      "size": 3610079,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/nor.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "pol",
+      "engine": "tesseract",
+      "filename": "pol.traineddata",
+      "sha256": "c4476cdbc0e33d898d32345122b7be1cbf85ace15f920f06c7714756e1ef79b2",
+      "size": 4765518,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/pol.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "por",
+      "engine": "tesseract",
+      "filename": "por.traineddata",
+      "sha256": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb",
+      "size": 1982756,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/por.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "ron",
+      "engine": "tesseract",
+      "filename": "ron.traineddata",
+      "sha256": "9adfde6b51ba4b97efd10ea37c3070fd3fc2bad7815e81f5c3c198cd96216cc9",
+      "size": 2376323,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/ron.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "rus",
+      "engine": "tesseract",
+      "filename": "rus.traineddata",
+      "sha256": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225",
+      "size": 3861738,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/rus.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "slk",
+      "engine": "tesseract",
+      "filename": "slk.traineddata",
+      "sha256": "fbcc400a9c74c6a13d922fcb1211b655d1b165387b675ed75cd2dbd756b974a5",
+      "size": 4427661,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/slk.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "slv",
+      "engine": "tesseract",
+      "filename": "slv.traineddata",
+      "sha256": "b937632c17ce5fdf20535d25feec044da10a0c4c8234f4302d5606fd671cf60d",
+      "size": 3003829,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/slv.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "spa",
+      "engine": "tesseract",
+      "filename": "spa.traineddata",
+      "sha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
+      "size": 2294433,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/spa.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "srp",
+      "engine": "tesseract",
+      "filename": "srp.traineddata",
+      "sha256": "aa41ae3d9cc705e60d398ab38a5c3cc8b772c0d420c7d4f0859beb13d0e321b6",
+      "size": 2149931,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/srp.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "swe",
+      "engine": "tesseract",
+      "filename": "swe.traineddata",
+      "sha256": "f7304988d41f833efebcc2d529df54b1903ecebbc3da1faabd19a0fddd4fe586",
+      "size": 4167034,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/swe.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "tam",
+      "engine": "tesseract",
+      "filename": "tam.traineddata",
+      "sha256": "d02fbec24be4b07e32e80d0ccfc3b6b67a3c5d61c9d0a7c8532677990912c6ec",
+      "size": 3237963,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/tam.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "tel",
+      "engine": "tesseract",
+      "filename": "tel.traineddata",
+      "sha256": "d10691fddd5b67802e1c12800ebb321d3b8bcd8d24a2ac3ff206f93188c04ab5",
+      "size": 2769654,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/tel.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "tha",
+      "engine": "tesseract",
+      "filename": "tha.traineddata",
+      "sha256": "294227cc2d1292b0acb28d61d4115c88252b96d466ca90b417cf4cf0c67bf07c",
+      "size": 1072600,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/tha.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "tur",
+      "engine": "tesseract",
+      "filename": "tur.traineddata",
+      "sha256": "7393381111e1152420fc4092cb44eef4237580d21b92bf30d7d221aad192c6b7",
+      "size": 4550554,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/tur.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "ukr",
+      "engine": "tesseract",
+      "filename": "ukr.traineddata",
+      "sha256": "d59e53e2bded32f4445f124b4b00240fcac7e8044c003ab822ccb94f0b3db59b",
+      "size": 3825102,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/ukr.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "urd",
+      "engine": "tesseract",
+      "filename": "urd.traineddata",
+      "sha256": "62e8250ce2a994106e313a82e26a516a39e2cf159d0ce3c5b5008387fd0d555f",
+      "size": 1398718,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/urd.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    },
+    {
+      "id": "vie",
+      "engine": "tesseract",
+      "filename": "vie.traineddata",
+      "sha256": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+      "size": 531275,
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "65727574dfcd264acbb0c3e07860e4e9e9b22185",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/vie.traineddata",
+      "license": "Apache-2.0",
+      "provider": "Tesseract OCR / tessdata_fast",
+      "attribution": "Tesseract tessdata_fast language model, distributed by the Tesseract OCR project under Apache-2.0.",
+      "license_url": "https://github.com/tesseract-ocr/tessdata_fast/blob/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "evidence": [
+        {
+          "path": "licensing/evidence/tesseract/source-revision.txt",
+          "sha256": "3056c58ecf3e8b9a39e5ded4b14925828ca087368c851ecb0d0687395d726245"
+        },
+        {
+          "path": "licensing/evidence/tesseract/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licensing/evidence/tesseract/README.md",
+          "sha256": "5196105c05ef1eb4b690878ab01629f8638e4eb96202787cde345ec5bb1031a5"
+        },
+        {
+          "path": "licensing/evidence/tesseract/sha256.txt",
+          "sha256": "286afefec5064c0013a52c29b371d4f31177da90b40fee3d462c7af7776372e5"
+        }
+      ],
+      "upstream_identity_verified": true,
+      "binary_verified": true,
+      "approved": true,
+      "approval_review": {
+        "distribution_method": "direct-upstream",
+        "licence_scope_reviewed": true,
+        "attribution_reviewed": true,
+        "exact_binary_verified": true
+      }
+    }
+  ]
+}

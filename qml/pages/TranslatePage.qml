@@ -15,7 +15,7 @@ Page {
     property bool working: translator.busy || speech.busy || tts.busy || voiceModels.busy
 
     function listen(text, code) {
-        if (!voiceModels.ready(code)) {
+        if (!tts.ready(code)) {
             pageStack.push(Qt.resolvedUrl("VoiceModelsPage.qml"), {language: code})
             return
         }

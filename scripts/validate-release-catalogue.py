@@ -1,81 +1,44 @@
 #!/usr/bin/env python3
-
+# SPDX-License-Identifier: MPL-2.0
+"""Fail closed unless public catalogue exactly matches approved Piper downloads."""
 import json
 import re
+import runpy
 from pathlib import Path
-
-root = Path(__file__).resolve().parent.parent
-
-catalogue = json.loads(
-    (root / "assets/tts-voices.json").read_text()
-)
-
-manifest = json.loads(
-    (root / "licensing/voice-approvals.json").read_text()
-)
-
-def fail(message):
-    raise SystemExit("RELEASE BLOCKED: " + message)
-
-if catalogue.get("schema") != 1:
-    fail("Unsupported catalogue schema")
-
-if manifest.get("schema") != 1:
-    fail("Unsupported approval manifest schema")
-
-if catalogue.get("distribution") != "release":
-    fail("Catalogue is not approved for public distribution")
-
-approvals = {}
-
-for entry in manifest["voices"]:
-    if entry["id"] in approvals:
-        fail("Duplicate approval: " + entry["id"])
-    approvals[entry["id"]] = entry
-
-voices = catalogue["voices"]
-
-if not voices:
-    fail("Empty release catalogue")
-
-seen = set()
-
-for voice in voices:
-    voice_id = voice["id"]
-
-    if voice_id in seen:
-        fail("Duplicate voice: " + voice_id)
-
-    seen.add(voice_id)
-
-    approval = approvals.get(voice_id)
-
-    if not approval or approval.get("approved") is not True:
-        fail("Unapproved voice: " + voice_id)
-
-    digest = voice.get("sha256", "")
-
-    if not re.fullmatch(r"[0-9a-f]{64}", digest):
-        fail("Invalid checksum: " + voice_id)
-
-    if digest != approval.get("verified_archive_sha256"):
-        fail("Checksum mismatch: " + voice_id)
-
-    if approval.get("attribution_reviewed") is not True:
-        fail("Attribution not reviewed: " + voice_id)
-
-    for field in ("model_license", "source_revision"):
-        if not approval.get(field):
-            fail("Missing " + field + ": " + voice_id)
-
-    if voice.get("license") != approval["model_license"]:
-        fail("Licence mismatch: " + voice_id)
-
-    if voice.get("source_revision") != approval["source_revision"]:
-        fail("Source revision mismatch: " + voice_id)
-
-    if voice.get("attribution") != approval.get("attribution", []):
-        fail("Attribution mismatch: " + voice_id)
-
-print("PASS: Release catalogue validated")
-print("Approved voices:", len(voices))
+ROOT=Path(__file__).resolve().parents[1]
+def require(ok,msg):
+    if not ok: raise ValueError("RELEASE BLOCKED: "+msg)
+def validate(catalogue, rows, legacy):
+    require(catalogue.get("schema")==1 and catalogue.get("distribution")=="release",
+            "Not a release catalogue")
+    expected={r["id"]:r for r in rows}
+    require(bool(expected) and len(expected)==len(rows),"Empty or duplicate approvals")
+    seen=set()
+    for v in catalogue["voices"]:
+        ident=v["id"]
+        require(ident in expected and ident not in seen,"Unknown or duplicate voice: "+ident)
+        seen.add(ident)
+        for k,value in expected[ident].items():
+            require(type(v.get(k)) is type(value) and v[k]==value,ident+": mismatch "+k)
+        m=re.fullmatch(r"piper-([a-z]{2,3})_([A-Z]{2})-([A-Za-z0-9_-]+)-(x_low|low|medium|high)",ident)
+        require(m is not None,"Invalid ID")
+        lang,region,name,quality=m.groups()
+        require(v.get("language")==lang and v.get("region")==region and
+                v.get("locale")==lang+"_"+region and v.get("quality")==quality,
+                ident+": inconsistent locale or quality")
+        require(isinstance(v.get("name"),str) and bool(v["name"].strip()),"Missing display name")
+    require(seen==set(expected),"Approved catalogue incomplete")
+    require(legacy.get("schema")==1,"Invalid legacy catalogue")
+    ids=set()
+    for v in legacy["voices"]:
+        require(v["id"] not in ids,"Duplicate legacy identity")
+        ids.add(v["id"])
+        require("url" not in v and "sha256" not in v,"Downloadable legacy identity")
+def main():
+    c=runpy.run_path(str(ROOT/"scripts/generate-voice-allowlist.py"))
+    rows=c["compile_registry"](json.loads((ROOT/"licensing/piper-approvals.json").read_text()))
+    validate(json.loads((ROOT/"assets/tts-voices.json").read_text()),rows,
+             json.loads((ROOT/"assets/tts-legacy-voices.json").read_text()))
+    require((ROOT/"app/voiceallowlist.generated.h").read_text()==c["header"](rows),"Stale compiled approval list")
+    print("PASS: Release catalogue validated; approved voices:",len(rows))
+if __name__=="__main__":main()

@@ -52,6 +52,12 @@ Page {
                 enabled: !voiceModels.busy
                 onClicked: page.language=""
             }
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width-2*x
+                wrapMode: Text.Wrap
+                text: qsTr("Basic offline speech is built in for supported languages. Install a neural voice for more natural playback.")
+            }
             TextSwitch {
                 text: qsTr("Installed voices only")
                 checked: page.installedOnly
@@ -143,7 +149,7 @@ Page {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        visible: voiceModels.busy
+        visible: voiceModels.busy && !voiceModels.verifying
         spacing: Theme.paddingSmall
         Separator { width: parent.width; color: Theme.highlightColor }
         Label {

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "creator": "KBLab, National Library of Sweden",
+  "original_release": "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-sv-se-nst-medium.tar.gz",
+  "model_sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e",
+  "model_size": 63104526,
+  "config_sha256": "14f349e8e9ef7734c77a24d63bbb28cec50404d6d4d3d0e7fa4b4c3a20ffa8c1",
+  "config_size": 5773,
+  "original_model_exact_match": true,
+  "original_config_exact_match": true,
+  "creator_repository_license": "CC0-1.0",
+  "checkpoint_export_reproduced": false,
+  "dataset_reference": "sbr-18",
+  "dataset_catalogue_available": false,
+  "distribution_approved": false
+}

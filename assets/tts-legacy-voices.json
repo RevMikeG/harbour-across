@@ -1658,6 +1658,24 @@
       "quality": "medium",
       "engine": "piper-vits",
       "size": 59854831
+    },
+    {
+      "id": "piper-it_IT-serena-medium",
+      "language": "it",
+      "region": "IT",
+      "locale": "it_IT",
+      "name": "Serena",
+      "quality": "medium",
+      "size": 60002525
+    },
+    {
+      "id": "piper-de_DE-thorsten_cc0-medium",
+      "language": "de",
+      "region": "DE",
+      "locale": "de_DE",
+      "name": "Thorsten Cc0",
+      "quality": "medium",
+      "size": 59893841
     }
   ]
 }

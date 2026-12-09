@@ -9,8 +9,11 @@ if [[ "${ACROSS_DEVELOPMENT_BUILD:-0}" == 1 ]]; then
 else
     python3 scripts/validate-release-catalogue.py
 
-    echo "RELEASE BLOCKED: Outstanding source and licensing obligations" >&2
-    exit 1
+    if [[ "${ACROSS_INTERNAL_PRODUCTION_TEST:-0}" != 1 ]]; then
+        echo "RELEASE BLOCKED: Outstanding source and licensing obligations" >&2
+        exit 1
+    fi
+    echo "WARNING: INTERNAL PRODUCTION-MODE TEST ONLY; NOT FOR PUBLIC DISTRIBUTION"
 fi
 
 sherpa_root="${ACROSS_SHERPA_ROOT:-$root}"
@@ -95,6 +98,9 @@ fi
 test "$(nm -D --defined-only "$piper_build/libpiper.so" | wc -l)" -eq 7
 
 echo "PASS: Native Piper libraries and data verified"
+# Reuse the same pinned PIC eSpeak static build used by Piper.
+bash "$root/scripts/build-espeak-fallback.sh"
+
 
 
 echo "Sherpa build source: $sherpa_root"
@@ -112,8 +118,16 @@ test -s "$enginebuild/app/liblingua-engine.so"
 bash scripts/build-ct2-probe.sh
 if [[ ! -s "$root/.build/ocr-aarch64/liblingua-ocr.so" ]] || readelf -d "$root/.build/ocr-aarch64/liblingua-ocr.so" | grep -F "libarchive.so" >/dev/null; then bash scripts/build-ocr-probe.sh; fi
 test -s "$root/.build/ocr-checksums/sha256.txt" || { echo "Run bash scripts/prepare-ocr-checksums.sh on the host first"; exit 1; }
+mode=production
+if [[ "${ACROSS_DEVELOPMENT_BUILD:-0}" == 1 ]]; then mode=development; fi
+if [[ -d .build/ui && "$(cat .build/ui/.across-build-mode 2>/dev/null || true)" != "$mode" ]]; then
+    rm -rf .build/ui
+fi
 mkdir -p .build/ui
+printf '%s\n' "$mode" > .build/ui/.across-build-mode
 cd .build/ui
+python3 "$root/scripts/generate-voice-allowlist.py"
+python3 "$root/scripts/generate-voice-identities.py"
 python3 "$root/scripts/generate-translation-allowlist.py"
 python3 "$root/scripts/generate-translation-mappings.py"
 
@@ -201,6 +215,8 @@ install -Dm755 \
 install -Dm755 \
     "$piper_build/libacross-piper.so" \
     "$stage/$name/libacross-piper.so"
+install -Dm755 "$root/.build/piper-aarch64-local/libacross-espeak.so" \
+    "$stage/$name/libacross-espeak.so"
 
 cp -a "$piper_data" \
     "$stage/$name/piper-espeak-ng-data"

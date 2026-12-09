@@ -31,6 +31,8 @@
 #include <atomic>
 
 #include "voiceinstall.h"
+#include "voiceapproval.h"
+#include "voiceattribution.h"
 #include "languagenames.h"
 
 class VoiceModels : public QObject {
@@ -38,6 +40,7 @@ class VoiceModels : public QObject {
 
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     Q_PROPERTY(bool installing READ installing NOTIFY changed)
+    Q_PROPERTY(bool verifying READ verifying NOTIFY changed)
     Q_PROPERTY(double progress READ progress NOTIFY changed)
     Q_PROPERTY(QString status READ status NOTIFY changed)
     Q_PROPERTY(QString downloading READ downloading NOTIFY changed)
@@ -68,11 +71,14 @@ public:
                 ).match(id).hasMatch())
                     continue;
 
-                if(voice.value("sha256").toString().size()!=64)
+                if(!VoiceApproval::permitted(voice)) {
+                    // Preserve known installed voices, never their download URL.
+                    voice.remove("url");
+                    voice.remove("sha256");
+                    voice["legacyOnly"]=true;
+                    legacyVoices.append(voice);
                     continue;
-
-                if(voice.value("size").toLongLong()<=0)
-                    continue;
+                }
 
                 voices.append(voice);
             }
@@ -102,7 +108,15 @@ public:
                 voice.remove("sha256");
                 voice["legacyOnly"]=true;
 
-                legacyVoices.append(voice);
+                bool known=false;
+                for(const QVariant &entry:legacyVoices) {
+                    if(entry.toMap().value("id").toString()==id) {
+                        known=true;
+                        break;
+                    }
+                }
+                if(!known)
+                    legacyVoices.append(voice);
             }
         }
 
@@ -115,17 +129,26 @@ public:
         connect(&watcher,
                 &QFutureWatcher<QString>::finished,
                 this,&VoiceModels::installationFinished);
+        connect(&verificationWatcher,&QFutureWatcher<QString>::finished,this,[this](){
+            const QString error=verificationWatcher.result();
+            verificationActive=false;
+            message=error.isEmpty() ? QStringLiteral("Installed voice files verified") : error;
+            notify();
+        });
     }
 
     ~VoiceModels() {
         cancelled.store(true);
         watcher.waitForFinished();
+        verificationWatcher.waitForFinished();
         cleanup();
     }
 
     bool busy() const {
-        return reply!=nullptr || extracting;
+        return reply!=nullptr || extracting || verificationActive;
     }
+
+    bool verifying() const { return verificationActive; }
 
     bool installing() const {
         return extracting;
@@ -250,6 +273,33 @@ public:
 
     void setPlaybackBusy(bool value) { playbackBusy=value; }
 
+    Q_INVOKABLE QVariantMap voiceInformation(const QString &id) const {
+        QVariantMap result;
+        if(info(id).isEmpty()) return result;
+        const auto m=VoiceAttribution::identity(id);
+        const bool present=installed(id);
+        result=m.toVariantMap();
+        result["installed"]=present;
+        result["canVerify"]=present && !m.isEmpty();
+        const auto record=present ? VoiceAttribution::readRecord(path(id),m) : QJsonObject();
+        result["verification"]=record.value("verification").toString();
+        result["verified_at"]=record.value("verified_at").toString();
+        return result;
+    }
+
+    Q_INVOKABLE void verifyVoice(const QString &id) {
+        if(busy() || playbackBusy || !installed(id)) return;
+        const auto m=VoiceAttribution::identity(id);
+        if(m.isEmpty()) { message="No trusted voice identity available"; notify(); return; }
+        const QString directory=path(id);
+        verificationActive=true;
+        message="Verifying installed voice files...";
+        emit changed();
+        verificationWatcher.setFuture(QtConcurrent::run([directory,m](){
+            return VoiceAttribution::verify(directory,m);
+        }));
+    }
+
     Q_INVOKABLE void select(const QString &id) {
         if(busy() || playbackBusy || !installed(id))
             return;
@@ -269,6 +319,11 @@ public:
         if(busy() || playbackBusy || !installed(id))
             return;
 
+        if(!VoiceAttribution::invalidate(path(id))) {
+            message="Cannot remove previous voice attribution";
+            notify();
+            return;
+        }
         if(QDir(path(id)).removeRecursively())
             message="Voice removed";
         else
@@ -291,6 +346,10 @@ public:
             return;
         }
 
+        if(!VoiceAttribution::invalidate(path(id))) {
+            fail("Cannot invalidate previous voice attribution");
+            return;
+        }
         current=id;
         cancelled.store(false);
         redirects=0;
@@ -326,7 +385,8 @@ private:
         for(const QVariant &entry:voices) {
             const QVariantMap voice=entry.toMap();
 
-            if(voice.value("id").toString()==id)
+            if(voice.value("id").toString()==id
+               && VoiceApproval::permitted(voice))
                 return voice;
         }
 
@@ -511,14 +571,35 @@ private:
 
         emit changed();
 
+        // Capture the approval before starting the worker. Development
+        // downloads without an exact public approval remain unverified.
+        const auto approved=VoiceApproval::matches(voice,VoiceApproval::approvals())
+            ? VoiceAttribution::identity(id) : QJsonObject();
+
         watcher.setFuture(QtConcurrent::run(
-            [this,filename,destination,id]() {
-                return VoiceInstall::extract(
+            [this,filename,destination,id,approved]() {
+                const QString error=VoiceInstall::extract(
                     filename,
                     destination,
                     id,
                     &cancelled
                 );
+                if(!error.isEmpty() || approved.isEmpty())
+                    return error;
+
+                const QString directory=QDir(destination).absoluteFilePath(id);
+                const QString verificationError=VoiceAttribution::verify(directory,approved);
+                if(verificationError.isEmpty() && !cancelled.load())
+                    return QString();
+
+                // Never select a failed approved installation.
+                const bool invalidated=VoiceAttribution::invalidate(directory);
+                const bool removed=QDir(directory).removeRecursively();
+                if(!invalidated || !removed)
+                    return QStringLiteral("Voice verification failed; cleanup incomplete");
+                return cancelled.load()
+                    ? QStringLiteral("Installation cancelled")
+                    : verificationError;
             }
         ));
     }
@@ -585,6 +666,8 @@ private:
 
     QCryptographicHash hash;
     QFutureWatcher<QString> watcher;
+    QFutureWatcher<QString> verificationWatcher;
+    bool verificationActive=false;
     QTimer timeout;
 
     std::atomic<bool> cancelled{false};

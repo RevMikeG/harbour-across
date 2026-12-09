@@ -13,6 +13,10 @@ Page {
     id: page
 
     property var voice: ({})
+    property var information: {
+        var revision = voiceModels.revision
+        return voiceModels.voiceInformation(voice.id || "")
+    }
 
     SilicaFlickable {
         anchors.fill: parent
@@ -54,7 +58,7 @@ Page {
 
             DetailItem {
                 label: qsTr("Model licence")
-                value: page.voice.license ||
+                value: page.information.license || page.voice.license ||
                        qsTr("Not yet verified")
             }
 
@@ -63,10 +67,64 @@ Page {
                 width: parent.width - 2*x
                 wrapMode: Text.Wrap
                 color: Theme.secondaryColor
-                visible: !page.voice.license
+                visible: !page.information.license && !page.voice.license
                 text: qsTr("The licensing review for this voice is incomplete. Its availability in a development build does not constitute approval for public distribution or commercial use.")
             }
 
+            DetailItem {
+                label: qsTr("Creator")
+                visible: !!page.information.creator
+                value: page.information.creator || ""
+            }
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                wrapMode: Text.Wrap
+                visible: !!page.information.qualification
+                text: page.information.qualification || ""
+            }
+            DetailItem {
+                label: qsTr("Public distribution")
+                value: page.information.public_distribution_approved === true
+                       ? qsTr("Approved identity") : qsTr("Not approved")
+            }
+            SectionHeader {
+                text: qsTr("Installed file verification")
+            }
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                wrapMode: Text.Wrap
+                text: !page.information.installed ? qsTr("Not installed")
+                      : page.information.verification === "recovered"
+                        ? (page.information.public_distribution_approved === true
+                           ? qsTr("Verified installed files") : qsTr("Verified private candidate files"))
+                        : qsTr("Installed files not verified")
+            }
+            DetailItem {
+                label: qsTr("Last verified")
+                visible: !!page.information.verified_at
+                value: page.information.verified_at || ""
+            }
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: qsTr("Verify installed voice")
+                visible: page.information.canVerify === true
+                enabled: !voiceModels.busy && !tts.busy
+                onClicked: voiceModels.verifyVoice(page.voice.id)
+            }
+            BusyIndicator {
+                anchors.horizontalCenter: parent.horizontalCenter
+                running: voiceModels.verifying
+                visible: running
+                size: BusyIndicatorSize.Medium
+            }
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                wrapMode: Text.Wrap
+                text: voiceModels.status
+            }
             SectionHeader {
                 text: qsTr("Attribution")
             }
@@ -76,9 +134,10 @@ Page {
                 width: parent.width - 2*x
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-                text: page.voice.attribution &&
-                      page.voice.attribution.length > 0
-                      ? page.voice.attribution.join("\n\n")
+                text: page.information.attribution && page.information.attribution.length > 0
+                      ? page.information.attribution.join("\n\n")
+                      : page.voice.attribution && page.voice.attribution.length > 0
+                        ? page.voice.attribution.join("\n\n")
                       : qsTr("No verified attribution information is currently available.")
             }
 
@@ -90,8 +149,8 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2*x
                 wrapMode: Text.WrapAnywhere
-                visible: !!page.voice.source_revision
-                text: page.voice.source_revision || ""
+                visible: !!(page.information.source_revision || page.voice.source_revision)
+                text: page.information.source_revision || page.voice.source_revision || ""
                 color: Theme.secondaryColor
             }
 
@@ -99,14 +158,14 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2*x
                 wrapMode: Text.Wrap
-                text: qsTr("Piper neural voice, distributed through the Sherpa-ONNX model repository.")
+                text: page.information.engine === "piper-vits" ? qsTr("Native Piper voice. Provenance describes the known identity, not unverified installed files.") : qsTr("Legacy neural voice; source identity may be unverified.")
             }
 
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Upstream model repository")
                 onClicked: Qt.openUrlExternally(
-                    "https://github.com/k2-fsa/sherpa-onnx"
+                    page.voice.id === "piper-sv_SE-nst-medium" ? "https://huggingface.co/KBLab/piper-tts-nst-swedish" : "https://github.com/k2-fsa/sherpa-onnx"
                 )
             }
 

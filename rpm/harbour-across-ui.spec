@@ -1,6 +1,6 @@
 Name: harbour-across
 Version: 0.3.0
-Release: 15.5
+Release: 15.7
 Summary: Native offline translator for Sailfish OS
 License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-across
@@ -32,12 +32,15 @@ install -Dm755 libacross-whisper.so %{buildroot}%{_datadir}/%{name}/lib/libacros
 install -Dm755 libacross-tts.so %{buildroot}%{_datadir}/%{name}/lib/libacross-tts.so
 install -Dm755 libpiper.so %{buildroot}%{_datadir}/%{name}/lib/libpiper.so
 install -Dm755 libacross-piper.so %{buildroot}%{_datadir}/%{name}/lib/libacross-piper.so
+install -Dm755 libacross-espeak.so %{buildroot}%{_datadir}/%{name}/lib/libacross-espeak.so
 install -Dm644 harbour-across.desktop %{buildroot}%{_datadir}/applications/harbour-across.desktop
 for size in 86 108 128 172; do
     install -Dm644 icons/$size.png %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/harbour-across.png
 done
 mkdir -p %{buildroot}%{_datadir}/%{name}
 cp -a qml licenses ocr-sha256.txt tts-voices.json tts-legacy-voices.json espeak-ng-data piper-espeak-ng-data %{buildroot}%{_datadir}/%{name}/
+mkdir -p %{buildroot}%{_datadir}/%{name}/espeak-fallback
+ln -s ../piper-espeak-ng-data %{buildroot}%{_datadir}/%{name}/espeak-fallback/espeak-ng-data
 
 %files
 %{_bindir}/harbour-across

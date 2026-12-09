@@ -19,6 +19,36 @@ parser.add_argument(
 )
 args = parser.parse_args()
 
+# Public downloads come exclusively from the compiled Piper approval registry.
+# The original Sherpa discovery path below is internal-development only.
+if not args.development:
+    import runpy
+    compiler = runpy.run_path(str(root / "scripts/generate-voice-allowlist.py"))
+    rows = compiler["compile_registry"](json.loads(
+        (root / "licensing/piper-approvals.json").read_text()))
+    if not rows:
+        raise SystemExit("RELEASE BLOCKED: No approved voices")
+    voices = []
+    for row in rows:
+        match = re.fullmatch(
+            r"piper-([a-z]{2,3})_([A-Z]{2})-([A-Za-z0-9_-]+)-(x_low|low|medium|high)",
+            row["id"])
+        if not match:
+            raise SystemExit("Invalid approved voice ID: " + row["id"])
+        lang, region, name, quality = match.groups()
+        voices.append(dict(row, language=lang, region=region,
+            locale=lang + "_" + region,
+            name="Thorsten CC0" if row["id"] == "piper-de_DE-thorsten_cc0-medium"
+            else name.replace("_", " ").title(), quality=quality))
+    destination = root / "assets/tts-voices.json"
+    temporary = destination.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps({"schema": 1, "distribution": "release",
+        "voices": voices}, indent=2, ensure_ascii=False) + "\n")
+    temporary.replace(destination)
+    print("Approved Piper voices:", len(voices))
+    raise SystemExit(0)
+
+
 approval_path = root / "licensing" / "voice-approvals.json"
 
 approvals = {}

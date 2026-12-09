@@ -22,6 +22,8 @@
 #include <QSettings>
 #include <QtGlobal>
 #include <QDebug>
+#include <QSet>
+#include <QStringList>
 #include <cstdint>
 #include "voicemodels.h"
 
@@ -49,6 +51,23 @@ public:
           voiceModels(models),
           library("/usr/share/harbour-across/lib/libacross-tts.so")
     {
+        // Discover languages from the exact bundled speech engine.
+        QLibrary fallback("/usr/share/harbour-across/lib/libacross-espeak.so");
+        if(fallback.load()) {
+            typedef const char *(*ListFn)(const char *);
+            const auto list=reinterpret_cast<ListFn>(fallback.resolve("across_espeak_languages"));
+            const auto shutdown=reinterpret_cast<ControlFn>(fallback.resolve("across_espeak_shutdown"));
+            if(list && shutdown) {
+                const QByteArray data=fallbackData().toUtf8();
+                const QStringList entries=QString::fromUtf8(list(data.constData())).split('\n');
+                for(const auto &entry:entries) {
+                    const QString lang=entry.trimmed().toLower();
+                    if(!lang.isEmpty()) fallbackLanguages.insert(lang);
+                }
+                shutdown();
+            }
+            fallback.unload();
+        }
         rate=qBound(
             0.5,
             QSettings().value("tts/speed",1.0).toDouble(),
@@ -112,7 +131,15 @@ public:
     }
 
     Q_INVOKABLE bool supports(const QString &code) const {
-        return voiceModels->supports(code);
+        return voiceModels->supports(code) || fallbackSupports(code);
+    }
+
+    Q_INVOKABLE bool fallbackSupports(const QString &code) const {
+        return !fallbackLanguage(code).isEmpty();
+    }
+
+    Q_INVOKABLE bool ready(const QString &code) const {
+        return voiceModels->ready(code) || fallbackSupports(code);
     }
 
     Q_INVOKABLE void speak(
@@ -136,36 +163,28 @@ public:
         }
 
         const QString root=voiceModels->activePath(language);
-        if(root.isEmpty() || !VoiceInstall::valid(root)) {
+        const bool neural=!root.isEmpty() && VoiceInstall::valid(root);
+        const QString fallback= fallbackLanguage(language);
+        if(!neural && fallback.isEmpty()) {
             setMessage("No voice installed for this language");
             return;
         }
-
-        const QString engine=VoiceInstall::engine(root);
-
+        const QString engine=neural ? VoiceInstall::engine(root) : "espeak-basic";
         if(!loadEngine(engine))
             return;
-
-        const QByteArray model=
-            VoiceInstall::modelPath(root).toUtf8();
-
-        const QByteArray tokens=
-            VoiceInstall::engineInputPath(root).toUtf8();
-
-        qInfo() << "Across TTS engine:" << engine;
-
-        const QByteArray data=
-            VoiceInstall::dataPath(root).toUtf8();
-
-        qInfo() << "Across TTS data directory:"
-                << QString::fromUtf8(data);
-
-        if(!QFileInfo::exists(QString::fromUtf8(model)) ||
-           !QFileInfo::exists(QString::fromUtf8(tokens)) ||
-           !QFileInfo(QString::fromUtf8(data)).isDir()) {
+        const QByteArray model=neural ? VoiceInstall::modelPath(root).toUtf8() : fallback.toUtf8();
+        const QByteArray tokens=neural ? VoiceInstall::engineInputPath(root).toUtf8() : QByteArray();
+        const QByteArray data=neural ? VoiceInstall::dataPath(root).toUtf8() : fallbackData().toUtf8();
+        if(neural && (!QFileInfo::exists(QString::fromUtf8(model)) ||
+            !QFileInfo::exists(QString::fromUtf8(tokens)))) {
             setMessage("Voice model is missing");
             return;
         }
+        if(!QFileInfo(QString::fromUtf8(data)).isDir()) {
+            setMessage("Voice data is missing");
+            return;
+        }
+        qInfo() << "Across TTS engine:" << engine;
 
         const QByteArray input=text.trimmed().toUtf8();
 
@@ -178,7 +197,7 @@ public:
         cancelled=false;
         generating=true;
 
-        setMessage("Generating speech offline...");
+        setMessage(neural ? "Generating speech offline..." : "Generating basic speech offline...");
 
         watcher.setFuture(QtConcurrent::run(
             [model,tokens,data,input,run,release,speakingRate]()
@@ -244,11 +263,34 @@ signals:
     void changed();
 
 private:
+    static QString fallbackData() {
+        return QStringLiteral("/usr/share/harbour-across/espeak-fallback");
+    }
+
+    QString fallbackLanguage(QString code) const {
+        code=code.toLower().replace('_','-');
+        if(code=="zh" || code=="zh-cn" || code=="cmn") {
+            if(fallbackLanguages.contains("cmn")) return "cmn";
+        }
+        if(code=="he" && fallbackLanguages.contains("he")) return "he";
+        if(code=="no" && fallbackLanguages.contains("nb")) return "nb";
+        if(fallbackLanguages.contains(code)) return code;
+        const QString base=code.section('-',0,0);
+        if(fallbackLanguages.contains(base)) return base;
+        QStringList matches;
+        for(const auto &lang:fallbackLanguages)
+            if(lang.startsWith(base+"-")) matches.append(lang);
+        matches.sort();
+        return matches.isEmpty() ? QString() : matches.first();
+    }
+
     bool loadEngine(const QString &engine) {
         QString path;
 
         if(engine=="piper-vits") {
             path="/usr/share/harbour-across/lib/libacross-piper.so";
+        } else if(engine=="espeak-basic") {
+            path="/usr/share/harbour-across/lib/libacross-espeak.so";
         } else if(engine=="sherpa-onnx-vits") {
             path="/usr/share/harbour-across/lib/libacross-tts.so";
         } else {
@@ -333,6 +375,15 @@ private:
             }
         }
 
+        if(engine=="espeak-basic") {
+            cacheClearFn=reinterpret_cast<ControlFn>(library.resolve("across_espeak_shutdown"));
+            if(!cacheClearFn) {
+                generateFn=nullptr; freeFn=nullptr; prepareFn=nullptr; cancelFn=nullptr;
+                library.unload();
+                setMessage("Basic speech engine interface is incomplete");
+                return false;
+            }
+        }
         loadedEngine=engine;
 
         qInfo() << "Across loaded speech engine:" << engine;
@@ -470,6 +521,7 @@ private:
     ControlFn cancelFn=nullptr;
     ControlFn cacheClearFn=nullptr;
 
+    QSet<QString> fallbackLanguages;
     QString loadedEngine;
 
     QString message;

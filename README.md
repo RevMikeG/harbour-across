@@ -20,7 +20,7 @@ No translation account, API key, subscription, Android compatibility layer or cl
 
 > **0.2.0 Beta (published as Lingua):** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-across/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
 
-> **0.3.0 development branch:** Offline speech recognition and neural speech synthesis are under testing. The voice catalogue currently lists 173 archives across 42 languages and 47 locales. Availability and compatibility vary by voice. Public binary distribution is pending licence and corresponding-source review.
+> **0.3.0 Beta 1 release preparation:** Native offline speech recognition, built-in multilingual speech synthesis and downloadable neural voices have been implemented. The maintainer reports Harbour and RPM validation of Alpha 16.1. Public binary distribution remains pending corresponding-source and licensing clearance. See [Beta 1 release notes](docs/releases/0.3.0-beta1.md).
 
 The 0.3.0 development version is renamed Across. It uses a distinct package and Sailjail identity. Existing Lingua users must migrate their own data before first launch; see [migration instructions](docs/rename-across.md).
 
@@ -47,7 +47,7 @@ The 0.3.0 development version is renamed Across. It uses a distinct package and 
 
 - Record speech using downloadable Whisper Tiny or Base models.
 - Edit recognised text before translating.
-- Listen to original and translated text using separately downloaded neural voices.
+- Listen to original and translated text using built-in basic offline speech or separately downloaded neural voices.
 - Select voices independently for each language and adjust speaking speed in Settings.
 - Speech inference runs locally; microphone recordings and generated speech are not uploaded.
 

@@ -69,6 +69,40 @@ def compile_identities(registry, evidence):
         "public_distribution_approved": False,
         "qualification": "Original release binaries match. Separate ONNX redistribution permission remains under review."
     })
+    multilingual = (
+        ("piper-de_DE-thorsten_cc0-medium", "Thorsten-Voice/Piper-Thorsten-CC0",
+         "9beb8542b91ec176ad58adbf9f6085f96b6caa17", "CC0-1.0",
+         "3fb6d89734bba7b995e398955722a1aae8ccd237bf64ed67f5256f79300fb62f",
+         "d5909431612ff35daa899ed89c26fffa0de037a64559a9e4aecd80c7fddb9c41"),
+        ("piper-it_IT-serena-medium", "committa/it_IT-serena-medium",
+         "da4ebe46e68553e3d443fb4812e27de7f048a6f1", "CC-BY-4.0",
+         "fe4e26b2c1236e2a44d2e295cad564d94a0d8b0a9fca1ccdfd70dd4af3116eb5",
+         "14cb4995874138b2792ae07753b5540942124761af9ae6609f9b520f28837881"),
+    )
+    for ident, repo, revision, licence, model, config in multilingual:
+        v = voices[ident]
+        c = v["creator_source"]
+        l = v["licensing"]
+        r = v["creator_licensing_review"]
+        require(c.get("repository") == repo and c.get("revision") == revision,
+                ident + ": creator repository mismatch")
+        require(c.get("model_sha256") == model and c.get("config_sha256") == config,
+                ident + ": creator binary mismatch")
+        require(c.get("configuration_preferred") is True and
+                v["verification"].get("creator_model_identity_verified") is True,
+                ident + ": original identity not verified")
+        require(l.get("model_license") == licence and bool(l.get("attribution")),
+                ident + ": missing licence or attribution")
+        require(v["distribution_candidate"].get("distribution") == "candidate" and
+                v["distribution_candidate"].get("approved") is False,
+                ident + ": candidate evidence missing")
+        rows.append({
+            "id": ident, "engine": "piper-vits", "creator": c["creator"],
+            "license": licence, "source_revision": revision,
+            "model_sha256": model, "config_sha256": config,
+            "attribution": l["attribution"], "public_distribution_approved": False,
+            "qualification": r["qualification"]
+        })
     return sorted(rows, key=lambda row: row["id"])
 
 def main():

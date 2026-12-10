@@ -1,6 +1,6 @@
 Name: harbour-across
 Version: 0.3.0
-Release: 17.beta1
+Release: 17
 Summary: Native offline translator for Sailfish OS
 License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib
 URL: https://github.com/RevMikeG/harbour-across
@@ -49,7 +49,7 @@ ln -s ../piper-espeak-ng-data %{buildroot}%{_datadir}/%{name}/espeak-fallback/es
 %{_datadir}/%{name}/
 
 %changelog
-* Thu Dec 10 2026 Mike Green - 0.3.0-17.beta1
+* Thu Dec 10 2026 Mike Green - 0.3.0-17
 - Prepare Beta 1 candidate with restricted neural download catalogue.
 - Retain multilingual offline speech and installed voice compatibility.
 - Retain internal production-mode distribution gate pending source review.

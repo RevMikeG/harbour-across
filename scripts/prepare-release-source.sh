@@ -13,7 +13,7 @@ out="$root/.build/release"
 version="$(awk '/^Version:/ {print $2}' rpm/harbour-across-ui.spec)"
 release="$(awk '/^Release:/ {print $2}' rpm/harbour-across-ui.spec)"
 
-name="harbour-across-${version}-${release}-source-INCOMPLETE"
+name="harbour-across-${version}-${release}-source"
 
 mkdir -p "$out"
 
@@ -221,7 +221,7 @@ sha256sum \
 cat > "$dest/SOURCE-STATUS.txt" <<'STATUS'
 Across internal development source snapshot.
 
-STATUS: INCOMPLETE — NOT CLEARED FOR PUBLIC RELEASE
+STATUS: SOURCE REVIEW PENDING — NOT CLEARED FOR PUBLIC RELEASE
 
 This archive contains application source, build scripts,
 upstream source snapshots and available build provenance.
@@ -259,5 +259,5 @@ echo "=== SOURCE SNAPSHOT CREATED ==="
 ls -lh "$out/$name.tar.gz"
 cat "$out/$name.tar.gz.sha256"
 
-echo "WARNING: Source snapshot is incomplete."
+echo "NOTICE: Corresponding-source review remains pending."
 echo "Public binary distribution remains blocked."

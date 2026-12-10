@@ -457,7 +457,8 @@
         ],
         "status": "creator-model-permission-documented",
         "training_base": "trained-from-scratch",
-        "worldwide_dataset_rights_confirmed": false
+        "worldwide_dataset_rights_confirmed": false,
+        "public_distribution_approved": false
       },
       "creator_source": {
         "config_evidence": "licensing/evidence/voices/creator-originals/piper-en_GB-cori-high/CREATOR-CONFIG.json",
@@ -477,7 +478,7 @@
         "size": 108311434
       },
       "distribution": {
-        "approved": true,
+        "approved": false,
         "archive_sha256": "ec636999a3609e396a61cd782e2ee9c7d60e634984a0fd3d1eadd5f22273767d",
         "archive_size": 108311776,
         "config_sha256": "abba7e8eefc7a4c6837284a5b0a4f484cc415fba253d1b546c8a3c461f208d96",
@@ -497,7 +498,8 @@
           "redistribution_permitted": true
         },
         "source_revision": "sha256:470b4dd634c98f8a4850d7626ffc3dfc90774628eeef6605a6dd8f88f30a5903",
-        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_GB-cori-high.tar.bz2"
+        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_GB-cori-high.tar.bz2",
+        "release_hold": "Beta 1: unresolved underlying third-party rights; retain historical evidence"
       },
       "distribution_review_note": "The creator expressly permits legal and ethical reuse and republication of the original voice files. Training recordings are reported US public domain; worldwide third-party recording and text rights have not been independently established. Native testing used identical model/configuration bytes.",
       "engine": "piper-vits",
@@ -943,7 +945,8 @@
         ],
         "status": "creator-model-permission-documented",
         "training_base": "piper-en_US-kristin-medium",
-        "worldwide_dataset_rights_confirmed": false
+        "worldwide_dataset_rights_confirmed": false,
+        "public_distribution_approved": false
       },
       "creator_source": {
         "config_evidence": "licensing/evidence/voices/creator-originals/piper-en_US-john-medium/CREATOR-CONFIG.json",
@@ -963,7 +966,7 @@
         "size": 59983326
       },
       "distribution": {
-        "approved": true,
+        "approved": false,
         "archive_sha256": "addd6abd75cf6483f113fcb116a5710b16303a628180ffa9e7956cad8d40a51d",
         "archive_size": 59984450,
         "config_sha256": "1d0433ba8a5182d0295dfcb6c036e9fd27b722f4d379a61fb84472d29b08529f",
@@ -983,7 +986,8 @@
           "redistribution_permitted": true
         },
         "source_revision": "sha256:789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988",
-        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-john-medium.tar.bz2"
+        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-john-medium.tar.bz2",
+        "release_hold": "Beta 1: unresolved underlying third-party rights; retain historical evidence"
       },
       "distribution_review_note": "The creator expressly permits legal and ethical reuse and republication of the original voice files. Training recordings are reported US public domain; worldwide third-party recording and text rights have not been independently established. Native testing used identical model/configuration bytes.",
       "engine": "piper-vits",
@@ -1080,7 +1084,8 @@
         ],
         "status": "creator-model-permission-documented",
         "training_base": "trained-from-scratch",
-        "worldwide_dataset_rights_confirmed": false
+        "worldwide_dataset_rights_confirmed": false,
+        "public_distribution_approved": false
       },
       "creator_source": {
         "config_evidence": "licensing/evidence/voices/creator-originals/piper-en_US-kristin-medium/CREATOR-CONFIG.json",
@@ -1100,7 +1105,7 @@
         "size": 59970655
       },
       "distribution": {
-        "approved": true,
+        "approved": false,
         "archive_sha256": "9fa90c831bbb653dbc58175e05702881da49dbd0a62db5f1d8f9168ed5081ca9",
         "archive_size": 59971318,
         "config_sha256": "d34362d5b723e2031d6b0ebb5d7c1254cd59d11691e2979147fd518cba5663b2",
@@ -1120,7 +1125,8 @@
           "redistribution_permitted": true
         },
         "source_revision": "sha256:5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
-        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-kristin-medium.tar.bz2"
+        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-kristin-medium.tar.bz2",
+        "release_hold": "Beta 1: unresolved underlying third-party rights; retain historical evidence"
       },
       "distribution_review_note": "The creator expressly permits legal and ethical reuse and republication of the original voice files. Training recordings are reported US public domain; worldwide third-party recording and text rights have not been independently established. Native testing used identical model/configuration bytes.",
       "engine": "piper-vits",
@@ -1274,7 +1280,8 @@
         ],
         "status": "creator-model-permission-documented",
         "training_base": "trained-from-scratch",
-        "worldwide_dataset_rights_confirmed": false
+        "worldwide_dataset_rights_confirmed": false,
+        "public_distribution_approved": false
       },
       "creator_source": {
         "config_evidence": "licensing/evidence/voices/creator-originals/piper-en_US-ljspeech-high/CREATOR-CONFIG.json",
@@ -1294,7 +1301,7 @@
         "size": 108529663
       },
       "distribution": {
-        "approved": true,
+        "approved": false,
         "archive_sha256": "05714b6e376170c16dff2c81d37156c1c7a839dc65ea80fccebe4294015ad80e",
         "archive_size": 108532693,
         "config_sha256": "c277566ff3eb715a97fb99b56d9b7de53d9b3b0dab6420f87a32cc214253811f",
@@ -1314,7 +1321,8 @@
           "redistribution_permitted": true
         },
         "source_revision": "sha256:5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
-        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-ljspeech-high.tar.bz2"
+        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-ljspeech-high.tar.bz2",
+        "release_hold": "Beta 1: unresolved underlying third-party rights; retain historical evidence"
       },
       "distribution_review_note": "The creator expressly permits legal and ethical reuse and republication of the original voice files. Training recordings are reported US public domain; worldwide third-party recording and text rights have not been independently established. Native testing used identical model/configuration bytes.",
       "engine": "piper-vits",
@@ -1407,7 +1415,8 @@
         ],
         "status": "creator-model-permission-documented",
         "training_base": "trained-from-scratch",
-        "worldwide_dataset_rights_confirmed": false
+        "worldwide_dataset_rights_confirmed": false,
+        "public_distribution_approved": false
       },
       "creator_source": {
         "config_evidence": "licensing/evidence/voices/creator-originals/piper-en_US-ljspeech-medium/CREATOR-CONFIG.json",
@@ -1427,7 +1436,7 @@
         "size": 59903144
       },
       "distribution": {
-        "approved": true,
+        "approved": false,
         "archive_sha256": "a587da913c20727831e1719a87cea9986d48283fba230fd1ded5533c6c6b2176",
         "archive_size": 59904311,
         "config_sha256": "01699b1f64aec09d359efd73aed94453d83a3fe6031de1f570bbb1df46d995d2",
@@ -1447,7 +1456,8 @@
           "redistribution_permitted": true
         },
         "source_revision": "sha256:6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
-        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-ljspeech-medium.tar.bz2"
+        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-ljspeech-medium.tar.bz2",
+        "release_hold": "Beta 1: unresolved underlying third-party rights; retain historical evidence"
       },
       "distribution_review_note": "The creator expressly permits legal and ethical reuse and republication of the original voice files. Training recordings are reported US public domain; worldwide third-party recording and text rights have not been independently established. Native testing used identical model/configuration bytes.",
       "engine": "piper-vits",
@@ -1545,7 +1555,8 @@
         ],
         "status": "creator-model-permission-documented",
         "training_base": "trained-from-scratch",
-        "worldwide_dataset_rights_confirmed": false
+        "worldwide_dataset_rights_confirmed": false,
+        "public_distribution_approved": false
       },
       "creator_source": {
         "config_evidence": "licensing/evidence/voices/creator-originals/piper-en_US-norman-medium/CREATOR-CONFIG.json",
@@ -1565,7 +1576,7 @@
         "size": 59919123
       },
       "distribution": {
-        "approved": true,
+        "approved": false,
         "archive_sha256": "38b60e7888b4237e80ccbf5a012e02fe7ca7eb0990f5f335593980a592fca6ec",
         "archive_size": 59919107,
         "config_sha256": "cbb2cac181ae3a1fd09f7a8835b57c545f79df06a3db6212bd643202085afe5c",
@@ -1585,7 +1596,8 @@
           "redistribution_permitted": true
         },
         "source_revision": "sha256:b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71",
-        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-norman-medium.tar.bz2"
+        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_US-norman-medium.tar.bz2",
+        "release_hold": "Beta 1: unresolved underlying third-party rights; retain historical evidence"
       },
       "distribution_review_note": "The creator expressly permits legal and ethical reuse and republication of the original voice files. Training recordings are reported US public domain; worldwide third-party recording and text rights have not been independently established. Native testing used identical model/configuration bytes.",
       "engine": "piper-vits",
@@ -4285,7 +4297,8 @@
         ],
         "status": "creator-model-permission-documented",
         "training_base": "trained-from-scratch",
-        "worldwide_dataset_rights_confirmed": false
+        "worldwide_dataset_rights_confirmed": false,
+        "public_distribution_approved": false
       },
       "creator_source": {
         "config_evidence": "licensing/evidence/voices/creator-originals/piper-en_GB-cori-original-medium/CREATOR-CONFIG.json",
@@ -4305,7 +4318,7 @@
         "size": 59967806
       },
       "distribution": {
-        "approved": true,
+        "approved": false,
         "archive_sha256": "1905817a82802acc862f6a0dc2e6d7b10908211c375eb18d4da014d294b09728",
         "archive_size": 59969177,
         "config_sha256": "4e4e862c06be95e268cb2edeb18eed39b4fc51c515d808ed3c51404f20e96fea",
@@ -4325,7 +4338,8 @@
           "redistribution_permitted": true
         },
         "source_revision": "sha256:1899f98e5fb8310154f3c2973f4b8a929ba7245e722b3d3a85680b833d95f10d",
-        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_GB-cori-original-medium.tar.bz2"
+        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-en_GB-cori-original-medium.tar.bz2",
+        "release_hold": "Beta 1: unresolved underlying third-party rights; retain historical evidence"
       },
       "distribution_review_note": "The creator expressly permits legal and ethical reuse and republication of the original voice files. Training recordings are reported US public domain; worldwide third-party recording and text rights have not been independently established. Native testing used identical model/configuration bytes.",
       "engine": "piper-vits",
@@ -5817,7 +5831,7 @@
         "revision": "da4ebe46e68553e3d443fb4812e27de7f048a6f1"
       },
       "distribution": {
-        "approved": true,
+        "approved": false,
         "archive_sha256": "d10745652e336e334bee34208556eea6e5756d4ba27845748f592e3e0202bb29",
         "archive_size": 60007742,
         "config_sha256": "14cb4995874138b2792ae07753b5540942124761af9ae6609f9b520f28837881",
@@ -5836,7 +5850,8 @@
           "redistribution_permitted": true
         },
         "source_revision": "da4ebe46e68553e3d443fb4812e27de7f048a6f1",
-        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-it_IT-serena-medium.tar.bz2"
+        "url": "https://github.com/RevMikeG/lingua-models/releases/download/piper-voices-v2/piper-it_IT-serena-medium.tar.bz2",
+        "release_hold": "Beta 1: unresolved underlying third-party rights; retain historical evidence"
       },
       "distribution_candidate": {
         "approved": false,

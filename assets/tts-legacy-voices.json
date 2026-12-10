@@ -1571,63 +1571,135 @@
     },
     {
       "id": "piper-en_GB-cori-high",
-      "name": "Cori",
+      "engine": "piper-vits",
+      "size": 108311776,
+      "license": "LicenseRef-Public-Domain",
+      "creator": "Bryce Beattie",
+      "attribution": [
+        "Voice model trained by Bryce Beattie",
+        "https://brycebeattie.com/files/tts/",
+        "LibriVox",
+        "https://librivox.org/pages/public-domain/"
+      ],
+      "source_revision": "sha256:470b4dd634c98f8a4850d7626ffc3dfc90774628eeef6605a6dd8f88f30a5903",
+      "model_sha256": "470b4dd634c98f8a4850d7626ffc3dfc90774628eeef6605a6dd8f88f30a5903",
+      "config_sha256": "abba7e8eefc7a4c6837284a5b0a4f484cc415fba253d1b546c8a3c461f208d96",
       "language": "en",
       "region": "GB",
       "locale": "en_GB",
+      "name": "Cori",
       "quality": "high",
-      "size": 108311434,
-      "engine": "piper-vits"
+      "legacyOnly": true
     },
     {
       "id": "piper-en_GB-cori-original-medium",
-      "name": "Cori (Original)",
+      "engine": "piper-vits",
+      "size": 59969177,
+      "license": "LicenseRef-Public-Domain",
+      "creator": "Bryce Beattie",
+      "attribution": [
+        "Voice model trained by Bryce Beattie",
+        "https://brycebeattie.com/files/tts/",
+        "LibriVox",
+        "https://librivox.org/pages/public-domain/"
+      ],
+      "source_revision": "sha256:1899f98e5fb8310154f3c2973f4b8a929ba7245e722b3d3a85680b833d95f10d",
+      "model_sha256": "1899f98e5fb8310154f3c2973f4b8a929ba7245e722b3d3a85680b833d95f10d",
+      "config_sha256": "4e4e862c06be95e268cb2edeb18eed39b4fc51c515d808ed3c51404f20e96fea",
       "language": "en",
       "region": "GB",
       "locale": "en_GB",
+      "name": "Cori-Original",
       "quality": "medium",
-      "size": 59967806,
-      "engine": "piper-vits"
+      "legacyOnly": true
     },
     {
       "id": "piper-en_US-kristin-medium",
-      "name": "Kristin",
+      "engine": "piper-vits",
+      "size": 59971318,
+      "license": "LicenseRef-Public-Domain",
+      "creator": "Bryce Beattie",
+      "attribution": [
+        "Voice model trained by Bryce Beattie",
+        "https://brycebeattie.com/files/tts/",
+        "LibriVox",
+        "https://librivox.org/pages/public-domain/"
+      ],
+      "source_revision": "sha256:5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+      "model_sha256": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+      "config_sha256": "d34362d5b723e2031d6b0ebb5d7c1254cd59d11691e2979147fd518cba5663b2",
       "language": "en",
       "region": "US",
       "locale": "en_US",
+      "name": "Kristin",
       "quality": "medium",
-      "size": 59970655,
-      "engine": "piper-vits"
+      "legacyOnly": true
     },
     {
       "id": "piper-en_US-norman-medium",
-      "name": "Norman",
+      "engine": "piper-vits",
+      "size": 59919107,
+      "license": "LicenseRef-Public-Domain",
+      "creator": "Bryce Beattie",
+      "attribution": [
+        "Voice model trained by Bryce Beattie",
+        "https://brycebeattie.com/files/tts/",
+        "LibriVox",
+        "https://librivox.org/pages/public-domain/"
+      ],
+      "source_revision": "sha256:b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71",
+      "model_sha256": "b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71",
+      "config_sha256": "cbb2cac181ae3a1fd09f7a8835b57c545f79df06a3db6212bd643202085afe5c",
       "language": "en",
       "region": "US",
       "locale": "en_US",
+      "name": "Norman",
       "quality": "medium",
-      "size": 59919123,
-      "engine": "piper-vits"
+      "legacyOnly": true
     },
     {
       "id": "piper-en_US-ljspeech-medium",
-      "name": "LJSpeech",
+      "engine": "piper-vits",
+      "size": 59904311,
+      "license": "LicenseRef-Public-Domain",
+      "creator": "Bryce Beattie",
+      "attribution": [
+        "Voice model trained by Bryce Beattie",
+        "https://brycebeattie.com/files/tts/",
+        "The LJ Speech Dataset",
+        "https://keithito.com/LJ-Speech-Dataset/"
+      ],
+      "source_revision": "sha256:6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+      "model_sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+      "config_sha256": "01699b1f64aec09d359efd73aed94453d83a3fe6031de1f570bbb1df46d995d2",
       "language": "en",
       "region": "US",
       "locale": "en_US",
+      "name": "Ljspeech",
       "quality": "medium",
-      "size": 59903144,
-      "engine": "piper-vits"
+      "legacyOnly": true
     },
     {
       "id": "piper-en_US-ljspeech-high",
-      "name": "LJSpeech",
+      "engine": "piper-vits",
+      "size": 108532693,
+      "license": "LicenseRef-Public-Domain",
+      "creator": "Bryce Beattie",
+      "attribution": [
+        "Voice model trained by Bryce Beattie",
+        "https://brycebeattie.com/files/tts/",
+        "The LJ Speech Dataset",
+        "https://keithito.com/LJ-Speech-Dataset/"
+      ],
+      "source_revision": "sha256:5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+      "model_sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+      "config_sha256": "c277566ff3eb715a97fb99b56d9b7de53d9b3b0dab6420f87a32cc214253811f",
       "language": "en",
       "region": "US",
       "locale": "en_US",
+      "name": "Ljspeech",
       "quality": "high",
-      "size": 108529663,
-      "engine": "piper-vits"
+      "legacyOnly": true
     },
     {
       "id": "piper-en_US-bryce-medium",
@@ -1641,13 +1713,25 @@
     },
     {
       "id": "piper-en_US-john-medium",
-      "name": "John",
+      "engine": "piper-vits",
+      "size": 59984450,
+      "license": "LicenseRef-Public-Domain",
+      "creator": "Bryce Beattie",
+      "attribution": [
+        "Voice model trained by Bryce Beattie",
+        "https://brycebeattie.com/files/tts/",
+        "LibriVox",
+        "https://librivox.org/pages/public-domain/"
+      ],
+      "source_revision": "sha256:789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988",
+      "model_sha256": "789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988",
+      "config_sha256": "1d0433ba8a5182d0295dfcb6c036e9fd27b722f4d379a61fb84472d29b08529f",
       "language": "en",
       "region": "US",
       "locale": "en_US",
+      "name": "John",
       "quality": "medium",
-      "size": 59983326,
-      "engine": "piper-vits"
+      "legacyOnly": true
     },
     {
       "id": "piper-sv_SE-nst-medium",
@@ -1661,12 +1745,25 @@
     },
     {
       "id": "piper-it_IT-serena-medium",
+      "engine": "piper-vits",
+      "size": 60007742,
+      "license": "CC-BY-4.0",
+      "creator": "Marco Baccarani / Committa",
+      "attribution": [
+        "it_IT-serena-medium by Marco Baccarani.",
+        "Company: Committa — https://committa.it",
+        "Source: https://huggingface.co/committa/it_IT-serena-medium",
+        "License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "source_revision": "da4ebe46e68553e3d443fb4812e27de7f048a6f1",
+      "model_sha256": "fe4e26b2c1236e2a44d2e295cad564d94a0d8b0a9fca1ccdfd70dd4af3116eb5",
+      "config_sha256": "14cb4995874138b2792ae07753b5540942124761af9ae6609f9b520f28837881",
       "language": "it",
       "region": "IT",
       "locale": "it_IT",
       "name": "Serena",
       "quality": "medium",
-      "size": 60002525
+      "legacyOnly": true
     },
     {
       "id": "piper-de_DE-thorsten_cc0-medium",

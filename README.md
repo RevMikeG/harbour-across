@@ -39,7 +39,6 @@ The 0.3.0 development version is renamed Across. It uses a distinct package and 
   <img src="docs/screenshots/beta1/language-management.webp" width="220" alt="Language management with direct translation packs and the optional 100-language model" />
 </p>
 <!-- /across-beta1-screenshots -->
-
 ## Features
 
 ### Translate text offline

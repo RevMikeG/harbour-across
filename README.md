@@ -74,14 +74,6 @@ The 0.3.0 development version is renamed Across. It uses a distinct package and 
 - Review installed translation packs and their storage usage, and remove ones you no longer need.
 - Manage recognition languages independently of translation models.
 
-## Screenshots
-
-<p align="center">
-  <img width="300" height="660" src="https://github.com/user-attachments/assets/cb25d8f9-452e-40f4-b101-b4f98be80b6a" alt="Across translating the English sentence This translator is fantastic! into German using the offline Bergamot engine, with copy and favourites options." />
-  <img width="300" height="660" src="https://github.com/user-attachments/assets/1bf29292-23a2-4259-a819-271c3f763efa" alt="Across image translation screen with photograph and screenshot selection, camera capture, recognition language selection and editable recognised text." />
-  <img width="300" height="660" src="https://github.com/user-attachments/assets/586d6c7b-be08-4045-b216-7a6f9c927a1b" alt="Scrollable language selection screen showing supported languages including German, Greek, Gujarati, Hausa, Hebrew, Hindi, Italian and Japanese." />
-</p>
-
 ## Installation
 
 Across currently targets 64-bit ARM (AArch64) Sailfish OS devices. Development uses the SailfishOS-5.1.0.11-aarch64 SDK target.

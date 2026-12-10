@@ -24,7 +24,7 @@ sfdk check -s harbour "$rpm"
 # Keep rpmlint output for review even if it returns nonzero.
 sfdk check -s rpmlint "$rpm" > /tmp/across-beta1-rpmlint.log 2>&1 || echo "Review /tmp/across-beta1-rpmlint.log"
 ACROSS_SHERPA_ROOT="$(realpath ../harbour-lingua-repro)" bash scripts/prepare-release-source.sh
-source=".build/release/harbour-across-0.3.0-17-source-INCOMPLETE.tar.gz"
+source=".build/release/harbour-across-0.3.0-17-source.tar.gz"
 sha256sum -c "$source.sha256"
 sha256sum "$rpm" "$source"
 echo "Candidate prepared; NOT cleared for public distribution"

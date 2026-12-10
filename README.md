@@ -24,6 +24,22 @@ No translation account, API key, subscription, Android compatibility layer or cl
 
 The 0.3.0 development version is renamed Across. It uses a distinct package and Sailjail identity. Existing Lingua users must migrate their own data before first launch; see [migration instructions](docs/rename-across.md).
 
+
+<!-- across-beta1-screenshots -->
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/beta1/text-translation.webp" width="220" alt="English-to-German offline text translation with playback and favourites" />
+  <img src="docs/screenshots/beta1/image-translation.webp" width="220" alt="Image translation screen with camera and French text recognition options" />
+  <img src="docs/screenshots/beta1/voice-recording.webp" width="220" alt="Offline speech recording in the translation interface" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/beta1/speech-models.webp" width="220" alt="Whisper Tiny and Base offline speech recognition model management" />
+  <img src="docs/screenshots/beta1/language-management.webp" width="220" alt="Language management with direct translation packs and the optional 100-language model" />
+</p>
+<!-- /across-beta1-screenshots -->
+
 ## Features
 
 ### Translate text offline

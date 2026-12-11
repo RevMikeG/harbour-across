@@ -154,6 +154,20 @@ capture_source "$root/.build/piper-aarch64-source" piper
 capture_source "$root/.build/piper-aarch64-deps/espeak-ng" piper-espeak-ng
 capture_source "$root/.build/piper-aarch64-deps/openjtalk" piper-openjtalk
 
+# Independently generated shared eSpeak NG data.
+espeak_revision="$(cat "$root/licensing/evidence/espeak-data/source-revision.txt")"
+
+capture_source \
+    "$root/.build/espeak-data-audit/espeak-ng-$espeak_revision" \
+    espeak-shared-data
+
+# Piper's locally fetched dependency sources.
+capture_source \
+    "$root/.build/piper-aarch64-deps/fetchcontent" \
+    piper-fetchcontent
+
+
+
 mkdir -p "$dest/provenance/piper"
 
 find "$root/.build/piper-aarch64-local"     -name CMakeCache.txt -print0 |

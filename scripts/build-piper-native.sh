@@ -64,6 +64,7 @@ cmake \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DONNXRUNTIME_DIR="$ort" \
+    -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--version-script=$root/experiments/piper/exports.map -Wl,-z,defs" \
     -DPIPER_BUILD_TESTS=OFF
 
 cmake --build "$work/build" \

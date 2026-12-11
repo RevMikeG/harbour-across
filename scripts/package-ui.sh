@@ -153,6 +153,7 @@ rm -rf "$stage/$name"
 mkdir -p "$stage/$name/licenses" "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 install -Dm644 LICENSE "$stage/$name/licenses/Across/LICENSE"
 install -Dm644 COPYRIGHT "$stage/$name/licenses/Across/COPYRIGHT"
+install -Dm644 "$root/licenses/icon/ATTRIBUTION.txt" "$stage/$name/licenses/icon/ATTRIBUTION.txt"
 
 # Preserve Leptonica's upstream redistribution notice.
 install -Dm644 \

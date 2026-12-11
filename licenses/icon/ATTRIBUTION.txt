@@ -1,0 +1,14 @@
+Across launcher icon
+
+Original Across artwork by Mike Green.
+
+Base geometry adapted from the original Jolla Sailfish
+Apps icon template, licensed under CC BY 3.0.
+
+The adapted launcher artwork is licensed under CC BY 3.0.
+
+https://creativecommons.org/licenses/by/3.0/
+https://sailfishos.org/design/icons/
+
+No affiliation with or endorsement by Jolla is implied.
+The application source code retains its existing licence.

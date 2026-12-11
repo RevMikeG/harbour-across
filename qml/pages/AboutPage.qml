@@ -36,7 +36,7 @@ Page {
             SectionHeader { text: qsTr("Privacy and history") }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Translation, image recognition, speech recognition and speech synthesis take place on your device. Internet access is used to download catalogues and models, not to upload your text, recordings or photographs. Automatic translation history is off by default. Favourites can be saved locally.") }
             SectionHeader { text: qsTr("Development") }
-            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Developed by Mike Green. Across is currently development software. Model availability and translation quality vary by language. Feedback and contributions are welcome.") }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Developed by Mike Green. Model availability and translation quality vary by language. Feedback and contributions are welcome.") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Project on GitHub"); onClicked: Qt.openUrlExternally("https://github.com/RevMikeG/harbour-across") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Report an issue"); onClicked: Qt.openUrlExternally("https://github.com/RevMikeG/harbour-across/issues") }
             SectionHeader { text: qsTr("Software licensing") }
@@ -45,16 +45,9 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: parent.width-2*x
                 wrapMode: Text.Wrap
-                text: qsTr("Original Across source code is licensed under MPL-2.0. The neural speech engine incorporates eSpeak NG under GPL-3.0-or-later. The GPL-covered combined distribution is intended to comply with GPLv3 requirements. Third-party components retain their respective licences. This internal development release is not yet cleared for public distribution.")
+                text: qsTr("Original Across source code is licensed under MPL-2.0. The neural speech engine incorporates eSpeak NG under GPL-3.0-or-later. GPL-covered components are subject to GPLv3 requirements. Third-party components retain their respective licences. Launcher artwork uses CC BY 3.0. See the bundled licence notices and project source information.")
             }
 
-            Label {
-                x: Theme.horizontalPageMargin
-                width: parent.width-2*x
-                wrapMode: Text.Wrap
-                color: Theme.secondaryColor
-                text: qsTr("This is an internal development build. The licensing and corresponding source review for public distribution is not yet complete.")
-            }
 
             SectionHeader { text: qsTr("Downloadable models") }
 

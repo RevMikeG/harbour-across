@@ -20,7 +20,7 @@ No translation account, API key, subscription, Android compatibility layer or cl
 
 > **0.2.0 Beta (published as Lingua):** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-across/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
 
-> **0.3.0 Beta 1:** Native offline speech recognition, built-in multilingual speech synthesis and downloadable neural speech. RPM 17 passed the Sailfish SDK Harbour validator. More voices will be added as their licences are verified. Binary publication is pending final corresponding-source review. See [Beta 1 release notes](docs/releases/0.3.0-beta1.md).
+> **Across 0.3.0:** Native offline speech recognition, multilingual speech synthesis, reviewed neural voice downloads and redesigned Sailfish launcher artwork. The full AArch64 release is being prepared; binary publication remains pending final source and licence review. See [0.3.0 release notes](docs/releases/0.3.0.md).
 
 The 0.3.0 development version is renamed Across. It uses a distinct package and Sailjail identity. Existing Lingua users must migrate their own data before first launch; see [migration instructions](docs/rename-across.md).
 

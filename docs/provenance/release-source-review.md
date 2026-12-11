@@ -53,6 +53,12 @@ Build 20 RPM identity: previously matched
 Release voice catalogue: PASS
 Launcher icon attribution in RPM: PASS
 
+## Piper reconstruction results — 11 December 2026
+
+The maintainer reports successful separate AArch64 builds of the Piper adapter and native Piper 1.9.0 with eSpeak NG and OpenJTalk. The adapter and native library respectively match the original exported symbols and dynamic dependencies. Native Piper exports exactly seven functions; both native libraries are approximately 30 MB. SHA-256 values differ; byte-identical reproducibility is not established. The reconstruction reuses the existing ONNX Runtime static archive and does not establish independent ONNX reconstruction or runtime equivalence. The original working libraries remain untouched.
+
+The translation approval generator reports 105 compiled entries and 11 exact-identity language mappings; the release voice validator reports one approved voice. These checks verify registry policy and do not establish licence compliance of every dependency.
+
 ## Remaining review
 
 Confirm dependency source identity and licence coverage.

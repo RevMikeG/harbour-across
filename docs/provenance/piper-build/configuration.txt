@@ -1,0 +1,9 @@
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_FLAGS:STRING=
+CMAKE_C_FLAGS:STRING=
+CMAKE_POSITION_INDEPENDENT_CODE:UNINITIALIZED=ON
+CMAKE_SHARED_LINKER_FLAGS:STRING=
+ONNXRUNTIME_DIR:UNINITIALIZED=/home/mike/sailfish-dev/harbour-lingua-repro/.build/sherpa-aarch64/_deps/onnxruntime-src
+ONNXRUNTIME_LIB:FILEPATH=/home/mike/sailfish-dev/harbour-lingua-repro/.build/sherpa-aarch64/_deps/onnxruntime-src/lib/libonnxruntime.a
+PIPER_BUILD_TESTS:BOOL=OFF
+CMAKE_GENERATOR:INTERNAL=Ninja

@@ -1,0 +1,4 @@
+aarch64-meego-linux-gnu
+aarch64-meego-linux-gnu-gcc (GCC) 13.4.0 20250605 (Sailfish OS gcc 13.4.0-1)
+cmake version 3.31.8
+1.12.1

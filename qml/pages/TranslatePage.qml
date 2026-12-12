@@ -82,7 +82,7 @@ Page {
                         width: parent.width
                         anchors.verticalCenter: parent.verticalCenter
                         Label { width: parent.width; text: qsTr("From"); font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor; horizontalAlignment: Text.AlignHCenter }
-                        Label { width: parent.width; text: catalogue.languageName(page.fromCode); color: Theme.highlightColor; truncationMode: TruncationMode.Fade; horizontalAlignment: Text.AlignHCenter }
+                        Label { width: parent.width; text: catalogue.languageName(page.fromCode); color: Theme.highlightColor; elide: Text.ElideRight; horizontalAlignment: Text.AlignHCenter }
                     }
                 }
                 IconButton {
@@ -107,7 +107,7 @@ Page {
                         width: parent.width
                         anchors.verticalCenter: parent.verticalCenter
                         Label { width: parent.width; text: qsTr("To"); font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor; horizontalAlignment: Text.AlignHCenter }
-                        Label { width: parent.width; text: catalogue.languageName(page.toCode); color: Theme.highlightColor; truncationMode: TruncationMode.Fade; horizontalAlignment: Text.AlignHCenter }
+                        Label { width: parent.width; text: catalogue.languageName(page.toCode); color: Theme.highlightColor; elide: Text.ElideRight; horizontalAlignment: Text.AlignHCenter }
                     }
                 }
             }

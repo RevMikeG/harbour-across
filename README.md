@@ -182,6 +182,16 @@ Across 0.3.0 (RPM release 22) targets AArch64 Sailfish OS. The reference SDK tar
 
 **Build status:** packaging has been tested in a prepared SDK environment. A complete clean-room rebuild of all native dependencies has not yet been verified. The instructions below distinguish the available build steps from the remaining prerequisites; a fresh Git clone by itself cannot currently produce the full RPM.
 
+### Automated bootstrap (experimental)
+
+From the extracted matching full release source archive, with the Sailfish SDK and prerequisites installed, run:
+
+```bash
+bash scripts/bootstrap-rpm.sh
+```
+
+The script restores the captured dependency sources and attempts native compilation, packaging and validation. It currently stops if the independent shared eSpeak data has not been generated. It is not yet an end-to-end verified clean build. Local test builds record newly compiled Piper library hashes separately from the original release evidence; the public distribution gate remains unchanged.
+
 ### 1. Obtain the source
 
 Use an empty directory of your choice. For release reproduction, download the matching `harbour-across-0.3.0-22-source.tar.gz` and `SHA256SUMS` from [GitHub Releases](https://github.com/RevMikeG/harbour-across/releases), when available. Verify the source archive before extracting it:
@@ -291,7 +301,7 @@ The following speech inputs must also be built before packaging:
 
 See [ONNX Runtime provenance](docs/provenance/onnxruntime-1.28.2.md) for the pinned ONNX Runtime source, original distributor recipe and exact archive/library hashes. The external Sherpa build integration and original build configuration are included in the release source snapshot. Use that integration with its pinned dependency sources. The repository also provides `scripts/build-piper-native.sh` and `scripts/build-piper-adapter.sh` for Piper reconstruction; the former creates a separate reconstruction directory and does not automatically install its outputs into the packaging directory.
 
-**Known clean-build limitations:** the complete Sherpa/eSpeak preparation and Piper staging steps have not been verified as a portable fresh-install sequence. The current Piper reconstruction script also contains legacy absolute-path replacement logic for captured source. In addition, packaging checks the exact original Piper binary hashes, so a locally rebuilt library can fail even when compiled from the same source. Do not overwrite the original evidence manifests to conceal a mismatch. A portable rebuild workflow must address these issues before a complete from-scratch RPM build can be claimed.
+**Known clean-build limitations:** the complete Sherpa/eSpeak preparation and Piper staging steps have not been verified as a portable fresh-install sequence. The Piper reconstruction script relocates captured source paths. The bootstrap opts into local test packaging, which records locally rebuilt Piper library hashes separately. The original release hashes and data checks remain unchanged. A portable rebuild workflow must address these issues before a complete from-scratch RPM build can be claimed.
 
 ### 5. Build and validate the RPM
 

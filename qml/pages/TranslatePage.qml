@@ -243,6 +243,13 @@ Page {
                     enabled: translator.result.length>0 && !page.working
                     onClicked: Clipboard.text=translator.result
                 }
+                IconButton {
+                    property bool favourite: { var revision=historyStore.revision; return historyStore.isFavourite(source.text,translator.result,page.fromCode,page.toCode) }
+                    icon.source: Qt.resolvedUrl(favourite ? "../icons/favourite-on.svg" : "../icons/favourite-off.svg")
+                    Accessible.name: favourite ? qsTr("Remove from favourites") : qsTr("Add to favourites")
+                    enabled: translator.result.length>0 && !page.working
+                    onClicked: historyStore.toggleCurrent(source.text,translator.result,page.fromCode,page.toCode,translator.resultEngine)
+                }
             }
 
             BusyIndicator {
@@ -268,13 +275,7 @@ Page {
             }
 
 
-            Button {
-                anchors.horizontalCenter: parent.horizontalCenter
-                visible: translator.result.length>0
-                enabled: !page.working
-                text: {var revision=historyStore.revision;return historyStore.isFavourite(source.text,translator.result,page.fromCode,page.toCode)?qsTr("Remove from favourites"):qsTr("Add to favourites")}
-                onClicked: historyStore.toggleCurrent(source.text,translator.result,page.fromCode,page.toCode,translator.resultEngine)
-            }
+
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; visible: historyStore.error.length>0; text: historyStore.error }
             Label {
                 x: Theme.horizontalPageMargin

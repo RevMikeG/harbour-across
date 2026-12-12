@@ -73,7 +73,16 @@ test -s "$piper_evidence/notices/piper/COPYING"
 
 (
     cd "$piper_build"
-    sha256sum --quiet -c "$piper_evidence/libraries.sha256"
+    if [[ "${ACROSS_LOCAL_REBUILD:-0}" == 1 && "${ACROSS_INTERNAL_PRODUCTION_TEST:-0}" == 1 ]]; then
+        echo "LOCAL TEST BUILD: recording locally rebuilt Piper hashes; not original release binaries"
+        mkdir -p "$root/.build/local-build-evidence"
+        sha256sum libpiper.so libacross-piper.so > "$root/.build/local-build-evidence/piper-libraries.sha256"
+        for lib in libpiper.so libacross-piper.so; do
+            readelf -h "$lib" | grep -q AArch64
+        done
+    else
+        sha256sum --quiet -c "$piper_evidence/libraries.sha256"
+    fi
 )
 
 if [[ -n "$(find "$piper_data" ! -type f ! -type d -print -quit)" ]]; then
@@ -228,9 +237,11 @@ cp -a "$piper_evidence/notices" \
     "$stage/$name/licenses/piper/"
 
 for document in libraries.sha256 data.sha256 exports.txt dynamic-dependencies.txt; do
-    install -Dm644 \
-        "$piper_evidence/$document" \
-        "$stage/$name/licenses/piper/$document"
+    if [[ "$document" == libraries.sha256 && "${ACROSS_LOCAL_REBUILD:-0}" == 1 && "${ACROSS_INTERNAL_PRODUCTION_TEST:-0}" == 1 ]]; then
+        install -Dm644 "$root/.build/local-build-evidence/piper-libraries.sha256" "$stage/$name/licenses/piper/$document"
+    else
+        install -Dm644 "$piper_evidence/$document" "$stage/$name/licenses/piper/$document"
+    fi
 done
 
 # Private neural TTS engine

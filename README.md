@@ -28,6 +28,8 @@ The 0.3.0 development version is renamed Across. It uses a distinct package and 
 <!-- across-beta1-screenshots -->
 ## Screenshots
 
+Screenshots below show the earlier Beta 1 interface.
+
 <p align="center">
   <img src="docs/screenshots/beta1/text-translation.webp" width="220" alt="English-to-German offline text translation with playback and favourites" />
   <img src="docs/screenshots/beta1/image-translation.webp" width="220" alt="Image translation screen with camera and French text recognition options" />
@@ -176,21 +178,72 @@ Please use [GitHub Issues](https://github.com/RevMikeG/harbour-across/issues) to
 
 ## Building from source
 
-The current build targets Sailfish OS AArch64 using the Sailfish SDK (development target `SailfishOS-5.1.0.11-aarch64`). Install the SDK and its ARM64 target first.
+The current package is **harbour-across 0.3.0, RPM release 22 (Beta 2)**, for AArch64. The tested development target is `SailfishOS-5.1.0.11-aarch64`. Run host commands on Linux (the maintainer uses Debian); run cross-compilation through the Sailfish SDK, not the host compiler.
 
-### Prepare a fresh checkout
+### Build an RPM in the prepared development workspace
 
-On the development host:
+This is the maintained incremental build procedure. It assumes the pinned native dependencies described below have already been prepared. Do not delete the ignored `.build` directories: they contain native build inputs that are not supplied by a plain Git checkout.
 
-```sh
-git clone https://github.com/RevMikeG/harbour-across.git
-cd harbour-lingua
+The workspace layout is:
 
-# Debian host dependency for generating launcher icons:
+```text
+sailfish-dev/
+  harbour-across/
+  harbour-lingua-repro/   # external Sherpa build/adapter checkout
+  across-upstream-audit/ # needed for corresponding-source packaging
+```
+
+Install the Sailfish SDK and its AArch64 target, ensure `sfdk` is on PATH, and install host Python/CairoSVG (Debian: `sudo apt install python3-cairosvg`). The SDK build environment needs Python 3, Bash, GCC/G++, Qt/qmake, CMake, Ninja, make, binutils and RPM build tools.
+
+From the existing Across checkout:
+
+```bash
+cd ~/sailfish-dev/harbour-across
+git fetch origin
+git switch feature/beta2-ui
+git pull --ff-only origin feature/beta2-ui
+
+(
+set -euo pipefail
+python3 scripts/render-icons.py
+python3 scripts/check-pulley-menus.py
+python3 scripts/validate-release-catalogue.py
+python3 scripts/generate-voice-identities.py --check
+sfdk config target=SailfishOS-5.1.0.11-aarch64
+
+sfdk build-shell bash -c '
+unset ACROSS_DEVELOPMENT_BUILD
+export ACROSS_INTERNAL_PRODUCTION_TEST=1
+export ACROSS_SHERPA_ROOT="$(realpath ../harbour-lingua-repro)"
+bash scripts/package-ui.sh
+' 2>&1 | tee /tmp/across-beta2-build.log
+
+RPM=".build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.0-22.aarch64.rpm"
+test -s "$RPM"
+sfdk check -s harbour "$RPM"
+sfdk check -s rpmlint "$RPM"
+sha256sum "$RPM"
+)
+```
+
+The RPM is written to:
+
+```text
+.build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.0-22.aarch64.rpm
+```
+
+This command uses the production catalogue and native release-style packaging, but the current packaging script explicitly permits it only as an **internal production-mode test**. It does not grant permission to redistribute the binary. Do not use `ACROSS_DEVELOPMENT_BUILD=1` for a release candidate, disable the distribution gate, or regenerate evidence checksums merely to bypass integrity failures.
+
+### Fresh checkout and native prerequisites
+
+A fresh checkout alone is not sufficient to build the current RPM. The following steps prepare the translation and OCR source trees; speech prerequisites must also be prepared before invoking the packaging script.
+
+```bash
+git clone --branch feature/beta2-ui https://github.com/RevMikeG/harbour-across.git
+cd harbour-across
 sudo apt install python3-cairosvg
 python3 scripts/render-icons.py
 
-# Prepare pinned Bergamot sources and submodules on the host.
 mkdir -p .build
 git clone https://github.com/browsermt/bergamot-translator.git .build/bergamot
 git -C .build/bergamot checkout --detach 9271618
@@ -198,50 +251,66 @@ git -C .build/bergamot submodule update --init --recursive
 
 bash scripts/fetch-ct2.sh
 bash scripts/fetch-ocr.sh
-bash scripts/prepare-ocr-checksums.sh
 bash scripts/fetch-harbour-deps.sh
+bash scripts/prepare-ocr-checksums.sh
 
 sfdk config target=SailfishOS-5.1.0.11-aarch64
 sfdk build-init
 sfdk build-shell --maintain zypper install -y libarchive-devel
-```
-
-The SDK target also needs CMake, Ninja and native Qt/Sailfish development packages. Private static archive, Zstandard, zlib and PCRE2 dependencies are built by the packaging script for Harbour compliance. The first Bergamot build is more involved than incremental UI builds; the existing scripts may require SDK-specific dependency adjustments on a clean environment.
-
-```sh
 sfdk build-shell bash scripts/build-sailfish.sh -DCMAKE_POSITION_INDEPENDENT_CODE=ON
-sfdk build-shell bash scripts/package-ui.sh
 ```
 
-### Incremental builds
+Before packaging, confirm these additional inputs exist and match the recorded source revisions and integrity manifests:
 
-For an existing configured checkout:
+| Input | Required location |
+| --- | --- |
+| Private static dependency sources (including Bzip2, which the current fetch-harbour-deps script does not fetch) | `.build/harbour-src/{libarchive,zstd,zlib,pcre2,bzip2}` |
+| Whisper source (pinned revision `4979e04f5dcaccb36057e059bbaed8a2f5288315`) | `.build/whisper.cpp` |
+| Whisper private adapter | `.build/whisper-private/liblingua-whisper.so` |
+| Sherpa source and licence | `$ACROSS_SHERPA_ROOT/.build/sherpa-onnx/` |
+| Sherpa private adapter and its dependency trees | `$ACROSS_SHERPA_ROOT/.build/sherpa-aarch64/liblingua-tts.so`, `_deps/*-src` in the same build directory |
+| Independently generated eSpeak data | `.build/espeak-data-audit/build-native/espeak-ng-data/` |
+| Native Piper libraries and pinned PIC eSpeak installation (headers, static libraries and data) | `.build/piper-aarch64-local/` |
+| Reviewed model and native-library notices and checksums | `licensing/evidence/`, `licenses/` |
 
-```sh
-git pull
-bash scripts/prepare-ocr-checksums.sh
-bash scripts/fetch-harbour-deps.sh
-python3 scripts/render-icons.py
-sfdk build-shell bash scripts/package-ui.sh
+Once the pinned Whisper source is prepared, build its adapter with:
+
+```bash
+sfdk build-shell bash scripts/build-whisper-private.sh
 ```
 
-The packaging script reuses the compiled private Bergamot library when present. To force a rebuild:
+The packaging script builds the private Harbour dependencies, CTranslate2 adapter and eSpeak fallback, and builds/reuses the Bergamot and OCR adapters as required. It verifies Piper and eSpeak data against the checked-in evidence before packaging. To force the private Bergamot rebuild, set `LINGUA_REBUILD_ENGINE=1` inside the same SDK build-shell command.
 
-```sh
-sfdk build-shell env LINGUA_REBUILD_ENGINE=1 bash scripts/package-ui.sh
+See [ONNX Runtime provenance](docs/provenance/onnxruntime-1.28.2.md) for the exact upstream revision, distributor recipe and dependency checksums. The full clean-room preparation procedure for the external Sherpa, Piper and eSpeak build trees is not yet verified end to end in this README; use the matching native source/build evidence rather than substituting arbitrary upstream versions. The incremental procedure above is the route used for release 22.
+
+### Install on a Sailfish device
+
+Transfer the RPM to the device. With developer mode enabled, for example:
+
+```bash
+devel-su pkcon install-local harbour-across-0.3.0-22.aarch64.rpm
 ```
 
-The current application RPM is written to:
+For testing over a trusted local network, serve the RPM directory from the development host:
 
-```text
-.build/rpmbuild-ui/RPMS/aarch64/harbour-lingua-0.2.0-2.aarch64.rpm
+```bash
+cd .build/rpmbuild-ui/RPMS/aarch64
+python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-Transfer the RPM to your device and install it locally (developer mode/root access may be required):
+Open the host's LAN address on port 8000 on the phone. Stop the server after downloading.
 
-```sh
-devel-su pkcon install-local harbour-lingua-0.2.0-2.aarch64.rpm
+### Prepare the corresponding-source archive
+
+After the RPM build and validation, from the repository root in the prepared workspace:
+
+```bash
+ACROSS_SHERPA_ROOT="$(realpath ../harbour-lingua-repro)" \
+    bash scripts/prepare-release-source.sh
+sha256sum -c .build/release/harbour-across-0.3.0-22-source.tar.gz.sha256
 ```
+
+The source packaging script also requires the pinned Piper source/dependency trees and the external ONNX Runtime audit workspace (`../across-upstream-audit` by default; override with `ACROSS_ORT_AUDIT_ROOT`). See [distribution licensing](docs/distribution-licensing.md). Archive integrity and Harbour validation are separate from verification of corresponding-source completeness and licence obligations.
 
 ## Developer documentation
 

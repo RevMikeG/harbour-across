@@ -15,28 +15,28 @@ Page {
         Column {
             id: content
             width: parent.width
-            spacing: Theme.paddingMedium
+            spacing: Theme.paddingSmall
             PageHeader { title: qsTr("Manage languages") }
             SectionHeader { text: qsTr("Translation") }
             BackgroundItem {
-                width: parent.width; height: Theme.itemSizeHuge
-                Column { x: Theme.horizontalPageMargin; width: parent.width-2*x; anchors.verticalCenter: parent.verticalCenter
+                width: parent.width; height: Math.max(Theme.itemSizeLarge, details1.height + 2*Theme.paddingMedium)
+                Column { id: details1; x: Theme.horizontalPageMargin; width: parent.width-2*x; anchors.verticalCenter: parent.verticalCenter
                     Label { text: qsTr("Download language packs") }
                     Label { width: parent.width; wrapMode: Text.Wrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall; text: qsTr("Choose two languages and download their direct translation models.") }
                 }
                 onClicked: pageStack.push(Qt.resolvedUrl("ModelsPage.qml"))
             }
             BackgroundItem {
-                width: parent.width; height: Theme.itemSizeHuge
-                Column { x: Theme.horizontalPageMargin; width: parent.width-2*x; anchors.verticalCenter: parent.verticalCenter
+                width: parent.width; height: Math.max(Theme.itemSizeLarge, details2.height + 2*Theme.paddingMedium)
+                Column { id: details2; x: Theme.horizontalPageMargin; width: parent.width-2*x; anchors.verticalCenter: parent.verticalCenter
                     Label { text: qsTr("Universal language pack") }
                     Label { width: parent.width; wrapMode: Text.Wrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall; text: qsTr("One optional model supporting 100 languages.") }
                 }
                 onClicked: pageStack.push(Qt.resolvedUrl("UniversalPage.qml"))
             }
             BackgroundItem {
-                width: parent.width; height: Theme.itemSizeHuge
-                Column { x: Theme.horizontalPageMargin; width: parent.width-2*x; anchors.verticalCenter: parent.verticalCenter
+                width: parent.width; height: Math.max(Theme.itemSizeLarge, details3.height + 2*Theme.paddingMedium)
+                Column { id: details3; x: Theme.horizontalPageMargin; width: parent.width-2*x; anchors.verticalCenter: parent.verticalCenter
                     Label { text: qsTr("Installed language packs") }
                     Label { width: parent.width; wrapMode: Text.Wrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall; text: qsTr("Review and remove individual downloaded translation models.") }
                 }

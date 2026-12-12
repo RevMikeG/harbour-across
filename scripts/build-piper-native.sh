@@ -7,7 +7,7 @@ root="$PWD"
 
 test "$(gcc -dumpmachine)" = aarch64-meego-linux-gnu
 
-sherpa="${ACROSS_SHERPA_ROOT:-$root/../harbour-lingua-repro}"
+sherpa="${ACROSS_SHERPA_ROOT:-$root}"
 
 ort="${ACROSS_ONNXRUNTIME_ROOT:-$sherpa/.build/sherpa-aarch64/_deps/onnxruntime-src}"
 
@@ -33,6 +33,7 @@ cp -a "$root/.build/piper-aarch64-deps" "$work/deps"
 python3 - "$root" "$work" <<'PY'
 from pathlib import Path
 import sys
+import re
 
 root = Path(sys.argv[1])
 work = Path(sys.argv[2])
@@ -40,18 +41,13 @@ work = Path(sys.argv[2])
 p = work / "source/libpiper/CMakeLists.txt"
 s = p.read_text()
 
-old = "/home/mike/sailfish-dev/harbour-across"
-
-replacements = {
-    old + "/.build/piper-aarch64-deps":
-        str(work / "deps"),
-    old + "/experiments/piper/exports.map":
-        str(root / "experiments/piper/exports.map"),
-}
-
-for before, after in replacements.items():
-    s = s.replace(before, after)
-
+# Relocate captured absolute source paths without assuming a username.
+for suffix, replacement in (
+    ("/.build/piper-aarch64-deps", str(work / "deps")),
+    ("/experiments/piper/exports.map", str(root / "experiments/piper/exports.map")),
+):
+    s = re.sub(r'/(?:[^\s"\x27();]+/)*[^\s"\x27();]+' + re.escape(suffix),
+               lambda match: replacement, s)
 p.write_text(s)
 
 print("PASS: Local Piper paths relocated")

@@ -20,7 +20,7 @@ Page {
             SectionHeader { text: qsTr("Translation") }
             TextSwitch { text: qsTr("Prefer universal model"); description: qsTr("Use M2M-100 when both languages are supported; otherwise use a dedicated model."); checked: translator.preferUniversal; enabled: !translator.busy && catalogue.universalInstalled; onCheckedChanged: if(checked!==translator.preferUniversal)translator.preferUniversal=checked }
             SectionHeader { text: qsTr("Image translation") }
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Manage recognition languages"); onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml")) }
+            BackgroundItem { width: parent.width; height: Theme.itemSizeMedium; onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml"))  Label { x: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Manage recognition languages") } }
             SectionHeader { text: qsTr("Speech") }
             Slider {
                 width: parent.width
@@ -40,13 +40,20 @@ Page {
                 onReleased: tts.speed = value
             }
 
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Manage voices"); enabled: !tts.busy; onClicked: pageStack.push(Qt.resolvedUrl("VoiceModelsPage.qml")) }
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Recognition models"); enabled: !speech.busy; onClicked: pageStack.push(Qt.resolvedUrl("SpeechModelsPage.qml")) }
+            BackgroundItem { width: parent.width; height: Theme.itemSizeMedium; enabled: !tts.busy; onClicked: pageStack.push(Qt.resolvedUrl("VoiceModelsPage.qml"))  Label { x: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Manage voices") } }
+            BackgroundItem { width: parent.width; height: Theme.itemSizeMedium; enabled: !speech.busy; onClicked: pageStack.push(Qt.resolvedUrl("SpeechModelsPage.qml"))  Label { x: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Recognition models") } }
             SectionHeader { text: qsTr("Privacy and history") }
             TextSwitch { text: qsTr("Save translation history"); description: qsTr("Keep the last 200 ordinary translations on this device. Off by default."); checked: historyStore.enabled; onCheckedChanged: if(checked!==historyStore.enabled)historyStore.enabled=checked }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Clear history, keep favourites"); onClicked: remorse.execute(qsTr("Clearing history"),function(){historyStore.clearHistory(false)}) }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Delete all saved translations"); onClicked: remorse.execute(qsTr("Deleting all translations"),function(){historyStore.clearHistory(true)}) }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; visible: historyStore.error.length>0; text: historyStore.error }
+            SectionHeader { text: qsTr("About") }
+            BackgroundItem {
+                width: parent.width
+                height: Theme.itemSizeMedium
+                onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml"))
+                Label { x: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: qsTr("About Across") }
+            }
         }
         VerticalScrollDecorator {}
     }

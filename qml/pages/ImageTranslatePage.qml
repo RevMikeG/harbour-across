@@ -54,13 +54,31 @@ Page {
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: content.height+Theme.paddingLarge
+        PullDownMenu {
+            MenuItem { text: qsTr("Manage recognition languages"); enabled: !ocr.busy; onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml")) }
+        }
         Column {
             id: content
             width: parent.width
             spacing: Theme.paddingMedium
             PageHeader { title: qsTr("Translate from image") }
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Choose photograph or screenshot"); enabled: !ocr.busy; onClicked: page.chooseImage() }
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Take photograph"); enabled: !ocr.busy; onClicked: {page.loadError="";page.openOptional("OcrCameraPage.qml",{captured:function(path){page.acceptImage(path)}})} }
+            Row {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                spacing: Theme.paddingSmall
+                Button {
+                    width: (parent.width-parent.spacing)/2
+                    text: qsTr("Choose image")
+                    enabled: !ocr.busy
+                    onClicked: page.chooseImage()
+                }
+                Button {
+                    width: (parent.width-parent.spacing)/2
+                    text: qsTr("Camera")
+                    enabled: !ocr.busy
+                    onClicked: {page.loadError="";page.openOptional("OcrCameraPage.qml",{captured:function(path){page.acceptImage(path)}})}
+                }
+            }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; visible: page.loadError.length>0; text: page.loadError }
             Item {
                 id: preview
@@ -130,7 +148,6 @@ Page {
                 onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml"),{selectMode:true,choose:function(code){page.language=code;recognised.text="";ocr.clear()}})
             }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; visible: !page.language; text: qsTr("Recognition uses separate language packs. Choose a language above to download it once for offline use.") }
-            Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Manage recognition languages"); enabled: !ocr.busy; onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml")) }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Recognise text"); enabled: !ocr.busy&&page.imagePath.length>0&&page.language.length>0&&ocr.installed(page.language); onClicked: {page.recognising=true;recognised.text="";ocr.recognise(page.imagePath,page.language,page.angle,page.cropLeft,page.cropTop,page.cropRight,page.cropBottom,page.enhance)} }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: ocr.busy; visible: running; size: BusyIndicatorSize.Medium }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; color: Theme.secondaryColor; text: ocr.status }

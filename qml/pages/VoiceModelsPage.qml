@@ -56,7 +56,7 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: parent.width-2*x
                 wrapMode: Text.Wrap
-                text: qsTr("Basic offline speech is built in for supported languages. Install a neural voice for more natural playback.")
+                text: qsTr("Built-in speech works offline. More neural voices will be added as their licences are verified.")
             }
             TextSwitch {
                 text: qsTr("Installed voices only")
@@ -105,7 +105,7 @@ Page {
                     text: qsTr("Remove voice")
                     visible: item.installed
                     enabled: !voiceModels.busy && !tts.busy
-                    onClicked: voiceModels.remove(item.voice.id)
+                    onClicked: { var key=item.voice.id; item.remorseAction(qsTr("Removing voice"), function(){ if (!voiceModels.busy && !tts.busy) voiceModels.remove(key) }) }
                 }
             }
             onClicked: {
@@ -122,7 +122,7 @@ Page {
                     width: parent.width
                     wrapMode: Text.Wrap
                     text: voiceModels.localeName(item.voice.locale)+" — "+item.voice.name
-                    color: item.highlighted ? Theme.highlightColor : Theme.primaryColor
+                    color: item.highlighted || item.selected ? Theme.highlightColor : Theme.primaryColor
                 }
                 Label {
                     width: parent.width

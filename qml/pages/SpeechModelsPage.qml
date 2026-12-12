@@ -60,87 +60,58 @@ Page {
                         return speechModels.installed(modelId)
                     }
 
-                    SectionHeader {
-                        text: modelData.name
-                    }
-
-                    Label {
-                        x: Theme.horizontalPageMargin
-                        width: parent.width - 2*x
-                        wrapMode: Text.Wrap
-
-                        text: speechModels.storage(modelId)
-                              + " · "
-                              + (installed
-                                 ? qsTr("Installed")
-                                 : qsTr("Not installed"))
-                    }
-
-                    Label {
-                        x: Theme.horizontalPageMargin
-                        width: parent.width - 2*x
-                        wrapMode: Text.Wrap
-                        color: Theme.secondaryColor
-
-                        text: modelData.description
-                    }
-
-                    Button {
-                        anchors.horizontalCenter:
-                            parent.horizontalCenter
-
-                        enabled: !speechModels.busy
-                                 && !speech.busy
-                                 && (!installed
-                                     || speechModels.selected !== modelId)
-
-                        text: !installed
-                            ? qsTr("Download")
-                            : speechModels.selected === modelId
-                                ? qsTr("Selected")
-                                : qsTr("Use this model")
-
+                    ListItem {
+                        id: modelRow
+                        width: parent.width
+                        contentHeight: modelDetails.height + 2*Theme.paddingMedium
+                        enabled: !speechModels.busy && !speech.busy
                         onClicked: {
-                            if (installed)
-                                speechModels.select(modelId)
-                            else
-                                speechModels.download(modelId)
+                            if (!installed) speechModels.download(modelId)
+                            else if (speechModels.selected !== modelId) speechModels.select(modelId)
                         }
-                    }
-
-                    Button {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: qsTr("Model information")
-                        onClicked: pageStack.push(Qt.resolvedUrl("RecognitionModelInfoPage.qml"), {
-                            engine: "whisper",
-                            modelId: modelId,
-                            modelName: modelData.name
-                        })
-                    }
-
-                    Button {
-                        anchors.horizontalCenter:
-                            parent.horizontalCenter
-
-                        visible: installed
-
-                        enabled: !speechModels.busy
-                                 && !speech.busy
-
-                        text: qsTr("Remove model")
-
-                        onClicked: remorse.execute(
-                            qsTr("Removing speech model"),
-                            function() {
-                                speechModels.remove(modelId)
+                        menu: ContextMenu {
+                            MenuItem {
+                                text: qsTr("Model information")
+                                onClicked: pageStack.push(Qt.resolvedUrl("RecognitionModelInfoPage.qml"), {
+                                    engine: "whisper", modelId: modelId, modelName: modelData.name
+                                })
                             }
-                        )
-
-                        RemorsePopup {
-                            id: remorse
+                            MenuItem {
+                                text: qsTr("Remove model")
+                                visible: installed
+                                onClicked: modelRow.remorseAction(qsTr("Removing speech model"), function() {
+                                    speechModels.remove(modelId)
+                                })
+                            }
+                        }
+                        Column {
+                            id: modelDetails
+                            x: Theme.horizontalPageMargin
+                            y: Theme.paddingMedium
+                            width: parent.width - 2*x
+                            spacing: Theme.paddingSmall
+                            Label {
+                                width: parent.width
+                                wrapMode: Text.Wrap
+                                color: modelRow.highlighted || (installed && speechModels.selected === modelId) ? Theme.highlightColor : Theme.primaryColor
+                                text: modelData.name
+                            }
+                            Label {
+                                width: parent.width
+                                wrapMode: Text.Wrap
+                                font.pixelSize: Theme.fontSizeSmall
+                                color: Theme.secondaryColor
+                                text: speechModels.storage(modelId) + " · " + (!installed ? qsTr("Tap to download") : speechModels.selected === modelId ? qsTr("Selected") : qsTr("Installed — tap to select"))
+                            }
+                            Label {
+                                width: parent.width
+                                wrapMode: Text.Wrap
+                                font.pixelSize: Theme.fontSizeSmall
+                                color: Theme.secondaryColor
+                                text: modelData.description
+                            }
                         }
                     }
-
                     ProgressBar {
                         width: parent.width
                         minimumValue: 0

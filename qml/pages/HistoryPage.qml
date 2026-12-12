@@ -59,7 +59,7 @@ Page {
             }
             onClicked: if(page.restoreEntry){page.restoreEntry(item.entry);pageStack.pop()}
         }
-        ViewPlaceholder { enabled: page.records.length===0; text: qsTr("No saved translations"); hintText: qsTr("Save a favourite or enable history to get started") }
+        ViewPlaceholder { enabled: page.records.length===0; text: search.text.trim().length ? qsTr("No matching translations") : page.favouritesOnly ? qsTr("No favourites yet") : qsTr("No saved translations"); hintText: search.text.trim().length ? qsTr("Try another search") : qsTr("Save a favourite or enable history to get started") }
         VerticalScrollDecorator {}
     }
     RemorsePopup { id: confirm }

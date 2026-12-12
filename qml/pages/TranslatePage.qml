@@ -58,57 +58,58 @@ Page {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
-            MenuItem {
-                text: qsTr("Speech synthesis voices")
-                enabled: !page.working
-                onClicked: pageStack.push(Qt.resolvedUrl("VoiceModelsPage.qml"))
-            }
-
-            MenuItem {
-                text: qsTr("Speech recognition models")
-                enabled: !page.working
-
-                onClicked: pageStack.push(
-                    Qt.resolvedUrl("SpeechModelsPage.qml")
-                )
-            }
-
-            MenuItem { text: qsTr("History and favourites"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"),{restoreEntry:function(entry){page.choose(entry.from,entry.to);source.text=entry.source;translator.restore(entry.target,entry.engine)}}) }
-            MenuItem { text: qsTr("About Across"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
             MenuItem { text: qsTr("Settings"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml")) }
             MenuItem { text: qsTr("Manage languages"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("ManageLanguagesPage.qml")) }
+            MenuItem { text: qsTr("History and favourites"); enabled: !page.working; onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"),{restoreEntry:function(entry){page.choose(entry.from,entry.to);source.text=entry.source;translator.restore(entry.target,entry.engine)}}) }
             MenuItem { text: qsTr("Translate from image"); enabled: !page.working&&!ocr.busy; onClicked: {translator.unload();pageStack.push(Qt.resolvedUrl("ImageTranslatePage.qml"),{originalLanguage:page.fromCode,useText:function(text,code){page.choose(code,page.toCode);source.text=text}})} }
-            MenuItem { text: qsTr("Clear translation"); enabled: !page.working; onClicked: { source.text=""; translator.clear() } }
         }
         Column {
             id: content
             width: parent.width
             spacing: Theme.paddingMedium
             PageHeader { title: qsTr("Across") }
-            ValueButton {
-                width: parent.width
-                label: qsTr("From")
-                value: catalogue.languageName(page.fromCode)
-                enabled: !page.working
-                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.fromCode, callback: function(code){page.choose(code,page.toCode)}})
-            }
-            Button {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: "⇄"
-                enabled: !page.working
-                onClicked: {
-                    var old=page.fromCode
-                    var translated=translator.result
-                    page.choose(page.toCode,old)
-                    if(translated.length>0) source.text=translated
+            Row {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2*x
+                spacing: Theme.paddingSmall
+                property real selectorWidth: (width - swapButton.width - 2*spacing)/2
+                BackgroundItem {
+                    width: parent.selectorWidth
+                    height: Theme.itemSizeMedium
+                    enabled: !page.working
+                    onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.fromCode, callback: function(code){page.choose(code,page.toCode)}})
+                    Column {
+                        width: parent.width
+                        anchors.verticalCenter: parent.verticalCenter
+                        Label { width: parent.width; text: qsTr("From"); font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor; horizontalAlignment: Text.AlignHCenter }
+                        Label { width: parent.width; text: catalogue.languageName(page.fromCode); color: Theme.highlightColor; truncationMode: TruncationMode.Fade; horizontalAlignment: Text.AlignHCenter }
+                    }
                 }
-            }
-            ValueButton {
-                width: parent.width
-                label: qsTr("To")
-                value: catalogue.languageName(page.toCode)
-                enabled: !page.working
-                onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.toCode, choices: page.usablePartners(page.fromCode,false), callback: function(code){page.choose(page.fromCode,code)}})
+                IconButton {
+                    id: swapButton
+                    anchors.verticalCenter: parent.verticalCenter
+                    icon.source: Qt.resolvedUrl("../icons/swap-languages.svg")
+                    Accessible.name: qsTr("Swap languages")
+                    enabled: !page.working
+                    onClicked: {
+                        var old=page.fromCode
+                        var translated=translator.result
+                        page.choose(page.toCode,old)
+                        if(translated.length>0) source.text=translated
+                    }
+                }
+                BackgroundItem {
+                    width: parent.selectorWidth
+                    height: Theme.itemSizeMedium
+                    enabled: !page.working
+                    onClicked: pageStack.push(Qt.resolvedUrl("LanguagePicker.qml"),{selected: page.toCode, choices: page.usablePartners(page.fromCode,false), callback: function(code){page.choose(page.fromCode,code)}})
+                    Column {
+                        width: parent.width
+                        anchors.verticalCenter: parent.verticalCenter
+                        Label { width: parent.width; text: qsTr("To"); font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor; horizontalAlignment: Text.AlignHCenter }
+                        Label { width: parent.width; text: catalogue.languageName(page.toCode); color: Theme.highlightColor; truncationMode: TruncationMode.Fade; horizontalAlignment: Text.AlignHCenter }
+                    }
+                }
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -140,7 +141,6 @@ Page {
                 id: source
                 width: parent.width
                 placeholderText: qsTr("Enter text to translate")
-                label: qsTr("Original text")
                 enabled: !page.working
                 onTextChanged: page.resetResult()
             }
@@ -220,7 +220,7 @@ Page {
                 width: parent.width - 2*x
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeLarge
-                color: Theme.highlightColor
+                color: translator.result.length ? Theme.highlightColor : Theme.secondaryColor
                 text: translator.result || qsTr("Your translation will appear here")
             }
 
@@ -282,7 +282,7 @@ Page {
                 wrapMode: Text.Wrap
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeSmall
-                text: translator.error || (page.modelReady ? qsTr("On-device translation · %1").arg((catalogue.revision>=0 && (translator.preferUniversal || !translator.preferUniversal))?translator.engineFor(page.fromCode,page.toCode):"") : qsTr("Offline model not installed for this direction."))
+                text: translator.error || (translator.result.length ? qsTr("On-device translation · %1").arg(translator.resultEngine) : page.modelReady ? qsTr("Ready for offline translation") : qsTr("Offline model not installed for this direction."))
             }
         }
         VerticalScrollDecorator {}

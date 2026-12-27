@@ -24,7 +24,7 @@ for dep in upstream/sherpa-deps/*-src; do
 done
 sfdk config target=SailfishOS-5.1.0.11-aarch64
 sfdk build-init
-sfdk build-shell --maintain zypper install -y 'pkgconfig(qt5embedwidget)'
+sfdk build-shell --maintain zypper install -y ninja
 python3 scripts/render-icons.py
 bash scripts/prepare-ocr-checksums.sh
 python3 scripts/check-pulley-menus.py

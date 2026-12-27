@@ -20,7 +20,7 @@ Offline translation requires no account, API key, subscription, Android compatib
 
 > **0.2.0 Beta (published as Lingua):** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-across/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
 
-> **Across 0.3.1-1 (test candidate):** Optional embedded Proton Translate; offline translation remains the default. See [test notes](docs/releases/0.3.1.md).
+> **Across 0.3.1-2 (test candidate):** Optional embedded Proton Translate; offline translation remains the default. See [test notes](docs/releases/0.3.1.md).
 
 > **Across 0.3.0:** Native offline speech recognition, multilingual speech synthesis, reviewed neural voice downloads and redesigned Sailfish launcher artwork. The full AArch64 release is being prepared; binary publication remains pending final source and licence review. See [0.3.0 release notes](docs/releases/0.3.0.md).
 
@@ -185,7 +185,7 @@ Please use [GitHub Issues](https://github.com/RevMikeG/harbour-across/issues) to
 
 ## Building from source
 
-Across 0.3.1 (RPM release 1) targets AArch64 Sailfish OS. The reference SDK target is `SailfishOS-5.1.0.11-aarch64`. Use a Linux development computer with the [Sailfish SDK](https://docs.sailfishos.org/Tools/Sailfish_SDK/) and its AArch64 target installed. No access to the original developer's computer is required in principle.
+Across 0.3.1 (RPM release 2) targets AArch64 Sailfish OS. The reference SDK target is `SailfishOS-5.1.0.11-aarch64`. Use a Linux development computer with the [Sailfish SDK](https://docs.sailfishos.org/Tools/Sailfish_SDK/) and its AArch64 target installed. No access to the original developer's computer is required in principle.
 
 **Build status:** packaging has been tested in a prepared SDK environment. A complete clean-room rebuild of all native dependencies has not yet been verified. The instructions below distinguish the available build steps from the remaining prerequisites; a fresh Git clone by itself cannot currently produce the full RPM.
 
@@ -232,7 +232,7 @@ Install the Sailfish SDK, add its command-line tools to PATH and install the ref
 ```bash
 sfdk config target=SailfishOS-5.1.0.11-aarch64
 sfdk build-init
-sfdk build-shell --maintain zypper install -y libarchive-devel 'pkgconfig(qt5embedwidget)'
+sfdk build-shell --maintain zypper install -y libarchive-devel ninja
 sfdk build-shell bash -c 'gcc -dumpmachine; cmake --version; ninja --version; qmake -v; python3 --version; rpmbuild --version'
 ```
 
@@ -329,7 +329,7 @@ sfdk build-shell env -u ACROSS_DEVELOPMENT_BUILD \
     ACROSS_SHERPA_ROOT="$ACROSS_SHERPA_ROOT" \
     bash scripts/package-ui.sh 2>&1 | tee across-build.log
 
-RPM=".build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.1-1.aarch64.rpm"
+RPM=".build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.1-2.aarch64.rpm"
 test -s "$RPM"
 sfdk check -s harbour "$RPM"
 sfdk check -s rpmlint "$RPM"
@@ -341,10 +341,10 @@ This is the production-catalogue test packaging mode. The repository's current p
 
 ### 6. Install the RPM
 
-Transfer `.build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.1-1.aarch64.rpm` to an AArch64 Sailfish OS device and install using the local package installer or, with developer mode enabled:
+Transfer `.build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.1-2.aarch64.rpm` to an AArch64 Sailfish OS device and install using the local package installer or, with developer mode enabled:
 
 ```bash
-devel-su pkcon install-local harbour-across-0.3.1-1.aarch64.rpm
+devel-su pkcon install-local harbour-across-0.3.1-2.aarch64.rpm
 ```
 
 Download language and speech models separately from within the app. No developer account, personal server or private network address is needed for application use.

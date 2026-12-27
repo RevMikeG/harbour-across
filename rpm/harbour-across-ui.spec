@@ -1,6 +1,6 @@
 Name: harbour-across
 Version: 0.3.1
-Release: 1
+Release: 2
 Summary: Native offline-first translator for Sailfish OS
 License: GPL-3.0-or-later AND MPL-2.0 AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib AND CC-BY-3.0
 URL: https://github.com/RevMikeG/harbour-across
@@ -9,7 +9,6 @@ ExclusiveArch: aarch64
 Requires: sailfishsilica-qt5
 Requires: qt5-qtdeclarative-import-multimedia
 Requires: sailfish-components-webview-qt5
-BuildRequires: pkgconfig(qt5embedwidget)
 
 %global __provides_exclude_from ^%{_datadir}/%{name}/lib/.*\\.so$
 
@@ -52,6 +51,9 @@ ln -s ../piper-espeak-ng-data %{buildroot}%{_datadir}/%{name}/espeak-fallback/es
 %{_datadir}/%{name}/
 
 %changelog
+* Sun Dec 27 2026 Mike Green - 0.3.1-2
+- Load Sailfish WebView via its QML runtime plugin only.
+- Avoid the Gecko libxul.so dependency during application startup.
 * Sun Dec 27 2026 Mike Green - 0.3.1-1
 - Add optional embedded Proton Translate with normal website storage.
 - Retain offline translation as default and provide a browser fallback.

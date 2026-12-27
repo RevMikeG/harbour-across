@@ -149,11 +149,18 @@ fi
 # Check the generated link dependencies before invoking make.
 grep -F "$root/.build/harbour-prefix/lib/libarchive.a" Makefile >/dev/null || { echo "Private archive path missing from generated Makefile" >&2; exit 1; }
 # qmake does not always relink an existing executable when LIBS changes.
-if [[ -s harbour-across ]] && readelf -d harbour-across | grep -F "libarchive.so" >/dev/null; then
-  echo "Relinking UI against private static libarchive"
+# The WebView plugin must remain a runtime-only QML import, not an ELF dependency.
+forbidden_ui_deps='NEEDED.*(libarchive\.so|libqt5embedwidget\.so|libsailfishwebengine\.so|libxul\.so|libmozglue\.so)'
+if [[ -s harbour-across ]] && readelf -d harbour-across | grep -E "$forbidden_ui_deps" >/dev/null; then
+  echo "Relinking UI without obsolete shared dependencies"
   rm -f harbour-across
 fi
 make -j2
+if readelf -d harbour-across | grep -E "$forbidden_ui_deps"; then
+  echo "Unexpected direct Gecko or archive dependency in UI executable" >&2
+  exit 1
+fi
+echo "PASS: UI executable has no direct Gecko or shared libarchive dependency"
 cd "$root"
 version="$(awk '/^Version:/ {print $2}' rpm/harbour-across-ui.spec)"
 name="harbour-across-$version"

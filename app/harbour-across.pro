@@ -2,7 +2,8 @@ TEMPLATE = app
 TARGET = harbour-across
 QT += quick qml gui network concurrent multimedia
 CONFIG += c++11 sailfishapp
-PKGCONFIG += qt5embedwidget
+# Sailfish.WebView is loaded by QML only on the online page.
+# Linking Gecko here adds a startup dependency on libxul.so.
 SOURCES += main.cpp engine-loader.cpp
 HEADERS += translator.h engine.h catalogue.h
 

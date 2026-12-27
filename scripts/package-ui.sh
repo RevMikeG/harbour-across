@@ -155,7 +155,8 @@ if [[ -s harbour-across ]] && readelf -d harbour-across | grep -F "libarchive.so
 fi
 make -j2
 cd "$root"
-name=harbour-across-0.3.0
+version="$(awk '/^Version:/ {print $2}' rpm/harbour-across-ui.spec)"
+name="harbour-across-$version"
 stage="$root/.build/package-ui"
 top="$root/.build/rpmbuild-ui"
 rm -rf "$stage/$name"

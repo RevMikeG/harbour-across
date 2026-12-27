@@ -24,9 +24,8 @@ for p in sorted((ROOT / "qml").rglob("*.qml")):
                 elif k in ("Repeater","Instantiator","Loader","DynamicMenu"): dynamic=True
             if depth==0: break
         count+=1
-        ok=depth==0 and items<=5 and not dynamic
+        ok=depth==0 and items<=4 and not dynamic
         failed |= not ok
         print(f"{'PASS' if ok else 'FAIL'} {p.relative_to(ROOT)} {t}: {items} items" + (" (dynamic content)" if dynamic else ""))
-        if items==5: print("  Prefer four or fewer for landscape.")
 if not count: raise SystemExit("No pulley menus found")
 raise SystemExit(int(failed))

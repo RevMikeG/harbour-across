@@ -18,6 +18,7 @@ Page {
             spacing: Theme.paddingMedium
             PageHeader { title: qsTr("Settings") }
             SectionHeader { text: qsTr("Translation") }
+            BackgroundItem { width: parent.width; height: Theme.itemSizeMedium; enabled: !translator.busy; onClicked: pageStack.push(Qt.resolvedUrl("ManageLanguagesPage.qml")); Label { x: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Manage languages") } }
             TextSwitch { text: qsTr("Prefer universal model"); description: qsTr("Use M2M-100 when both languages are supported; otherwise use a dedicated model."); checked: translator.preferUniversal; enabled: !translator.busy && catalogue.universalInstalled; onCheckedChanged: if(checked!==translator.preferUniversal)translator.preferUniversal=checked }
             SectionHeader { text: qsTr("Image translation") }
             BackgroundItem { width: parent.width; height: Theme.itemSizeMedium; onClicked: pageStack.push(Qt.resolvedUrl("OcrLanguagesPage.qml")); Label { x: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Manage recognition languages") } }

@@ -4,7 +4,7 @@
 
 <h1 align="center">Across</h1>
 
-<p align="center"><strong>Native, private, offline translation for Sailfish OS.</strong></p>
+<p align="center"><strong>Native, offline-first translation for Sailfish OS.</strong></p>
 
 <p align="center">
   <a href="https://github.com/RevMikeG/harbour-across/releases">Releases</a> ·
@@ -16,9 +16,11 @@
 
 Across is a native Sailfish OS translation app that runs neural translation and image text recognition directly on your phone. Download the languages you need, then translate without an internet connection — at home, while travelling, or wherever connectivity is limited.
 
-No translation account, API key, subscription, Android compatibility layer or cloud inference is required.
+Offline translation requires no account, API key, subscription, Android compatibility layer or cloud inference. An optional online mode opens Proton Translate’s website.
 
 > **0.2.0 Beta (published as Lingua):** The first public beta is [available on GitHub Releases](https://github.com/RevMikeG/harbour-across/releases/tag/v0.2.0-beta) for AArch64 Sailfish OS devices. Release 2 passed the Sailfish SDK Harbour validator; core functionality has been tested on a Jolla. Jolla Store approval is separate. Feedback and compatibility reports are welcome.
+
+> **Across 0.3.1-1 (test candidate):** Optional embedded Proton Translate; offline translation remains the default. See [test notes](docs/releases/0.3.1.md).
 
 > **Across 0.3.0:** Native offline speech recognition, multilingual speech synthesis, reviewed neural voice downloads and redesigned Sailfish launcher artwork. The full AArch64 release is being prepared; binary publication remains pending final source and licence review. See [0.3.0 release notes](docs/releases/0.3.0.md).
 
@@ -51,6 +53,10 @@ Screenshots below show the earlier Beta 1 interface.
 - Direct neural translation without deliberately routing through an intermediate language.
 - Responsive background processing, with support for longer passages and cancellation of displayed results.
 - Searchable local translation history and favourites.
+
+### Optional online translation
+
+Open **Proton Translate (online)** from the main pull-down menu. This opens the official website directly, with normal website storage for sign-in sessions and a fallback to the external browser. Text entered on the website is processed by Proton, not Across. No offline text or history is sent automatically.
 
 ### Translate text from photographs and screenshots
 
@@ -89,7 +95,7 @@ Allow the relevant Sailjail permissions when requested. Models are downloaded se
 
 ### Text translation
 
-1. Open the pull-down menu and choose **Manage languages → Download language packs**.
+1. Open the pull-down menu and choose **Settings → Manage languages → Download language packs**.
 2. Refresh the catalogue if necessary.
 3. Choose two languages and download the available translation directions.
 4. Return to the main screen and select your source and target languages.
@@ -99,7 +105,7 @@ You can copy the result, swap languages or save it as a favourite.
 
 ### Universal language pack
 
-If you regularly use several languages, open **Manage languages → Universal language pack** and download the optional M2M-100 model.
+If you regularly use several languages, open **Settings → Manage languages → Universal language pack** and download the optional M2M-100 model.
 
 The quantised model supports 100 languages in up to 9,900 direct directions. The download is approximately 440 MiB; allow around 1.2 GiB of free space during installation. The pack is distributed through the [Lingua Models repository](https://github.com/RevMikeG/lingua-models/releases/tag/m2m100-418m-int8-v2).
 
@@ -129,14 +135,15 @@ You can save a favourite even with history disabled, search saved text, restore 
 
 Across is designed around local processing.
 
-- Translation, text recognition and speech inference run on your device in the development version.
-- Your text, speech recordings and photographs are not sent to a translation or recognition service.
-- Internet access is needed for downloading catalogues and language models, not for inference after installation.
+- Offline translation, text recognition and speech inference run on your device.
+- Offline text, recordings and photographs are not automatically sent to any translation service.
+- Internet access is used for catalogues, model downloads and the optional Proton Translate website.
+- Proton processes information that you choose to submit on its website. Normal website storage may retain your login and other site data. Proton’s sign-out controls end the online session.
 - No Across account or personal server is required.
 - Saved translations and favourites are stored locally in application storage, not separately encrypted.
 - Camera captures use temporary application cache storage. Temporary images are cleaned up when leaving image translation or starting the application.
 
-Sailjail permissions are used for Internet access, Pictures access and Camera capture. Internet access lets Across contact model repositories; those services may receive ordinary download request metadata. Camera and Pictures permissions enable the corresponding image features.
+Sailjail permissions include Internet, Pictures, Camera, Microphone, Audio and WebView access. Internet access lets Across contact model repositories and, when explicitly opened, Proton Translate; those services may receive ordinary request metadata. Camera and Pictures permissions enable the corresponding image features.
 
 ## Languages and technology
 
@@ -178,7 +185,7 @@ Please use [GitHub Issues](https://github.com/RevMikeG/harbour-across/issues) to
 
 ## Building from source
 
-Across 0.3.0 (RPM release 22) targets AArch64 Sailfish OS. The reference SDK target is `SailfishOS-5.1.0.11-aarch64`. Use a Linux development computer with the [Sailfish SDK](https://docs.sailfishos.org/Tools/Sailfish_SDK/) and its AArch64 target installed. No access to the original developer's computer is required in principle.
+Across 0.3.1 (RPM release 1) targets AArch64 Sailfish OS. The reference SDK target is `SailfishOS-5.1.0.11-aarch64`. Use a Linux development computer with the [Sailfish SDK](https://docs.sailfishos.org/Tools/Sailfish_SDK/) and its AArch64 target installed. No access to the original developer's computer is required in principle.
 
 **Build status:** packaging has been tested in a prepared SDK environment. A complete clean-room rebuild of all native dependencies has not yet been verified. The instructions below distinguish the available build steps from the remaining prerequisites; a fresh Git clone by itself cannot currently produce the full RPM.
 
@@ -207,7 +214,7 @@ The release source archive contains the application, upstream source snapshots, 
 Alternatively, obtain the application checkout for development:
 
 ```bash
-git clone --branch feature/beta2-ui https://github.com/RevMikeG/harbour-across.git
+git clone --branch feature/proton-translate-0.3.1 https://github.com/RevMikeG/harbour-across.git
 cd harbour-across
 ```
 
@@ -225,7 +232,7 @@ Install the Sailfish SDK, add its command-line tools to PATH and install the ref
 ```bash
 sfdk config target=SailfishOS-5.1.0.11-aarch64
 sfdk build-init
-sfdk build-shell --maintain zypper install -y libarchive-devel
+sfdk build-shell --maintain zypper install -y libarchive-devel 'pkgconfig(qt5embedwidget)'
 sfdk build-shell bash -c 'gcc -dumpmachine; cmake --version; ninja --version; qmake -v; python3 --version; rpmbuild --version'
 ```
 
@@ -322,7 +329,7 @@ sfdk build-shell env -u ACROSS_DEVELOPMENT_BUILD \
     ACROSS_SHERPA_ROOT="$ACROSS_SHERPA_ROOT" \
     bash scripts/package-ui.sh 2>&1 | tee across-build.log
 
-RPM=".build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.0-22.aarch64.rpm"
+RPM=".build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.1-1.aarch64.rpm"
 test -s "$RPM"
 sfdk check -s harbour "$RPM"
 sfdk check -s rpmlint "$RPM"
@@ -334,10 +341,10 @@ This is the production-catalogue test packaging mode. The repository's current p
 
 ### 6. Install the RPM
 
-Transfer `.build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.0-22.aarch64.rpm` to an AArch64 Sailfish OS device and install using the local package installer or, with developer mode enabled:
+Transfer `.build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.1-1.aarch64.rpm` to an AArch64 Sailfish OS device and install using the local package installer or, with developer mode enabled:
 
 ```bash
-devel-su pkcon install-local harbour-across-0.3.0-22.aarch64.rpm
+devel-su pkcon install-local harbour-across-0.3.1-1.aarch64.rpm
 ```
 
 Download language and speech models separately from within the app. No developer account, personal server or private network address is needed for application use.

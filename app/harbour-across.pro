@@ -2,6 +2,7 @@ TEMPLATE = app
 TARGET = harbour-across
 QT += quick qml gui network concurrent multimedia
 CONFIG += c++11 sailfishapp
+PKGCONFIG += qt5embedwidget
 SOURCES += main.cpp engine-loader.cpp
 HEADERS += translator.h engine.h catalogue.h
 

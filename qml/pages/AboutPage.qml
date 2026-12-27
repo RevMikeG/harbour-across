@@ -25,8 +25,8 @@ Page {
                 fillMode: Image.PreserveAspectFit
             }
             Label { anchors.horizontalCenter: parent.horizontalCenter; text: "Across"; font.pixelSize: Theme.fontSizeExtraLarge }
-            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.3.0"; color: Theme.secondaryColor }
-            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; text: qsTr("Native, private, offline translation for Sailfish OS.") }
+            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.3.1"; color: Theme.secondaryColor }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; text: qsTr("Native, offline-first translation for Sailfish OS with optional online translation.") }
             SectionHeader { text: qsTr("Translation") }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Download dedicated language packs or the optional universal pack supporting 100 languages. Translate directly between supported languages using Bergamot / Marian and CTranslate2 / M2M-100.") }
             SectionHeader { text: qsTr("Image translation") }
@@ -34,7 +34,7 @@ Page {
             SectionHeader { text: qsTr("Offline speech") }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Record speech using downloadable Whisper models and listen to original or translated text using downloadable neural voices. Speech recognition and synthesis run on your device.") }
             SectionHeader { text: qsTr("Privacy and history") }
-            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Translation, image recognition, speech recognition and speech synthesis take place on your device. Internet access is used to download catalogues and models, not to upload your text, recordings or photographs. Automatic translation history is off by default. Favourites can be saved locally.") }
+            Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Offline translation, image recognition and speech processing take place on your device. The optional Proton Translate page is an independent online service: anything you enter there is submitted to Proton. Across never automatically sends your offline text or history to it. Its website may retain login cookies and other site data; sign out on Proton’s website to end your session. Automatic offline translation history is off by default. Favourites can be saved locally.") }
             SectionHeader { text: qsTr("Development") }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.Wrap; text: qsTr("Developed by Mike Green. Model availability and translation quality vary by language. Feedback and contributions are welcome.") }
             Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Project on GitHub"); onClicked: Qt.openUrlExternally("https://github.com/RevMikeG/harbour-across") }

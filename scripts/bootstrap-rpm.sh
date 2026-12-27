@@ -51,7 +51,9 @@ test -d .build/espeak-data-audit/build-native/espeak-ng-data || {
     exit 1
 }
 sfdk build-shell env -u ACROSS_DEVELOPMENT_BUILD ACROSS_INTERNAL_PRODUCTION_TEST=1 ACROSS_LOCAL_REBUILD=1 ACROSS_SHERPA_ROOT="$root" bash scripts/package-ui.sh
-rpm=".build/rpmbuild-ui/RPMS/aarch64/harbour-across-0.3.0-22.aarch64.rpm"
+version="$(awk '/^Version:/ {print $2}' rpm/harbour-across-ui.spec)"
+release="$(awk '/^Release:/ {print $2}' rpm/harbour-across-ui.spec)"
+rpm=".build/rpmbuild-ui/RPMS/aarch64/harbour-across-${version}-${release}.aarch64.rpm"
 test -s "$rpm"
 sfdk check -s harbour "$rpm"
 sfdk check -s rpmlint "$rpm"
